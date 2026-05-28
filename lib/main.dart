@@ -1,9 +1,16 @@
 import 'package:fixora/route/RouteName.dart';
+import 'package:fixora/theme/AppPallete.dart';
 import 'package:fixora/theme/AppTheme.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase/supabase.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  GetStorage.init();
   runApp(const MyApp());
 }
 
@@ -14,10 +21,23 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Flutter Demo',
+      title: 'Fixora',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkThemeMode,
-      initialRoute: RouteName.homePage,
+      theme:  ThemeData(
+        colorScheme: ColorScheme(brightness: Brightness.light,
+            primary: AppPallete.primary,
+            onPrimary: AppPallete.onPrimary,
+            secondary: AppPallete.textSecondary,
+            onSecondary: AppPallete.textSecondary,
+            error: AppPallete.error,
+            onError: AppPallete.info,
+            surface: AppPallete.surfaceColor,
+            onSurface: AppPallete.softSurface)  ,
+        textTheme: GoogleFonts.interTextTheme(
+          Theme.of(context).textTheme,
+        ),
+      ),
+      initialRoute: RouteName.signupcustomerPage,
       getPages: RouteName.routes,
     );
   }
