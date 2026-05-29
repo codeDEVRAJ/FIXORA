@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
           Theme.of(context).textTheme,
         ),
       ),
-      initialRoute: RouteName.signupcustomerPage,
+      initialRoute: RouteName.logincustPage,
       getPages: RouteName.routes,
     );
   }

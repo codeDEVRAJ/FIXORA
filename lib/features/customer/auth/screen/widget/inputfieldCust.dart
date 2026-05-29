@@ -34,7 +34,7 @@ class Inputfieldcust extends StatelessWidget {
             validator: validatorCallBack,
             obscureText: isObsecure,
             decoration: InputDecoration(
-              prefixIcon: Icon(iconData , size: width*0.04) ,
+              prefixIcon: Icon(iconData , size: width*0.04 , color: AppPallete.primaryLight,) ,
               hintText: hintText,
               hintStyle: TextStyle(
                 color: AppPallete.textHint ,
@@ -43,15 +43,15 @@ class Inputfieldcust extends StatelessWidget {
                 borderRadius: BorderRadius.circular(width*0.03) ,
                 borderSide: BorderSide(
                   color: AppPallete.borderColor,
-                  width: width*0.01
+                  width: width*0.001
                 )
               ) ,
               filled: true,
               fillColor: AppPallete.white,
               focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(
-                  color: AppPallete.primary ,
-                  width: width*0.02
+                  color: AppPallete.black ,
+                  width: width*0.001
                 )
               )
             )

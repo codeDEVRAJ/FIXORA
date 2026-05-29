@@ -1,4 +1,7 @@
+import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
+import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fixora/features/customer/auth/screen/widget/togglebutton.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -49,8 +52,7 @@ class Signupcustomer extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               CircleAvatar(
-                                child: Icon(
-                                  Icons.cleaning_services, size: width * 0.05,),
+                                child: Icon(Icons.cleaning_services, size: width * 0.05,),
                                 backgroundColor: AppPallete.black,
                                 radius: width * 0.06,
                               ),
@@ -83,7 +85,7 @@ class Signupcustomer extends StatelessWidget {
           
                     ),
           
-                    SizedBox(height: width * 0.08,),
+                    SizedBox(height: width * 0.06,),
                    Text("Customer Sign Up" , style: GoogleFonts.poppins(
                      fontSize: width*0.06 ,
                      fontWeight: FontWeight.bold ,
@@ -94,31 +96,79 @@ class Signupcustomer extends StatelessWidget {
 
                    ),),
                     
-                    SizedBox(height: width*0.03,) , 
-                    Padding(padding: EdgeInsets.all(width*0.02) , 
-                    child:Container(
+                    SizedBox(height: width*0.06,) ,
+                    Container(
 
                       decoration: BoxDecoration(
-                        color: AppPallete.primaryLight
+                        gradient: AppPallete.primaryGradient ,
+                        borderRadius: BorderRadius.circular(width*0.03)
                       ),
                       child: Padding(
                         padding:  EdgeInsets.all(width *0.03),
                         child: Column(
                           children: [
                             Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(2).maxLength(10).build(), hintText: "Enter Your Name",
+                                iconData: Icons.person_outline,
                                 nameInputField: "Name", controller: nameController) ,
 
                             Inputfieldcust(validatorCallBack: ValidationBuilder().email().build(), hintText: "Enter Your Email",
+                                iconData: Icons.email,
                                 nameInputField: "Email", controller: emailController),
                             Inputfieldcust(validatorCallBack: ValidationBuilder().required().regExp(RegExp(r'^[0-9]{10}$'), "Enter Valid Phone Number").build(), hintText: "Enter Your Phone Number",
+                                iconData: Icons.phone,
                                 nameInputField: "Phone Number", controller: phoneNumberController) ,
+
+                            Inputfieldcust(validatorCallBack: ValidationBuilder().url().required("Enter a valid Photo Link").build(), hintText: "Enter Your Photo Link",
+                                nameInputField: "Photo Url", controller: photolinkController , iconData: CupertinoIcons.camera,),
+                            Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(15).maxLength(80).build(),
+                                hintText: "Enter Your Address",
+                                nameInputField: "Address",
+                                controller: addresscontroller  , iconData: CupertinoIcons.location,),
+                            Inputfieldcust(validatorCallBack: ValidationBuilder().required().regExp(RegExp(r'^[0-9]{6}$'), "Enter A Valid Pin Code").build(),
+                                hintText: "Pin Code",
+                                nameInputField: "Pin Code",
+                                controller: pincodeController ,
+                              iconData: CupertinoIcons.map_pin_ellipse,
+                            ),
                             Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(6).maxLength(8).build(), hintText: "Enter Your Password",
-                                nameInputField: "Password", controller: passwordController)
+                                iconData: Icons.lock_open_sharp,
+                                nameInputField: "Password", controller: passwordController ,
+                            isObsecure: true,
+                            ) ,
+                            Inputfieldcust(validatorCallBack: (value){
+                              if(passwordController.text != value){
+                                return "Enter Correct Confirm Password";
+                              }else{
+                                return null;
+                              }
+                            },
+                              iconData: Icons.security,
+                                hintText: "Enter Confirm Password",
+                                nameInputField: "Confirm Password", controller: cpasswordController ,
+                              isObsecure: true,
+                            )
                           ],
                         ),
                       ),
-                    )
-                    )
+                    ) , 
+                    SizedBox(height: width*0.03,) , 
+                    Padding(
+                      padding:  EdgeInsets.all(width *0.07),
+                      child: Richtextcust(firstLine: "By tapping 'Create Account', You Agree to our " , nav : "Terms of Service and Privacy Policy"),
+                    ),
+                    SizedBox(height: width*0.03,) ,
+                    Padding(
+                      padding:  EdgeInsets.fromLTRB(width*0.1, 0, width*0.1, 0),
+                      child: ButtonCust(onPressed: (){},
+                          name: "Create Account",
+                          buttonColor: AppPallete.white,
+                          backgroundColor: AppPallete.darkBlue),
+                    ) ,
+                    SizedBox(height: width*0.04,) ,
+                    Text("Already have an account ?" , style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w500 , fontSize: width*0.03 ),) ,
+                    SizedBox(height: width*0.02,) ,
+                    Text("Login to Fixora" , style: TextStyle(color: AppPallete.primary , fontSize: width*0.03 , fontWeight: FontWeight.w500),),
+                    SizedBox(height:width*0.2)
                     
                     
                   ],
