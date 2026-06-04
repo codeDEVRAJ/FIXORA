@@ -15,6 +15,8 @@ class AuthController extends GetxController{
   void login(String email , String password) async{
     isLoginLoading.value = true;
     final AuthResponse response = await authApi.login(email, password);
+    print(response.user);
+    print(response.session);
     isLoginLoading.value = false;
 
   }

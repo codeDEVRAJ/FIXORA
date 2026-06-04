@@ -11,7 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-  Get.putAsync<SupabaseService>(() async => SupabaseService());
+  await Get.putAsync<SupabaseService>(() async => SupabaseService());
   runApp(const MyApp());
 }
 
@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
           Theme.of(context).textTheme,
         ),
       ),
-      initialRoute: RouteName.logincustPage,
+      initialRoute: RouteName.authcheckPage,
       getPages: RouteName.routes,
     );
   }

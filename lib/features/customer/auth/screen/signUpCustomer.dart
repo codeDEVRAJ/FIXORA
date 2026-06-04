@@ -13,7 +13,7 @@ import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart'
 class Signupcustomer extends StatelessWidget {
   final GlobalKey<FormState> _form = GlobalKey<FormState>();
 
-  final AuthController authController = Get.put(AuthController());
+  final AuthController authController = Get.find<AuthController>();
 
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();

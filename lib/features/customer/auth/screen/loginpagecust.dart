@@ -1,8 +1,10 @@
+import 'package:fixora/features/customer/auth/controller/AuthController.dart';
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:form_validator/form_validator.dart';
 class Loginpagecust extends StatelessWidget {
@@ -10,6 +12,7 @@ class Loginpagecust extends StatelessWidget {
    final GlobalKey<FormState> _form = GlobalKey<FormState>();
 final TextEditingController emailController = TextEditingController();
 final TextEditingController passwordController = TextEditingController();
+final AuthController authController = Get.put(AuthController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -99,14 +102,17 @@ final TextEditingController passwordController = TextEditingController();
                                 SizedBox(height: width*0.06,) ,
                                 Padding(
                                   padding:  EdgeInsets.only(left: width*0.06 , right: width*0.06),
-                                  child: ButtonCust(onPressed: (){
-                                    if(_form.currentState!.validate()){
-                                      print("Fill the blanks");
-                                    }
-                                  },
-                                      name: "Sign In",
-                                      buttonColor: AppPallete.white,
-                                      backgroundColor: AppPallete.indigo),
+                                  child: Obx(()=>
+                                     ButtonCust(onPressed: (){
+                                      if(_form.currentState!.validate() && authController.isLoginLoading.value ==false ){
+                                        authController.login(emailController.text.trim(), passwordController.text.trim());
+                                        Get.offAllNamed(RouteName.custhomePage);
+                                      }
+                                    },
+                                        name:authController.isLoginLoading.value ? "...Loading" : "Sign In",
+                                        buttonColor: AppPallete.white,
+                                        backgroundColor: AppPallete.indigo),
+                                  ),
                                 ) ,
 
                                 Row(
