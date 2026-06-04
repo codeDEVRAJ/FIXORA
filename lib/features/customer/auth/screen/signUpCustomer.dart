@@ -1,7 +1,10 @@
+import 'package:fixora/features/customer/auth/controller/AuthController.dart';
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:fixora/features/customer/auth/screen/widget/togglebutton.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,6 +12,9 @@ import 'package:form_validator/form_validator.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
 class Signupcustomer extends StatelessWidget {
   final GlobalKey<FormState> _form = GlobalKey<FormState>();
+
+  final AuthController authController = Get.put(AuthController());
+
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneNumberController = TextEditingController();
@@ -17,11 +23,15 @@ class Signupcustomer extends StatelessWidget {
   final TextEditingController photolinkController = TextEditingController();
   final TextEditingController addresscontroller = TextEditingController();
   final TextEditingController pincodeController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
 
   Signupcustomer({super.key});
 
+
+
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Form(
@@ -124,6 +134,11 @@ class Signupcustomer extends StatelessWidget {
                                 hintText: "Enter Your Address",
                                 nameInputField: "Address",
                                 controller: addresscontroller  , iconData: CupertinoIcons.location,),
+                            Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(3).maxLength(12).build(),
+                                hintText: "Enter Your City Name", nameInputField: "City",
+                                controller: cityController ,
+                              iconData:Icons.location_city ,
+                            ),
                             Inputfieldcust(validatorCallBack: ValidationBuilder().required().regExp(RegExp(r'^[0-9]{6}$'), "Enter A Valid Pin Code").build(),
                                 hintText: "Pin Code",
                                 nameInputField: "Pin Code",
@@ -159,15 +174,30 @@ class Signupcustomer extends StatelessWidget {
                     SizedBox(height: width*0.03,) ,
                     Padding(
                       padding:  EdgeInsets.fromLTRB(width*0.1, 0, width*0.1, 0),
-                      child: ButtonCust(onPressed: (){},
-                          name: "Create Account",
-                          buttonColor: AppPallete.white,
-                          backgroundColor: AppPallete.darkBlue),
+                      child: Obx(() =>
+                         ButtonCust(onPressed: (){
+                          if(_form.currentState!.validate() && authController.isSignUpLoading.value == false){
+                            authController.signup(nameController.text.trim(),
+                                emailController.text.trim(), passwordController.text.trim(),
+                                pincodeController.text.trim(),
+                                addresscontroller.text.trim(), phoneNumberController.text.trim(),
+                                "customer", photolinkController.text.trim(),
+                                cityController.text.trim());
+                          }
+                        },
+                            name: authController.isSignUpLoading.value ?  "....Loading" :"Create Account",
+                            buttonColor: AppPallete.white,
+                            backgroundColor: AppPallete.darkBlue),
+                      ),
                     ) ,
                     SizedBox(height: width*0.04,) ,
                     Text("Already have an account ?" , style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w500 , fontSize: width*0.03 ),) ,
                     SizedBox(height: width*0.02,) ,
-                    Text("Login to Fixora" , style: TextStyle(color: AppPallete.primary , fontSize: width*0.03 , fontWeight: FontWeight.w500),),
+                    InkWell(
+                        onTap: (){
+                         Get.offAllNamed(RouteName.logincustPage);
+                        },
+                        child: Text("Login to Fixora" , style: TextStyle(color: AppPallete.primary , fontSize: width*0.03 , fontWeight: FontWeight.w500),)),
                     SizedBox(height:width*0.2)
                     
                     

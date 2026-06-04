@@ -1,3 +1,4 @@
+import 'package:fixora/config/supabase_service/supabaseService.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:fixora/theme/AppTheme.dart';
@@ -8,9 +9,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:supabase/supabase.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-void main() {
+void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-  GetStorage.init();
+  Get.putAsync<SupabaseService>(() async => SupabaseService());
   runApp(const MyApp());
 }
 
