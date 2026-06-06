@@ -37,8 +37,6 @@ final AuthController authController = Get.put(AuthController());
                           padding:  EdgeInsets.only(top: width*0.07),
                           child: Column(
                             children: [
-
-
                                               CircleAvatar(
                           backgroundColor: AppPallete.black,
                           radius: width*0.08,
@@ -173,7 +171,16 @@ final AuthController authController = Get.put(AuthController());
                           Navigator.pushNamed(context, RouteName.signupcustomerPage);
                         },
                           child: Text("Sign Up Now" , style: TextStyle(color: AppPallete.coralRed , fontWeight: FontWeight.w600  , fontSize: width*0.03),)) ,
-                      SizedBox(height: width*0.02,)
+                      SizedBox(height: width*0.08,) ,
+
+                      Padding(
+                        padding:  EdgeInsets.fromLTRB(width*0.4, width*0.05, width*0.04, 0),
+                        child: ButtonCust(onPressed: (){
+                          Get.toNamed(RouteName.signupProPage);
+                        },
+                            name: "Provider ?",
+                            buttonColor: AppPallete.white, backgroundColor: AppPallete.black ,iconData: Icons.home_repair_service_outlined,iconColor: AppPallete.skyBlue,),
+                      )
 
 
                     ],

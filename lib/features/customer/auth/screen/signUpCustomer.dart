@@ -6,7 +6,6 @@ import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:fixora/features/customer/auth/screen/widget/togglebutton.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:form_validator/form_validator.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';

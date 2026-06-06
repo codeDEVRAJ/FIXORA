@@ -1,11 +1,14 @@
+import 'package:fixora/config/type_def.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/gestures.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Richtextcust extends StatelessWidget {
   final String firstLine;
   final String nav;
-  const Richtextcust({super.key , required this.firstLine , required this.nav });
+  final VoidCallback onPressed;
+  const Richtextcust({super.key , required this.firstLine , required this.nav,required this.onPressed });
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +23,6 @@ class Richtextcust extends StatelessWidget {
         text: nav , style : GoogleFonts.poppins(color: AppPallete.primaryDark , fontSize: width*0.03, fontWeight: FontWeight.w400)
         )
         ]
-    ) , softWrap: true, );
+    ) , softWrap: true,);
   }
 }
