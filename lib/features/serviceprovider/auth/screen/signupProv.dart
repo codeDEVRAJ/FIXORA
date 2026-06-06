@@ -1,4 +1,5 @@
-import 'package:fixora/config/type_def.dart';
+import 'package:fixora/route/RouteName.dart';
+import 'package:get/get.dart';
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
@@ -162,7 +163,9 @@ class Signupprov extends StatelessWidget {
                     ),
                     SizedBox(height: width*0.03,) ,
                     Richtextcust(firstLine: "Already have an account ? ",
-                        nav: "Login" , ),
+                        nav: "Login" , onPressed: (){
+                      Get.toNamed(RouteName.loginproPage);
+                      },),
                     SizedBox(height: width*0.04,)
 
 

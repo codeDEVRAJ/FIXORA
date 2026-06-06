@@ -168,7 +168,7 @@ class Signupcustomer extends StatelessWidget {
                     SizedBox(height: width*0.03,) , 
                     Padding(
                       padding:  EdgeInsets.all(width *0.07),
-                      child: Richtextcust(firstLine: "By tapping 'Create Account', You Agree to our " , nav : "Terms of Service and Privacy Policy"),
+                      child: Richtextcust(firstLine: "By tapping 'Create Account', You Agree to our " , nav : "Terms of Service and Privacy Policy" , onPressed: (){},),
                     ),
                     SizedBox(height: width*0.03,) ,
                     Padding(

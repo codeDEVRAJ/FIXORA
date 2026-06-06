@@ -19,8 +19,14 @@ class Richtextcust extends StatelessWidget {
       text: TextSpan(
       text: firstLine , style: GoogleFonts.poppins(color: AppPallete.textHint , fontWeight: FontWeight.w400 , fontSize: width*0.03) ,
       children: [
+
         TextSpan(
-        text: nav , style : GoogleFonts.poppins(color: AppPallete.primaryDark , fontSize: width*0.03, fontWeight: FontWeight.w400)
+        text: nav , style : GoogleFonts.poppins(
+            color: AppPallete.primaryDark ,
+            fontSize: width*0.03,
+            fontWeight: FontWeight.w400),
+          recognizer: TapGestureRecognizer()..
+          onTap = onPressed
         )
         ]
     ) , softWrap: true,);
