@@ -5,6 +5,7 @@ import 'package:fixora/features/serviceprovider/auth/screen/signupProv.dart';
 import 'package:get/get.dart';
 import 'package:fixora/features/customer/auth/screen/signUpCustomer.dart';
 import 'package:fixora/features/customer/auth/screen/loginpagecust.dart';
+import 'package:fixora/features/serviceprovider/screen/HomePro.dart';
 class RouteName{
   static const String signupcustomerPage = "/signupcustomerPage";
   static const String logincustPage ="/logincustPage";
@@ -12,6 +13,7 @@ class RouteName{
   static const String authcheckPage = "/authcheckPage";
   static const String signupProPage = "/signupproPage";
   static const String loginproPage = "/loginproPage";
+  static const String homeproPage = "/homeproPage";
 
 
 
@@ -21,6 +23,7 @@ class RouteName{
   static String getauthcheckPage() => authcheckPage;
   static String getsignupproPage ()=> signupProPage;
   static String getloginproPage ()=> loginproPage;
+  static String gethomeproPage ()=> homeproPage;
 
   static List<GetPage> routes = [
     GetPage(name: signupcustomerPage, page: ()=>Signupcustomer() , transition: Transition.rightToLeft),
@@ -28,7 +31,8 @@ class RouteName{
     GetPage(name: custhomePage, page: ()=> Custhome()  , transition: Transition.leftToRight),
     GetPage(name: authcheckPage, page: ()=> Authcheck()) ,
     GetPage(name: signupProPage , page: ()=> Signupprov(), transition: Transition.rightToLeft),
-    GetPage(name: loginproPage, page: ()=> Loginprov() , transition: Transition.rightToLeft)
+    GetPage(name: loginproPage, page: ()=> Loginprov() , transition: Transition.rightToLeft),
+    GetPage(name: homeproPage, page: ()=> Homepro() , transition: Transition.leftToRight)
 
 
   ];

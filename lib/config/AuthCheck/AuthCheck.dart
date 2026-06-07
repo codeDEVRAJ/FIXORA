@@ -34,7 +34,7 @@ class _AuthcheckState extends State<Authcheck> {
       Get.offAllNamed(RouteName.custhomePage);
     }
     else if(role == "provider"){
-      Get.offAllNamed(RouteName.custhomePage);
+      Get.offAllNamed(RouteName.homeproPage);
     }
   }
   @override

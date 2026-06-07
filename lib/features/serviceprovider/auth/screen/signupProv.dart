@@ -1,5 +1,7 @@
+import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:get/get.dart';
+import '';
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
@@ -13,6 +15,7 @@ class Signupprov extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AuthControllerPro authControllerPro=Get.put(AuthControllerPro());
     final GlobalKey<FormState> _form = GlobalKey<FormState>();
     final TextEditingController nameController = TextEditingController();
     final TextEditingController emailController = TextEditingController();
@@ -112,18 +115,7 @@ class Signupprov extends StatelessWidget {
                                 hintText: "Enter Email",
                                 nameInputField: "Email",
                                 controller: emailController),
-                            Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(6).maxLength(8).build(), hintText: "Enter Password",
-                                nameInputField: "Password",
-                                controller: passwordController),
-                            Inputfieldcust(validatorCallBack: (value){
-                              if( passwordController.text != value){
-                                return "Enter Correct Confirm Password";
-                              }else{
-                                return null;
-                              }
-                            }, hintText: "Enter Confirm Password",
-                                nameInputField: "Confirm Password",
-                                controller: cpasswordController),
+
                             Inputfieldcust(validatorCallBack: ValidationBuilder().phone().build(),
                                 hintText: "Enter Phone Number",
                                 nameInputField: "PhoneNumber",
@@ -147,7 +139,19 @@ class Signupprov extends StatelessWidget {
                             Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(15).maxLength(50).build(),
                                 hintText: "Address",
                                 nameInputField: "Address",
-                                controller: addressController)
+                                controller: addressController),
+                            Inputfieldcust(validatorCallBack: ValidationBuilder().minLength(6).maxLength(8).build(), hintText: "Enter Password",
+                                nameInputField: "Password",
+                                controller: passwordController),
+                            Inputfieldcust(validatorCallBack: (value){
+                              if( passwordController.text != value){
+                                return "Enter Correct Confirm Password";
+                              }else{
+                                return null;
+                              }
+                            }, hintText: "Enter Confirm Password",
+                                nameInputField: "Confirm Password",
+                                controller: cpasswordController),
                           ],
                         ),
                       ),
@@ -156,10 +160,26 @@ class Signupprov extends StatelessWidget {
                     SizedBox(height: width*0.03,),
                     Padding(
                       padding:  EdgeInsets.all(width*0.04),
-                      child: ButtonCust(onPressed: (){},
-                          name: "Sign Up",
-                          buttonColor: AppPallete.offWhite,
-                          backgroundColor: AppPallete.black),
+                      child: Obx(()=>
+                         ButtonCust(onPressed: (){
+                          if(_form.currentState!.validate()  && authControllerPro.isSignUpLoading.value == false){
+                            authControllerPro.SignUpPro(emailController.text.trim(), passwordController.text.trim(),
+                                nameController.text.trim(),
+                                phoneController.text.trim(),
+                                photolinkController.text.trim(),
+                                "provider",
+                                serviceCategoryController.text.trim(),
+                                adhaarcardController.text.trim(),
+                                pancardController.text.trim(),
+                                addressController.text.trim());
+                            Get.offAllNamed(RouteName.homeproPage);
+                          }
+                          return;
+                        },
+                            name: authControllerPro.isSignUpLoading.value?"...Loading": "Sign Up",
+                            buttonColor: AppPallete.offWhite,
+                            backgroundColor: AppPallete.black),
+                      ),
                     ),
                     SizedBox(height: width*0.03,) ,
                     Richtextcust(firstLine: "Already have an account ? ",

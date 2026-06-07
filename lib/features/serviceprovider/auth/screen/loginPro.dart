@@ -1,6 +1,7 @@
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
+import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,6 +14,7 @@ class Loginprov extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AuthControllerPro authControllerPro = Get.find<AuthControllerPro>();
     final GlobalKey<FormState> _form = GlobalKey<FormState>();
     final TextEditingController emailController = TextEditingController();
     final TextEditingController passwordController = TextEditingController();
@@ -85,10 +87,21 @@ class Loginprov extends StatelessWidget {
                               SizedBox(height: width*0.03,),
                               Padding(
                                 padding:  EdgeInsets.all(width*0.03),
-                                child: ButtonCust(onPressed: (){},
-                                    name: "Sign In",
-                                    buttonColor: AppPallete.white,
-                                    backgroundColor: AppPallete.black),
+                                child: Obx(()=>
+                                   ButtonCust(onPressed: () {
+                                    if (_form.currentState!.validate() &&
+                                        authControllerPro.isLoginLoading.value==false) {
+                                      authControllerPro.LoginPro(
+                                          emailController.text.trim(),
+                                          passwordController.text.trim());
+                                      Get.offAllNamed(RouteName.homeproPage);
+                                    }
+                                    return;
+                                  },
+                                      name: authControllerPro.isSignUpLoading.value?"...Loading": "Sign In",
+                                      buttonColor: AppPallete.white,
+                                      backgroundColor: AppPallete.black),
+                                ),
                               ),
                               Row(
                                 children: [

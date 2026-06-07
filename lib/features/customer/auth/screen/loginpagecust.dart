@@ -106,6 +106,7 @@ final AuthController authController = Get.put(AuthController());
                                         authController.login(emailController.text.trim(), passwordController.text.trim());
                                         Get.offAllNamed(RouteName.custhomePage);
                                       }
+                                      return;
                                     },
                                         name:authController.isLoginLoading.value ? "...Loading" : "Sign In",
                                         buttonColor: AppPallete.white,
