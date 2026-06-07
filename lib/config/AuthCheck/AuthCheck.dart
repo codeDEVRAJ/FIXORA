@@ -31,10 +31,10 @@ class _AuthcheckState extends State<Authcheck> {
     final role = session.user.userMetadata?['role'];
     
     if(role == "customer"){
-      Get.offAllNamed(RouteName.custhomePage);
+      Get.offAllNamed(RouteName.custbottomnavPage);
     }
     else if(role == "provider"){
-      Get.offAllNamed(RouteName.homeproPage);
+      Get.offAllNamed(RouteName.probottomnavPage);
     }
   }
   @override

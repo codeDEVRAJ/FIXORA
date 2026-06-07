@@ -101,12 +101,20 @@ final AuthController authController = Get.put(AuthController());
                                 Padding(
                                   padding:  EdgeInsets.only(left: width*0.06 , right: width*0.06),
                                   child: Obx(()=>
-                                     ButtonCust(onPressed: (){
-                                      if(_form.currentState!.validate() && authController.isLoginLoading.value ==false ){
-                                        authController.login(emailController.text.trim(), passwordController.text.trim());
-                                        Get.offAllNamed(RouteName.custhomePage);
-                                      }
-                                      return;
+                                     ButtonCust(onPressed: ()async{
+                                       try {
+                                         if (_form.currentState!.validate() &&
+                                             authController.isLoginLoading
+                                                 .value == false) {
+                                          await authController.login(
+                                               emailController.text.trim(),
+                                               passwordController.text.trim());
+                                           Get.offAllNamed(
+                                               RouteName.custhomePage);
+                                         }
+                                       }catch(e){
+                                         Get.snackbar("Invalid Credentials", "Please enter a valid email or password");
+                                       }
                                     },
                                         name:authController.isLoginLoading.value ? "...Loading" : "Sign In",
                                         buttonColor: AppPallete.white,

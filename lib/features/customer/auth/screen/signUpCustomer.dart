@@ -175,6 +175,7 @@ class Signupcustomer extends StatelessWidget {
                       padding:  EdgeInsets.fromLTRB(width*0.1, 0, width*0.1, 0),
                       child: Obx(() =>
                          ButtonCust(onPressed: (){
+                           try{
                           if(_form.currentState!.validate() && authController.isSignUpLoading.value == false){
                             authController.signup(nameController.text.trim(),
                                 emailController.text.trim(), passwordController.text.trim(),
@@ -182,7 +183,10 @@ class Signupcustomer extends StatelessWidget {
                                 addresscontroller.text.trim(), phoneNumberController.text.trim(),
                                 "customer", photolinkController.text.trim(),
                                 cityController.text.trim());
-                          }
+                          }}catch(e){
+                             print(e);
+                             Get.snackbar("Invalid Information", "Please enter a valid information for sign up",duration: Duration(seconds :(3)), snackStyle: SnackStyle.FLOATING , snackPosition: SnackPosition.TOP , );
+                           }
                         },
                             name: authController.isSignUpLoading.value ?  "....Loading" :"Create Account",
                             buttonColor: AppPallete.white,

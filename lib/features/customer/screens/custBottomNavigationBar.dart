@@ -1,0 +1,39 @@
+import 'package:fixora/features/customer/screens/custHome.dart';
+import 'package:fixora/features/customer/screens/custNotificationPage.dart';
+import 'package:fixora/features/customer/screens/custProfilePage.dart';
+import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/material.dart';
+import 'package:fixora/features/customer/controller/custHomeController.dart';
+import 'package:get/get.dart';
+
+class Custbottomnavigationbar extends StatelessWidget {
+   Custbottomnavigationbar({super.key});
+
+  final CustHomeController custHomeController = Get.put(CustHomeController());
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      Custhome(),
+      Custnotificationpage(),
+      Custprofilepage()
+    ];
+    return Obx(()=>
+    Scaffold(
+      body: pages[custHomeController.myIndex.value],
+      bottomNavigationBar: BottomNavigationBar(
+          currentIndex: custHomeController.myIndex.value,
+          onTap: (index){
+            custHomeController.myIndex.value = index;
+          },
+          selectedIconTheme: IconThemeData(color: AppPallete.accent ),
+          selectedLabelStyle: TextStyle(color: AppPallete.accentSoft),
+          items:[ BottomNavigationBarItem(icon: Icon(Icons.home), label:  "Home",) ,
+          BottomNavigationBarItem(icon: Icon(Icons.notification_add_outlined) , label: "Notify"),
+            BottomNavigationBarItem(icon: Icon(Icons.account_circle_outlined) , label: "Profile")
+          ] ,
+      ),
+    )
+    );
+  }
+}

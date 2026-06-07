@@ -12,12 +12,10 @@ class AuthController extends GetxController{
     authApi = AuthApi(SupabaseService.supabaseClient);
   }
 
-  void login(String email , String password) async{
-    isLoginLoading.value = true;
-    final AuthResponse response = await authApi.login(email, password);
-    print(response.user);
-    print(response.session);
-    isLoginLoading.value = false;
+  Future<void> login(String email , String password) async{
+      isLoginLoading.value = true;
+      final AuthResponse response = await authApi.login(email, password);
+      isLoginLoading.value = false;
 
   }
   void signup(String name , String email,String password,

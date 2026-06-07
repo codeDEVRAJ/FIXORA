@@ -1,7 +1,9 @@
 import 'package:fixora/config/AuthCheck/AuthCheck.dart';
+import 'package:fixora/features/customer/screens/custBottomNavigationBar.dart';
 import 'package:fixora/features/customer/screens/custHome.dart';
 import 'package:fixora/features/serviceprovider/auth/screen/loginPro.dart';
 import 'package:fixora/features/serviceprovider/auth/screen/signupProv.dart';
+import 'package:fixora/features/serviceprovider/screen/probottomnavigation.dart';
 import 'package:get/get.dart';
 import 'package:fixora/features/customer/auth/screen/signUpCustomer.dart';
 import 'package:fixora/features/customer/auth/screen/loginpagecust.dart';
@@ -14,6 +16,8 @@ class RouteName{
   static const String signupProPage = "/signupproPage";
   static const String loginproPage = "/loginproPage";
   static const String homeproPage = "/homeproPage";
+  static const String custbottomnavPage= "/custbottomnavPage";
+  static const String probottomnavPage="/probottomnavPage";
 
 
 
@@ -24,6 +28,8 @@ class RouteName{
   static String getsignupproPage ()=> signupProPage;
   static String getloginproPage ()=> loginproPage;
   static String gethomeproPage ()=> homeproPage;
+  static String getcustbottomnavPage ()=> custbottomnavPage;
+  static String getprobottomnavPage()=> getprobottomnavPage();
 
   static List<GetPage> routes = [
     GetPage(name: signupcustomerPage, page: ()=>Signupcustomer() , transition: Transition.rightToLeft),
@@ -32,7 +38,9 @@ class RouteName{
     GetPage(name: authcheckPage, page: ()=> Authcheck()) ,
     GetPage(name: signupProPage , page: ()=> Signupprov(), transition: Transition.rightToLeft),
     GetPage(name: loginproPage, page: ()=> Loginprov() , transition: Transition.rightToLeft),
-    GetPage(name: homeproPage, page: ()=> Homepro() , transition: Transition.leftToRight)
+    GetPage(name: homeproPage, page: ()=> Homepro() , transition: Transition.leftToRight),
+    GetPage(name: custbottomnavPage, page:()=> Custbottomnavigationbar()),
+    GetPage(name: probottomnavPage, page: ()=> Probottomnavigation())
 
 
   ];
