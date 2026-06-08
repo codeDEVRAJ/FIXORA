@@ -25,6 +25,11 @@ class MyApp extends StatelessWidget {
       title: 'Fixora',
       debugShowCheckedModeBanner: false,
       theme:  ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: AppPallete.offWhite,
+        appBarTheme: AppBarTheme(
+          color: AppPallete.transparent,
+        ),
         colorScheme: ColorScheme(brightness: Brightness.light,
             primary: AppPallete.primary,
             onPrimary: AppPallete.onPrimary,
@@ -37,6 +42,7 @@ class MyApp extends StatelessWidget {
         textTheme: GoogleFonts.interTextTheme(
           Theme.of(context).textTheme,
         ),
+
       ),
       initialRoute: RouteName.authcheckPage,
       getPages: RouteName.routes,
