@@ -1,5 +1,8 @@
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/SearchFieldForCustomer.dart';
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/centerCardFindPro.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Custhome extends StatelessWidget {
@@ -64,7 +67,53 @@ class Custhome extends StatelessWidget {
               child: Column(
                 children: [
                   Searchfieldforcustomer(),
+                  SizedBox(height: width*0.03,) ,
+                  Container(
+                    child:Column(
+                      children: [
+                        Row(
+                          children: [
+                            Text("All Categories" ,style: GoogleFonts.sora(color: Colors.black , fontWeight: FontWeight.bold , fontSize: width*0.04),) ,
+                            Spacer(),
+                            Text("See All",style: TextStyle(color: Colors.black , fontSize: width*0.03 , fontWeight: FontWeight.w700),),
 
+                          ],
+                        ),
+                        SizedBox(height: width*0.02,) ,
+                        SizedBox(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                Categoriesbox(iconData: Icons.format_paint_outlined,
+                                    onPressed: (){},
+                                    name: "Painting"),
+                                Categoriesbox(iconData: Icons.cleaning_services_sharp, onPressed: (){},
+                                    name: "Cleaning") ,
+                                Categoriesbox(iconData: Icons.water_drop_outlined,
+                                    onPressed: (){},
+                                    name: "Plumbing"),
+                                Categoriesbox(iconData: Icons.music_video_sharp, onPressed: (){},
+                                    name: "Events") ,
+                                Categoriesbox(iconData: Icons.spa_outlined,
+                                    onPressed: (){},
+                                    name: "Spa"),
+                                Categoriesbox(iconData: Icons.cut_outlined, onPressed: (){},
+                                    name: "Haircut") ,
+                                Categoriesbox(iconData: CupertinoIcons.tree,
+                                    onPressed: (){},
+                                    name: "Gardening"),
+
+
+                              ],
+                            ),
+                          ),
+                        ) ,
+                        SizedBox(height : width*0.03) ,
+                        Centercardfindpro()
+                      ],
+                    ),
+                  )
                 ],
               ),
             ),
