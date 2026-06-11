@@ -1,6 +1,8 @@
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/RecommendedForYouHome.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/SearchFieldForCustomer.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/centerCardFindPro.dart';
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/topratedpro_cust_home.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -110,7 +112,74 @@ class Custhome extends StatelessWidget {
                           ),
                         ) ,
                         SizedBox(height : width*0.03) ,
-                        Centercardfindpro()
+                        Centercardfindpro() ,
+                        SizedBox(height: width*0.03,) ,
+                        Column(
+                          children: [
+                            Row(
+                              children: [
+                                Text("Top Rated Providers" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.04, fontWeight: FontWeight.w900),) ,
+                                Spacer(),
+                                TextButton(onPressed: (){}, child: Text("View All >" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.03),)) ,
+                                SizedBox(height: width*0.03,)
+                              ],
+                            ),
+                            SizedBox(
+                                child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+
+                                    child: Row(
+                                      children: [
+                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
+                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
+                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
+                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",)
+                                      ],
+                                    )))
+                          ],
+                        ) ,
+                        SizedBox(height: width*0.03,) ,
+                        Column(
+                          children: [
+
+                            Row(children: [
+                              Text("Recommended for you" ,style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width
+                              *0.04),) ,
+                              Spacer(),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: AppPallete.textHint.withOpacity(0.3),
+                                  borderRadius: BorderRadius.circular(width*0.03)
+                                ),
+                                child : Padding(
+                                  padding:  EdgeInsets.all(width*0.01),
+                                  child: Text("New Services" ,style : TextStyle(color : AppPallete.black , fontSize: width
+                                  *0.02 , fontWeight: FontWeight.w600)),
+                                )
+                              ) ,
+
+                            ],),
+                            SizedBox(height: width*0.02,),
+                            Recommendedforyouhome(hours: "4hr",
+                                photoUrl: "assets/custhomecard.png" ,
+                                description: "We Clean your house perfectly",
+                                rating: "4.5",
+                                name: "Full Home Cleaning",
+                                rupees: "1200"),
+                            Recommendedforyouhome(hours: "4hr",
+                                photoUrl: "assets/custhomecard.png" ,
+                                description: "We Clean your house perfectly",
+                                rating: "4.5",
+                                name: "Full Home Cleaning",
+                                rupees: "1200"),
+                            Recommendedforyouhome(hours: "4hr",
+                                photoUrl: "assets/custhomecard.png" ,
+                                description: "We Clean your house perfectly",
+                                rating: "4.5",
+                                name: "Full Home Cleaning",
+                                rupees: "1200")
+                          ],
+                        )
                       ],
                     ),
                   )

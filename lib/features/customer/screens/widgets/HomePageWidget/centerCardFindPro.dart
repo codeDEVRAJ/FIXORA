@@ -50,12 +50,11 @@ class Centercardfindpro extends StatelessWidget {
                        width: width*0.6,
                           child: Text(
                             "Book top-rated Pros near you",
-                            textAlign: TextAlign.center,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.sora(
+                            style: GoogleFonts.poppins(
                               fontWeight: FontWeight.bold,
-                              fontSize: width * 0.06,
+                              fontSize: width * 0.07,
                               color: AppPallete.white,
                             ),
                           ),
