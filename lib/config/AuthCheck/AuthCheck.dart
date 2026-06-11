@@ -27,6 +27,10 @@ class _AuthcheckState extends State<Authcheck> {
       Get.offAllNamed(RouteName.logincustPage);
       return;
     }
+    if(session.user.emailConfirmedAt == null){
+      Get.offAllNamed(RouteName.verifyemailcustPage);
+      return;
+    }
 
     final role = session.user.userMetadata?['role'];
     

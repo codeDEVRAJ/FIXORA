@@ -174,15 +174,16 @@ class Signupcustomer extends StatelessWidget {
                     Padding(
                       padding:  EdgeInsets.fromLTRB(width*0.1, 0, width*0.1, 0),
                       child: Obx(() =>
-                         ButtonCust(onPressed: (){
+                         ButtonCust(onPressed: ()async{
                            try{
                           if(_form.currentState!.validate() && authController.isSignUpLoading.value == false){
-                            authController.signup(nameController.text.trim(),
+                            await authController.signup(nameController.text.trim(),
                                 emailController.text.trim(), passwordController.text.trim(),
                                 pincodeController.text.trim(),
                                 addresscontroller.text.trim(), phoneNumberController.text.trim(),
                                 "customer", photolinkController.text.trim(),
                                 cityController.text.trim());
+                            Get.offAllNamed(RouteName.verifyemailcustPage , arguments:[ emailController.text.trim(), passwordController.text.trim()],);
                           }}catch(e){
                              print(e);
                              Get.snackbar("Invalid Information", "Please enter a valid information for sign up",duration: Duration(seconds :(3)), snackStyle: SnackStyle.FLOATING , snackPosition: SnackPosition.TOP , );

@@ -110,7 +110,7 @@ final AuthController authController = Get.put(AuthController());
                                                emailController.text.trim(),
                                                passwordController.text.trim());
                                            Get.offAllNamed(
-                                               RouteName.custhomePage);
+                                               RouteName.custbottomnavPage);
                                          }
                                        }catch(e){
                                          Get.snackbar("Invalid Credentials", "Please enter a valid email or password");

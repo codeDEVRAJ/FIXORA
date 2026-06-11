@@ -9,7 +9,8 @@ class Betterbutton extends StatelessWidget {
   final double pad;
   final double h;
   final double fs;
-  const Betterbutton ({super.key,required this.fs, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor , required this.w});
+  final VoidCallback onPressed;
+  const Betterbutton ({super.key,required this.fs,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor , required this.w});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class Betterbutton extends StatelessWidget {
     return SizedBox(
       width:  w,
       height: h,
-      child: ElevatedButton(onPressed: (){},
+      child: ElevatedButton(onPressed: onPressed,
           style: ElevatedButton.styleFrom(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(br),

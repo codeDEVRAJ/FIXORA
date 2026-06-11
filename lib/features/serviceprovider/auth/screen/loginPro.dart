@@ -94,7 +94,7 @@ class Loginprov extends StatelessWidget {
                                       authControllerPro.LoginPro(
                                           emailController.text.trim(),
                                           passwordController.text.trim());
-                                      Get.offAllNamed(RouteName.homeproPage);
+                                      Get.offAllNamed(RouteName.probottomnavPage);
                                     }
                                     return;
                                   },

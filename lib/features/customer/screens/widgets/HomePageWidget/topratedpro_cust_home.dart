@@ -74,6 +74,7 @@ class TopratedproCustHome extends StatelessWidget {
                   Expanded(child: Text('"${description}"', maxLines: 2, overflow:TextOverflow.ellipsis ,style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w500 , fontSize: width*0.03),)) ,
                   SizedBox(width: width*0.02,) ,
                   Betterbutton(pad: width*0.02,
+                      onPressed: (){},
                       ele: width*0.02,
                       br: width*0.05,
                       name: "Book",

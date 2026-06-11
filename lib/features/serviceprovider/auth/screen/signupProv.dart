@@ -172,7 +172,7 @@ class Signupprov extends StatelessWidget {
                                 adhaarcardController.text.trim(),
                                 pancardController.text.trim(),
                                 addressController.text.trim());
-                            Get.offAllNamed(RouteName.homeproPage);
+                            Get.snackbar("Check email", "We have sent an confirmation link please click " , snackPosition: SnackPosition.BOTTOM , colorText: AppPallete.white , backgroundColor: AppPallete.black , duration: Duration(seconds: (3)));
                           }
                           return;
                         },

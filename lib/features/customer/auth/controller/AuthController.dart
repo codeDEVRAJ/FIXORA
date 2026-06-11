@@ -18,12 +18,17 @@ class AuthController extends GetxController{
       isLoginLoading.value = false;
 
   }
-  void signup(String name , String email,String password,
+  Future<void> signup(String name , String email,String password,
       String pincode ,
       String address , String phone , String role , String photolink , String city
       ) async{
     isSignUpLoading.value = true;
     final AuthResponse response = await authApi.signup( email, password ,city , name, role ,phone ,address,pincode , photolink );
+    Get.snackbar(
+      "Check Email",
+      "We have sent a confirmation email. Please verify your account.",
+      snackPosition: SnackPosition.BOTTOM,
+    );
     isSignUpLoading.value = false;
 
   }
