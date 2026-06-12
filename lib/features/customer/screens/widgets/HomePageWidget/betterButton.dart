@@ -8,9 +8,11 @@ class Betterbutton extends StatelessWidget {
   final double ele;
   final double pad;
   final double h;
+  final Color? iconColor;
   final double fs;
   final VoidCallback onPressed;
-  const Betterbutton ({super.key,required this.fs,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor , required this.w});
+  final IconData? iconData;
+  const Betterbutton ({super.key,required this.fs, this.iconColor = Colors.white , this.iconData,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor , required this.w});
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +30,17 @@ class Betterbutton extends StatelessWidget {
             elevation: ele ,
             padding: EdgeInsets.all(pad)
           ),
-          child: Text(name , style: TextStyle(
-            fontSize: fs,
-            fontWeight: FontWeight.bold
-          ),)),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(iconData , size: width*0.04,color: iconColor,),
+              SizedBox(width: width*0.02,) ,
+              Text(name , style: TextStyle(
+                fontSize: fs,
+                fontWeight: FontWeight.bold
+              ),),
+            ],
+          )),
     );
   }
 }
