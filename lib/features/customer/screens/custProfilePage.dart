@@ -1,13 +1,18 @@
+import 'package:fixora/features/customer/controller/CustProfileController.dart';
+import 'package:fixora/features/customer/model/custProfileModel.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/features/customer/screens/widgets/custProfilewidget/AccountDetailsContainer.dart';
 import 'package:fixora/features/customer/screens/widgets/custProfilewidget/preferncescontainer.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Custprofilepage extends StatelessWidget {
-  const Custprofilepage({super.key});
+   Custprofilepage({super.key});
+   final CustProfileController custProfileController = Get.put(CustProfileController());
 
-  @override
+   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -15,12 +20,11 @@ class Custprofilepage extends StatelessWidget {
         title: Text("My Profile" , style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.05,fontWeight: FontWeight.bold),) ,
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body:Obx(()=>custProfileController.isProfilLoaded.value ? Center(child: CircularProgressIndicator(),) : SingleChildScrollView(
         child: Padding(   padding:  EdgeInsets.all(width*0.03),
           child: Column(
             children: [
-
-              SizedBox(
+         SizedBox(
                 width: width,
                 child: Card(
                   elevation: width*0.03,
@@ -38,9 +42,22 @@ class Custprofilepage extends StatelessWidget {
                         children: [
                       Stack(
                             children: [
-                              CircleAvatar(
-                                  radius : mWidth*0.15,
-                                  backgroundImage:  AssetImage("assets/custhomecard.png")),
+
+                                 Obx(() {
+
+                                   return CircleAvatar(
+                                       radius: mWidth * 0.15,
+                                       backgroundImage: custProfileController.CustData.value!.photolink != null &&
+                                           custProfileController.CustData.value!.photolink.isNotEmpty
+                                           ? NetworkImage(custProfileController.CustData.value!.photolink)
+                                           :
+                                       NetworkImage(
+                                           "https://images.unsplash.com/photo-1499996860823-5214fcc65f8f?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cmFuZG9tJTIwcGVyc29ufGVufDB8fDB8fHww")
+
+                                   );
+                                 }
+                                 ),
+
                               Positioned(
                                   right :0,
                                   bottom : 0,
@@ -53,9 +70,9 @@ class Custprofilepage extends StatelessWidget {
                             ) ,
 
                           SizedBox(height: mWidth*0.03,) ,
-                          Text("Devraj" ,style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: mWidth*0.05),) ,
+                          Text( custProfileController.CustData.value!.name ?? "" ,style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: mWidth*0.05),) ,
                           SizedBox(height: mWidth*0.02,),
-                          Text("Abc Building Def Chowk",style: TextStyle(color: AppPallete.black.withOpacity(0.6) , fontSize: mWidth*0.03 ,fontWeight: FontWeight.w500),softWrap: true,textAlign: TextAlign.center,overflow: TextOverflow.ellipsis,),
+                          Text(custProfileController.CustData.value!.address ?? "",style: TextStyle(color: AppPallete.black.withOpacity(0.6) , fontSize: mWidth*0.03 ,fontWeight: FontWeight.w500),softWrap: true,textAlign: TextAlign.center,),
                           SizedBox(height: mWidth*0.02,),
                           Divider(thickness: mWidth*0.004,color: AppPallete.black.withOpacity(0.2),endIndent: mWidth*0.02 , indent: mWidth*0.02,),
                           SizedBox(width: mWidth*0.02,) ,
@@ -107,12 +124,6 @@ class Custprofilepage extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                SizedBox(width: mWidth*0.03,) ,
-                                Container(
-                                  height: mWidth*0.125,
-                                  width: mWidth*0.005,
-                                  color: AppPallete.black.withOpacity(0.2),
-                                ),
 
                               ],
                             ),
@@ -154,21 +165,21 @@ class Custprofilepage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Accountdetailscontainer(onPressed: (){},
-                              name: "Devraj",
+                              name: custProfileController.CustData.value!.name ?? "",
                               iconData: Icons.person_outline,
                               cardname: "Full Name") ,
                           Accountdetailscontainer(onPressed: (){},
-                              name: "4578985623",
+                              name: custProfileController.CustData.value!.phone ?? "",
                               iconData: Icons.person_outline,
                               cardname: "Phone Number"),
                           Accountdetailscontainer(onPressed: (){},
-                              name: "randomdevraj@exampl.com",
+                              name: custProfileController.CustData.value!.email ?? "",
                               iconData: Icons.person_outline,
                               cardname: "Email Address") ,
                           Accountdetailscontainer(onPressed: (){},
-                              name: "City",
+                              name: custProfileController.CustData.value!.city ?? "",
                               iconData: Icons.person_outline,
-                              cardname: "Mumbai")
+                              cardname: "City")
                         ],
                       );
                     }),
@@ -198,7 +209,7 @@ class Custprofilepage extends StatelessWidget {
                             children: [
                               Text("Home" , style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
                               SizedBox(height: width*0.03,) ,
-                              Text("Abc Chowk Def building 290 Room NO , asghdsdhsjdsajdhs ",overflow: TextOverflow.ellipsis, maxLines: 3, style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w600 , fontSize: width*0.03),) ,
+                              Text("${custProfileController.CustData.value!.address ?? ""} ${custProfileController.CustData.value!.pincode} ",overflow: TextOverflow.ellipsis, maxLines: 3, style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w600 , fontSize: width*0.03),) ,
 
                             ],
                           ),
@@ -245,7 +256,10 @@ class Custprofilepage extends StatelessWidget {
 
 
                   Betterbutton(fs: width*0.03,
-                      onPressed: (){},
+                      onPressed: (){
+                     custProfileController.GetCustLogOut();
+                     Get.offAllNamed(RouteName.authcheckPage);
+                      },
                       h: width*0.12,
                       pad: width*0.03,
                       ele: width*0.012,
@@ -265,6 +279,7 @@ class Custprofilepage extends StatelessWidget {
           ),
         )
       ),
+      )
 
     );
   }

@@ -1,3 +1,4 @@
+import 'package:fixora/features/customer/controller/CustProfileController.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/RecommendedForYouHome.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/SearchFieldForCustomer.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
@@ -9,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Custhome extends StatelessWidget {
   const Custhome({super.key});
-
   @override
   Widget build(BuildContext context) {
     double width= MediaQuery.of(context).size.width;
