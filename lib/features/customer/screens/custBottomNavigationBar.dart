@@ -1,3 +1,4 @@
+import 'package:fixora/features/customer/screens/CustProviderList.dart';
 import 'package:fixora/features/customer/screens/custHome.dart';
 import 'package:fixora/features/customer/screens/custNotificationPage.dart';
 import 'package:fixora/features/customer/screens/custProfilePage.dart';
@@ -15,6 +16,7 @@ class Custbottomnavigationbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final pages = [
       Custhome(),
+      Custproviderlist(),
       Custnotificationpage(),
       Custprofilepage()
     ];
@@ -28,7 +30,10 @@ class Custbottomnavigationbar extends StatelessWidget {
           },
           selectedIconTheme: IconThemeData(color: AppPallete.accent ),
           selectedLabelStyle: TextStyle(color: AppPallete.accentSoft),
+        unselectedIconTheme: IconThemeData(color: AppPallete.black),
+        unselectedLabelStyle: TextStyle(color: AppPallete.black),
           items:[ BottomNavigationBarItem(icon: Icon(Icons.home), label:  "Home",) ,
+            BottomNavigationBarItem(icon: Icon(Icons.home_repair_service_outlined ,), label: "Providers"),
           BottomNavigationBarItem(icon: Icon(Icons.notification_add_outlined) , label: "Notify"),
             BottomNavigationBarItem(icon: Icon(Icons.account_circle_outlined) , label: "Profile")
           ] ,

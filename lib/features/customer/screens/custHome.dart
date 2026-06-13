@@ -7,9 +7,12 @@ import 'package:fixora/features/customer/screens/widgets/HomePageWidget/toprated
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Custhome extends StatelessWidget {
-  const Custhome({super.key});
+   Custhome({super.key});
+  final CustProfileController custProfileController = Get.put(CustProfileController());
+  final TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     double width= MediaQuery.of(context).size.width;
@@ -19,171 +22,182 @@ class Custhome extends StatelessWidget {
         titleSpacing: 0,
         title: Padding(
           padding:  EdgeInsets.only(left: width*0.02, right: width*0.02),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
+          child: Obx(()=>
+            custProfileController.isProfilLoaded.value ?Center(
+              child:Container(),
+            )  :  Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
 
-              CircleAvatar(
-                backgroundColor: AppPallete.orange,
-                radius: width*0.05,
-                backgroundImage: NetworkImage("https://tse1.explicit.bing.net/th/id/OIP.tcEjr6Iaj5yoh2by2XB2LQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"),
-              ),
-              SizedBox(width: width*0.02,),
-
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("WELCOME BACK" ,style: TextStyle(color: AppPallete.textSecondary, fontSize: width*0.03 ,fontWeight: FontWeight.w700),),
-                    SizedBox(height: width*0.01,),
-                    Text("Hi , Devraj! 👏",style: GoogleFonts.sora(color: AppPallete.black, fontWeight: FontWeight.w900 , fontSize: width*0.04),)
-                  ],
+                CircleAvatar(
+                  backgroundColor: AppPallete.orange,
+                  radius: width*0.05,
+                  backgroundImage: custProfileController.CustData.value!.photolink != null && custProfileController.CustData.value!.photolink.isNotEmpty ?NetworkImage(custProfileController.CustData.value!.photolink) : NetworkImage("https://tse1.explicit.bing.net/th/id/OIP.tcEjr6Iaj5yoh2by2XB2LQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"),
                 ),
+                SizedBox(width: width*0.02,),
 
-              Spacer(),
-
-                  Padding(
-                    padding:  EdgeInsets.only(right: width*0.04),
-                    child: CircleAvatar(
-                      backgroundColor: AppPallete.white,
-                      radius: width*0.05,
-                      child: Icon(Icons.notifications_outlined , size: width*0.04,color: AppPallete.black,),
-                    ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("WELCOME BACK" ,style: TextStyle(color: AppPallete.textSecondary, fontSize: width*0.03 ,fontWeight: FontWeight.w700),),
+                      SizedBox(height: width*0.01,),
+                      Text("Hi , ${custProfileController.CustData.value!.name ?? ""}! 👏",style: GoogleFonts.sora(color: AppPallete.black, fontWeight: FontWeight.w900 , fontSize: width*0.04),)
+                    ],
                   ),
-                  SizedBox(width: width*0.02,),
-                  Padding(
-                    padding:  EdgeInsets.only(right: width*0.04),
-                    child: CircleAvatar(
-                      backgroundColor: AppPallete.white,
-                      radius: width*0.05,
-                      child: Icon(Icons.home_repair_service_outlined ,size: width*0.03,color: AppPallete.black,),
+
+                Spacer(),
+
+                    Padding(
+                      padding:  EdgeInsets.only(right: width*0.04),
+                      child: CircleAvatar(
+                        backgroundColor: AppPallete.white,
+                        radius: width*0.05,
+                        child: Icon(Icons.notifications_outlined , size: width*0.04,color: AppPallete.black,),
+                      ),
                     ),
-                  )
-              ]),
+                    SizedBox(width: width*0.02,),
+                    Padding(
+                      padding:  EdgeInsets.only(right: width*0.04),
+                      child: CircleAvatar(
+                        backgroundColor: AppPallete.white,
+                        radius: width*0.05,
+                        child: Icon(Icons.home_repair_service_outlined ,size: width*0.03,color: AppPallete.black,),
+                      ),
+                    )
+                ]),
+          ),
         )
       ),
-      body: SingleChildScrollView(
+      body:  SingleChildScrollView(
         child: LayoutBuilder(builder: (BuildContext context , BoxConstraints constraint){
           return Center(
             child: Padding(
               padding:  EdgeInsets.all(width*0.03),
-              child: Column(
-                children: [
-                  Searchfieldforcustomer(),
-                  SizedBox(height: width*0.03,) ,
-                  Container(
-                    child:Column(
-                      children: [
-                        Row(
-                          children: [
-                            Text("All Categories" ,style: GoogleFonts.sora(color: Colors.black , fontWeight: FontWeight.bold , fontSize: width*0.04),) ,
-                            Spacer(),
-                            Text("See All",style: TextStyle(color: Colors.black , fontSize: width*0.03 , fontWeight: FontWeight.w700),),
+              child: Obx(()=>
+                 custProfileController.isProfilLoaded.value ? Center(child: CircularProgressIndicator(),):Column(
+                  children: [
 
-                          ],
-                        ),
-                        SizedBox(height: width*0.02,) ,
-                        SizedBox(
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: [
-                                Categoriesbox(iconData: Icons.format_paint_outlined,
-                                    onPressed: (){},
-                                    name: "Painting"),
-                                Categoriesbox(iconData: Icons.cleaning_services_sharp, onPressed: (){},
-                                    name: "Cleaning") ,
-                                Categoriesbox(iconData: Icons.water_drop_outlined,
-                                    onPressed: (){},
-                                    name: "Plumbing"),
-                                Categoriesbox(iconData: Icons.music_video_sharp, onPressed: (){},
-                                    name: "Events") ,
-                                Categoriesbox(iconData: Icons.spa_outlined,
-                                    onPressed: (){},
-                                    name: "Spa"),
-                                Categoriesbox(iconData: Icons.cut_outlined, onPressed: (){},
-                                    name: "Haircut") ,
-                                Categoriesbox(iconData: CupertinoIcons.tree,
-                                    onPressed: (){},
-                                    name: "Gardening"),
+                       Searchfieldforcustomer(
+                        location: custProfileController.CustData.value!.city ?? "",
+                         searchController: searchController,
 
-
-                              ],
-                            ),
-                          ),
-                        ) ,
-                        SizedBox(height : width*0.03) ,
-                        Centercardfindpro() ,
-                        SizedBox(height: width*0.03,) ,
-                        Column(
-                          children: [
-                            Row(
-                              children: [
-                                Text("Top Rated Providers" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.04, fontWeight: FontWeight.w900),) ,
-                                Spacer(),
-                                TextButton(onPressed: (){}, child: Text("View All >" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.03),)) ,
-                                SizedBox(height: width*0.03,)
-                              ],
-                            ),
-                            SizedBox(
-                                child: SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-
-                                    child: Row(
-                                      children: [
-                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
-                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
-                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
-                                        TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",)
-                                      ],
-                                    )))
-                          ],
-                        ) ,
-                        SizedBox(height: width*0.03,) ,
-                        Column(
-                          children: [
-
-                            Row(children: [
-                              Text("Recommended for you" ,style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width
-                              *0.04),) ,
-                              Spacer(),
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: AppPallete.textHint.withOpacity(0.3),
-                                  borderRadius: BorderRadius.circular(width*0.03)
-                                ),
-                                child : Padding(
-                                  padding:  EdgeInsets.all(width*0.01),
-                                  child: Text("New Services" ,style : TextStyle(color : AppPallete.black , fontSize: width
-                                  *0.02 , fontWeight: FontWeight.w600)),
-                                )
-                              ) ,
-
-                            ],),
-                            SizedBox(height: width*0.02,),
-                            Recommendedforyouhome(hours: "4hr",
-                                photoUrl: "assets/custhomecard.png" ,
-                                description: "We Clean your house perfectly",
-                                rating: "4.5",
-                                name: "Full Home Cleaning",
-                                rupees: "1200"),
-                            Recommendedforyouhome(hours: "4hr",
-                                photoUrl: "assets/custhomecard.png" ,
-                                description: "We Clean your house perfectly",
-                                rating: "4.5",
-                                name: "Full Home Cleaning",
-                                rupees: "1200"),
-                            Recommendedforyouhome(hours: "4hr",
-                                photoUrl: "assets/custhomecard.png" ,
-                                description: "We Clean your house perfectly",
-                                rating: "4.5",
-                                name: "Full Home Cleaning",
-                                rupees: "1200")
-                          ],
-                        )
-                      ],
                     ),
-                  )
-                ],
+                    SizedBox(height: width*0.03,) ,
+                    Container(
+                      child:Column(
+                        children: [
+                          Row(
+                            children: [
+                              Text("All Categories" ,style: GoogleFonts.sora(color: Colors.black , fontWeight: FontWeight.bold , fontSize: width*0.04),) ,
+                              Spacer(),
+                              Text("See All",style: TextStyle(color: Colors.black , fontSize: width*0.03 , fontWeight: FontWeight.w700),),
+
+                            ],
+                          ),
+                          SizedBox(height: width*0.02,) ,
+                          SizedBox(
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  Categoriesbox(iconData: Icons.format_paint_outlined,
+                                      onPressed: (){},
+                                      name: "Painting"),
+                                  Categoriesbox(iconData: Icons.cleaning_services_sharp, onPressed: (){},
+                                      name: "Cleaning") ,
+                                  Categoriesbox(iconData: Icons.water_drop_outlined,
+                                      onPressed: (){},
+                                      name: "Plumbing"),
+                                  Categoriesbox(iconData: Icons.music_video_sharp, onPressed: (){},
+                                      name: "Events") ,
+                                  Categoriesbox(iconData: Icons.spa_outlined,
+                                      onPressed: (){},
+                                      name: "Spa"),
+                                  Categoriesbox(iconData: Icons.cut_outlined, onPressed: (){},
+                                      name: "Haircut") ,
+                                  Categoriesbox(iconData: CupertinoIcons.tree,
+                                      onPressed: (){},
+                                      name: "Gardening"),
+
+
+                                ],
+                              ),
+                            ),
+                          ) ,
+                          SizedBox(height : width*0.03) ,
+                          Centercardfindpro() ,
+                          SizedBox(height: width*0.03,) ,
+                          Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Text("Top Rated Providers" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.04, fontWeight: FontWeight.w900),) ,
+                                  Spacer(),
+                                  TextButton(onPressed: (){}, child: Text("View All >" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.03),)) ,
+                                  SizedBox(height: width*0.03,)
+                                ],
+                              ),
+                              SizedBox(
+                                  child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+
+                                      child: Row(
+                                        children: [
+                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
+                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
+                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
+                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",)
+                                        ],
+                                      )))
+                            ],
+                          ) ,
+                          SizedBox(height: width*0.03,) ,
+                          Column(
+                            children: [
+
+                              Row(children: [
+                                Text("Recommended for you" ,style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width
+                                *0.04),) ,
+                                Spacer(),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: AppPallete.textHint.withOpacity(0.3),
+                                    borderRadius: BorderRadius.circular(width*0.03)
+                                  ),
+                                  child : Padding(
+                                    padding:  EdgeInsets.all(width*0.01),
+                                    child: Text("New Services" ,style : TextStyle(color : AppPallete.black , fontSize: width
+                                    *0.02 , fontWeight: FontWeight.w600)),
+                                  )
+                                ) ,
+
+                              ],),
+                              SizedBox(height: width*0.02,),
+                              Recommendedforyouhome(hours: "4hr",
+                                  photoUrl: "assets/custhomecard.png" ,
+                                  description: "We Clean your house perfectly",
+                                  rating: "4.5",
+                                  name: "Full Home Cleaning",
+                                  rupees: "1200"),
+                              Recommendedforyouhome(hours: "4hr",
+                                  photoUrl: "assets/custhomecard.png" ,
+                                  description: "We Clean your house perfectly",
+                                  rating: "4.5",
+                                  name: "Full Home Cleaning",
+                                  rupees: "1200"),
+                              Recommendedforyouhome(hours: "4hr",
+                                  photoUrl: "assets/custhomecard.png" ,
+                                  description: "We Clean your house perfectly",
+                                  rating: "4.5",
+                                  name: "Full Home Cleaning",
+                                  rupees: "1200")
+                            ],
+                          )
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
           );

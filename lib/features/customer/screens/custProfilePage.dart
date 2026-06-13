@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Custprofilepage extends StatelessWidget {
    Custprofilepage({super.key});
-   final CustProfileController custProfileController = Get.put(CustProfileController());
+   final CustProfileController custProfileController = Get.find<CustProfileController>();
 
    @override
   Widget build(BuildContext context) {

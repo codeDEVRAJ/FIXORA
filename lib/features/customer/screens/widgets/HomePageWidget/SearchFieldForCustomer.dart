@@ -3,8 +3,9 @@ import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 class Searchfieldforcustomer extends StatelessWidget {
-  final TextEditingController searchController = TextEditingController();
-   Searchfieldforcustomer({super.key });
+  final String location;
+  final TextEditingController searchController ;
+   Searchfieldforcustomer({super.key , required this.location , required this.searchController});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +37,7 @@ class Searchfieldforcustomer extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Icon(Icons.location_on_outlined , size: width*0.05,color: AppPallete.black,),
-                        Text("Mumbai", style: TextStyle(color: AppPallete.black,fontSize: width*0.03 ,fontWeight: FontWeight.w600),)
+                        Text(location, style: TextStyle(color: AppPallete.black,fontSize: width*0.03 ,fontWeight: FontWeight.w600),)
                       ],
                     ),
                   ),
