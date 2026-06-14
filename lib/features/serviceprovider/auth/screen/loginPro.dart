@@ -88,15 +88,21 @@ class Loginprov extends StatelessWidget {
                               Padding(
                                 padding:  EdgeInsets.all(width*0.03),
                                 child: Obx(()=>
-                                   ButtonCust(onPressed: () {
+                                   ButtonCust(onPressed: () async{
+                                     try{
                                     if (_form.currentState!.validate() &&
                                         authControllerPro.isLoginLoading.value==false) {
-                                      authControllerPro.LoginPro(
+                                      await authControllerPro.LoginPro(
                                           emailController.text.trim(),
                                           passwordController.text.trim());
                                       Get.offAllNamed(RouteName.probottomnavPage);
-                                    }
-                                    return;
+                                      Get.snackbar("Login Succesfull" , "");
+                                    }}
+                                     catch(e){
+                                       print(e);
+                                       Get.snackbar("Invalid Credential", "Please enter a valid credential");
+                                     }
+
                                   },
                                       name: authControllerPro.isSignUpLoading.value?"...Loading": "Sign In",
                                       buttonColor: AppPallete.white,
