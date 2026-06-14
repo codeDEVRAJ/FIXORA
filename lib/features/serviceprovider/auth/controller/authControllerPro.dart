@@ -14,13 +14,13 @@ class AuthControllerPro extends GetxController{
   }
 
 
-  void LoginPro(String email , String password)async{
+  Future<void> LoginPro(String email , String password)async{
     isLoginLoading.value = true;
     final AuthResponse response = await authApiPro.loginPro(email, password);
     isLoginLoading.value = false;
   }
 
-  void SignUpPro(String email , String password , String name , String phone , String photolink , String role , String servicecategory, String adhaarcard , String pancard, String address)async{
+  Future<void> SignUpPro(String email , String password , String name , String phone , String photolink , String role , String servicecategory, String adhaarcard , String pancard, String address)async{
     isSignUpLoading.value = true;
     final AuthResponse authResponse = await authApiPro.signUpPro(email, password, name, phone, photolink, role, servicecategory, adhaarcard, pancard, address) ;
     isSignUpLoading.value = false;

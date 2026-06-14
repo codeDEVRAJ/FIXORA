@@ -161,19 +161,34 @@ class Signupprov extends StatelessWidget {
                     Padding(
                       padding:  EdgeInsets.all(width*0.04),
                       child: Obx(()=>
-                         ButtonCust(onPressed: (){
-                          if(_form.currentState!.validate()  && authControllerPro.isSignUpLoading.value == false){
-                            authControllerPro.SignUpPro(emailController.text.trim(), passwordController.text.trim(),
-                                nameController.text.trim(),
-                                phoneController.text.trim(),
-                                photolinkController.text.trim(),
-                                "provider",
-                                serviceCategoryController.text.trim(),
-                                adhaarcardController.text.trim(),
-                                pancardController.text.trim(),
-                                addressController.text.trim());
-                            Get.snackbar("Check email", "We have sent an confirmation link please click " , snackPosition: SnackPosition.BOTTOM , colorText: AppPallete.white , backgroundColor: AppPallete.black , duration: Duration(seconds: (3)));
-                          }
+                         ButtonCust(onPressed: ()async{
+                           try {
+                             if (_form.currentState!.validate() &&
+                                 authControllerPro.isSignUpLoading.value ==
+                                     false) {
+                               await authControllerPro.SignUpPro(
+                                   emailController.text.trim(),
+                                   passwordController.text.trim(),
+                                   nameController.text.trim(),
+                                   phoneController.text.trim(),
+                                   photolinkController.text.trim(),
+                                   "provider",
+                                   serviceCategoryController.text.trim(),
+                                   adhaarcardController.text.trim(),
+                                   pancardController.text.trim(),
+                                   addressController.text.trim());
+                               Get.offAllNamed(RouteName.verifyemailproPage, arguments: [emailController.text.trim() , passwordController.text.trim()]);
+                               Get.snackbar("Check email",
+                                   "We have sent an confirmation link please click ",
+                                   snackPosition: SnackPosition.BOTTOM,
+                                   colorText: AppPallete.white,
+                                   backgroundColor: AppPallete.black,
+                                   duration: Duration(seconds: (3)));
+                             }
+                           }catch(e){
+                             print(e);
+                             Get.snackbar("Invalid Information", "Please enter a valid information for sign up",duration: Duration(seconds :(3)), snackStyle: SnackStyle.FLOATING , snackPosition: SnackPosition.TOP , );
+                           }
                           return;
                         },
                             name: authControllerPro.isSignUpLoading.value?"...Loading": "Sign Up",
