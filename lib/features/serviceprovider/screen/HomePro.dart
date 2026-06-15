@@ -1,9 +1,14 @@
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
-import 'package:fixora/features/serviceprovider/screen/widget/earningContainers.dart';
+import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
+import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/incomingrequestpro.dart';
+import 'package:fixora/features/serviceprovider/screen/widget/Homewidgetspro/QuickActionPro.dart';
+import 'package:fixora/features/serviceprovider/screen/widget/Homewidgetspro/TodaysScedulePRo.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase/supabase.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -26,13 +31,16 @@ class Homepro extends StatelessWidget {
                 radius: width*0.06,
               ),
               SizedBox(width: width*0.03,) ,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("Welcome Back",softWrap: true,style: TextStyle(color: AppPallete.black.withOpacity(0.5) ,fontSize: width*0.04, fontWeight: FontWeight.w600 ,) ,),
-                  SizedBox(height: width*0.01,),
-                  Text("Devraj" ,style: GoogleFonts.sora(fontWeight: FontWeight.bold, fontSize: width*0.05, color: AppPallete.black),) ,
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Welcome Back",softWrap: true,style: TextStyle(color: AppPallete.black.withOpacity(0.5) ,fontSize: width*0.04, fontWeight: FontWeight.w600 ,) ,),
+                    SizedBox(height: width*0.01,),
+                    Text("Devraj" ,style: GoogleFonts.sora(fontWeight: FontWeight.bold, fontSize: width*0.05, color: AppPallete.black),) ,
+                  ],
+                ),
               ),
               Spacer() ,
               Container(
@@ -53,44 +61,172 @@ class Homepro extends StatelessWidget {
         body: SingleChildScrollView(
           child: Center(
             child: Padding(
-              padding:  EdgeInsets.all(width*0.02),
+              padding:  EdgeInsets.all(width*0.03),
               child: Column(children: [
                 SizedBox(width: width,
-                child: Card(
-                  elevation: width*0.03,
-                  shadowColor: AppPallete.black.withOpacity(0.2),
-                  color: AppPallete.skyBlue.withOpacity(0.2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(width*0.03)
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: AppPallete.blueGradient,
+                    borderRadius: BorderRadiusGeometry.circular(width*0.03) ,
+                    boxShadow: [BoxShadow(
+                      color: AppPallete.offWhite,
+                      blurRadius: width*0.02,
+                      spreadRadius: width*0.02
+                    )],
                   ),
                   child: Padding(
                     padding:  EdgeInsets.all(width*0.03),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("TODAYS EARNINGS", style: TextStyle(color: AppPallete.textHint ,fontSize: width*0.03, fontWeight: FontWeight.w700),),
-                        Text("₹ 500",style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.1),),
+                        Text("Revenue Overview" ,style: GoogleFonts.sora(fontWeight: FontWeight.bold , fontSize: width*0.05, color: AppPallete.royalBlue),),
+                        SizedBox(height: width*0.05,),
+                        Text("TODAYS EARNINGS", style: TextStyle(color: AppPallete.black.withOpacity(0.7) ,fontSize: width*0.03, fontWeight: FontWeight.w700),),
+                        Text("₹ 500",style: GoogleFonts.sora(color: AppPallete.royalBlue , fontWeight: FontWeight.bold , fontSize: width*0.1),),
                         SizedBox(height: width*0.03,),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Earningcontainers(
-                                name: "Monthly Total",
-                                answer: "₹ 450"),
-                            SizedBox(width: width*0.06,) ,
-                            Earningcontainers(
-                                name: "Jobs Done",
-                                answer: "120",
-                               )
-                          ],
-                        )
+
+                            SizedBox(
+                              height : width*0.4,
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    Earningcontainers(
+                                        name: "Monthly Total",
+                                        iconData: Icons.wallet,
+                                        color: AppPallete.purple,
+                                        answer: "₹ 450"),
+                                    Earningcontainers(
+                                      name: "Jobs Done",
+                                      iconData: Icons.timeline,
+                                      color: AppPallete.lightGreen,
+                                      answer: "120",
+                                    ),
+                                    Earningcontainers(
+                                      name: "AVG Rating",
+                                      iconData: Icons.star_border_purple500,
+                                      color: AppPallete.deepOrange,
+                                      answer: "4.5",
+                                    )
+                                  ],
+                                ),
+                              ),
+                            )
+
+
 
                       ],
                     ),
                   ),
                 ),
                 ),
+
+                SizedBox(height : width *0.03) ,
+                Column(crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: [
+                        Text("Incoming Requests" ,style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),) ,
+                        Spacer(),
+                        Text("View All" ,style: TextStyle(color: AppPallete.skyBlue , fontWeight: FontWeight.w600 , fontSize: width*0.03),) ,
+                        SizedBox(width: width*0.02,),
+                        Icon(CupertinoIcons.forward , size: width*0.04 , color: AppPallete.skyBlue,) ,
+
+                      ],
+                    ) ,
+                    SizedBox(height: width*0.03,) ,
+                    SizedBox(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            Incomingrequestpro(name: "Code",
+                                address: "Abc Chowk Def Building",
+                                photoUrl: "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
+                                reqServ: "Plumbing service",
+                                totalRs: "58493"),
+                            Incomingrequestpro(name: "Code",
+                                address: "Abc Chowk Def Building",
+                                photoUrl: "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
+                                reqServ: "Plumbing service",
+                                totalRs: "58493"),
+                            Incomingrequestpro(name: "Code",
+                                address: "Abc Chowk Def Building",
+                                photoUrl: "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
+                                reqServ: "Plumbing service",
+                                totalRs: "58493"),
+
+                          ],
+                        ),
+                      ),
+                    ) ,
+
+
+                  ],
+                ),
+                SizedBox(height: width*0.03,) ,
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        Text("Today's Schedule",style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
+                        Spacer() ,
+                        Text("View All" ,style: TextStyle(color: AppPallete.royalBlue, fontWeight: FontWeight.bold , fontSize: width*0.03),),
+                        IconButton(onPressed: (){},
+                            icon: Icon(CupertinoIcons.forward , size: width*0.03 , color: AppPallete.royalBlue,)) ,
+                      ],
+                    ),
+                    SizedBox(height: width*0.03,) ,
+                    Todaysscedulepro(address: "Abd Chowk Srf Building",
+                        name: "Devraj",
+                        photoUrl:  "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
+                        rupees: "456", service: "Plumbing")
+
+
+                  ],
+                ),
+                SizedBox(height: width*0.03,),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                        Text("Quick Action" ,style: TextStyle(color: AppPallete.black ,fontSize: width*0.04 , fontWeight: FontWeight.bold),),
+                    SizedBox(height: width*0.03,) ,
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppPallete.white ,
+                        borderRadius: BorderRadiusGeometry.circular(width*0.03),
+                        border: Border.all(color: AppPallete.textHint , width: width*0.002) ,boxShadow: [
+                          BoxShadow(
+                            color: AppPallete.textHint.withOpacity(0.2),
+                            blurRadius: width*0.02 ,
+                            spreadRadius: width*0.02
+                          )
+                      ]
+                      ),
+                      child: Padding(padding: EdgeInsets.all(width*0.03),
+                        child: GridView.count(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                            crossAxisCount: 3,
+                          crossAxisSpacing: width*0.03,
+                          mainAxisSpacing: width*0.03,
+                          childAspectRatio: 0.9,
+                          children: [
+                            Quickactionpro(iconData : Icons.wallet_rounded, name: "WALLET",) ,
+                            Quickactionpro(iconData : Icons.star_border, name: "REVIEWS",) ,
+                            Quickactionpro(iconData : Icons.stacked_line_chart, name: "INSIGHTS",) ,
+                            Quickactionpro(iconData : Icons.safety_check, name: "SAFETY CHECK",) ,
+                            Quickactionpro(iconData : Icons.chat_bubble_outline, name: "CHATS",)
+                            ,Quickactionpro(iconData : Icons.support, name: "SUPPORT",)
+                            ,Quickactionpro(iconData : CupertinoIcons.square_stack_3d_up, name: "WALLET",) ,
+                          ],
+                        ),
+                      ),
+                    )
+
+                  ],
+                )
+
                 
               ],),
             ),

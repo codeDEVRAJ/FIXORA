@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 class Betterbutton extends StatelessWidget {
-  final double w ;
+  final double? w ;
   final String name;
   final double br;
   final Color backgroundColor;
@@ -12,7 +12,7 @@ class Betterbutton extends StatelessWidget {
   final double fs;
   final VoidCallback onPressed;
   final IconData? iconData;
-  const Betterbutton ({super.key,required this.fs, this.iconColor = Colors.white , this.iconData,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor , required this.w});
+  const Betterbutton ({super.key,required this.fs, this.iconColor = Colors.white , this.iconData,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor ,  this.w});
 
   @override
   Widget build(BuildContext context) {

@@ -3,8 +3,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:get/get.dart';
 class SupabaseService extends GetxService{
   @override
-  void onInit() async{
-    await Supabase.initialize(url: appUrl, anonKey: appKey);
+  void onInit() {
+     Supabase.initialize(url: appUrl, anonKey: appKey);
     super.onInit();
   }
 
