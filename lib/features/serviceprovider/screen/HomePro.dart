@@ -5,6 +5,7 @@ import 'package:fixora/features/serviceprovider/controller/prohomeController.dar
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/incomingrequestpro.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/Homewidgetspro/QuickActionPro.dart';
+import 'package:fixora/features/serviceprovider/screen/widget/Homewidgetspro/RecentReviewsSection.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/Homewidgetspro/TodaysScedulePRo.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
@@ -17,7 +18,6 @@ import 'package:get/get.dart';
 class Homepro extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
    Homepro({super.key});
-
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -225,8 +225,33 @@ class Homepro extends StatelessWidget {
                     )
 
                   ],
-                )
+                ),
+                SizedBox(height: width*0.03,),
+                ListView(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,children: [
+                  Column(
+                    children: [
+                      Text("Recent Reviews" ,softWrap: true, style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),) ,
+                      SizedBox(height: width*0.03,) ,
 
+                      Recentreviewssection(
+                        review : "This guy is honest and have reasonable price",
+                        rating : "4.5" ,
+                        name : "pratham" ,
+                        imageLink : "https://tse2.mm.bing.net/th/id/OIP.RbVFlrgKhnEzFexM3zHhtwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                      ),
+                      Recentreviewssection(
+                          review : "This guy is honest and have reasonable price",
+                          rating : "4.5" ,
+                          name : "pratham" ,
+                          imageLink : "https://tse2.mm.bing.net/th/id/OIP.RbVFlrgKhnEzFexM3zHhtwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                      )
+
+                    ],
+                  ),
+              ]
+                )
                 
               ],),
             ),
