@@ -9,7 +9,7 @@ class AuthApiPro{
     final AuthResponse response = await supabaseClient.auth.signInWithPassword(email:email,password: password);
     return response;
   }
-  Future<AuthResponse> signUpPro(String email, String password , String name , String phone , String photolink , String role ,String servicecategory , String adhaarcard,String pancard , String address)async{
+  Future<AuthResponse> signUpPro(String email, String password , String name , String phone , String photolink , String role ,String servicecategory , String adhaarcard,String pancard , String address, String profession , String certification)async{
     final AuthResponse response =await supabaseClient.auth.signUp(email:email,password: password, data: {
       'name' : name,
       'phone':phone,
@@ -18,7 +18,9 @@ class AuthApiPro{
       'servicecategory':servicecategory,
       'adhaarcard':adhaarcard,
       'pancard':pancard,
-      'address':address
+      'address':address ,
+      'profession' :profession,
+      'certification' : certification
     }) ;
     return response;
   }

@@ -20,9 +20,9 @@ class AuthControllerPro extends GetxController{
     isLoginLoading.value = false;
   }
 
-  Future<void> SignUpPro(String email , String password , String name , String phone , String photolink , String role , String servicecategory, String adhaarcard , String pancard, String address)async{
+  Future<void> SignUpPro(String email , String password , String name , String phone , String photolink , String role , String servicecategory, String adhaarcard , String pancard, String address, String profession , String certification)async{
     isSignUpLoading.value = true;
-    final AuthResponse authResponse = await authApiPro.signUpPro(email, password, name, phone, photolink, role, servicecategory, adhaarcard, pancard, address) ;
+    final AuthResponse authResponse = await authApiPro.signUpPro(email, password, name, phone, photolink, role, servicecategory, adhaarcard, pancard, address, profession ,certification) ;
     isSignUpLoading.value = false;
   }
   Future<void> SignOutPro() async{

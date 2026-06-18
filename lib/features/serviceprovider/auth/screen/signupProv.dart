@@ -27,6 +27,8 @@ class Signupprov extends StatelessWidget {
     final TextEditingController adhaarcardController = TextEditingController();
     final TextEditingController pancardController = TextEditingController();
     final TextEditingController addressController = TextEditingController();
+    final TextEditingController professionController = TextEditingController();
+    final TextEditingController certificationController = TextEditingController();
     return Scaffold(
       body: SingleChildScrollView(
         child: Form(
@@ -176,7 +178,10 @@ class Signupprov extends StatelessWidget {
                                    serviceCategoryController.text.trim(),
                                    adhaarcardController.text.trim(),
                                    pancardController.text.trim(),
-                                   addressController.text.trim());
+                                   addressController.text.trim(),
+                                 professionController.text.trim(),
+                                 certificationController.text.trim()
+                               );
                                Get.offAllNamed(RouteName.verifyemailproPage, arguments: [emailController.text.trim() , passwordController.text.trim()]);
                                Get.snackbar("Check email",
                                    "We have sent an confirmation link please click ",

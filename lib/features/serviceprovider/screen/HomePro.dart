@@ -1,6 +1,7 @@
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
+import 'package:fixora/features/serviceprovider/controller/proProfileController.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/incomingrequestpro.dart';
@@ -17,45 +18,48 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
 class Homepro extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
+  final ProProfileController proProfileController = Get.put(ProProfileController());
    Homepro({super.key});
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return Obx(()=>
-      Scaffold(
+     proProfileController.isProProfileLoaded.value ? Center(child: CircularProgressIndicator(),)  :Scaffold(
         appBar: AppBar(
-          title: Row(
-            children: [
-              CircleAvatar(
-                backgroundImage: NetworkImage("https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png"),
-                radius: width*0.06,
-              ),
-              SizedBox(width: width*0.03,) ,
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Welcome Back",softWrap: true,style: TextStyle(color: AppPallete.black.withOpacity(0.5) ,fontSize: width*0.04, fontWeight: FontWeight.w600 ,) ,),
-                    SizedBox(height: width*0.01,),
-                    Text("Devraj" ,style: GoogleFonts.sora(fontWeight: FontWeight.bold, fontSize: width*0.05, color: AppPallete.black),) ,
-                  ],
+          title: Obx(()=>
+             Row(
+              children: [
+                CircleAvatar(
+                  backgroundImage: proProfileController.ProData.value?.photolink != null && proProfileController.ProData.value!.photolink!.isNotEmpty ? NetworkImage(proProfileController.ProData.value!.photolink!) : NetworkImage("https://tse2.mm.bing.net/th/id/OIP.KAEr3oIB8Wzk2NzLh4pLZQHaHa?w=1920&h=1920&rs=1&pid=ImgDetMain&o=7&rm=3"),
+                  radius: width*0.06,
                 ),
-              ),
-              Spacer() ,
-              Container(
-                decoration: BoxDecoration(
-                  color: AppPallete.white,
-                  borderRadius: BorderRadius.circular(width*0.03) ,
+                SizedBox(width: width*0.03,) ,
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Welcome Back",overflow: TextOverflow.ellipsis,style: TextStyle(color: AppPallete.black.withOpacity(0.5) ,fontSize: width*0.04, fontWeight: FontWeight.w600 ,) ,),
+                      SizedBox(height: width*0.01,),
+                      Text(proProfileController.ProData.value!.name ?? "",style: GoogleFonts.sora(fontWeight: FontWeight.bold, fontSize: width*0.05, color: AppPallete.black),) ,
+                    ],
+                  ),
                 ),
-                child: IconButton(onPressed : (){} , icon: Icon(Icons.notifications_none, color: AppPallete.black, size: width*0.03)),
-              ) ,
-              Switch(value: proHomeController.isOnline.value,
-                  onChanged: (value){
-      
-                  })
-      
-            ],
+                Spacer() ,
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppPallete.white,
+                    borderRadius: BorderRadius.circular(width*0.03) ,
+                  ),
+                  child: IconButton(onPressed : (){} , icon: Icon(Icons.notifications_none, color: AppPallete.black, size: width*0.03)),
+                ) ,
+                Switch(value: proHomeController.isOnline.value,
+                    onChanged: (value){
+
+                    })
+
+              ],
+            ),
           ),
         ),
         body: SingleChildScrollView(
