@@ -62,11 +62,15 @@ class Homepro extends StatelessWidget {
             ),
           ),
         ),
+        floatingActionButton: FloatingActionButton(onPressed: (){
+          Get.toNamed(RouteName.addserviceproPage);
+        }, shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(width*0.04),),elevation: width*0.03,splashColor: AppPallete.purple.withOpacity(0.3),foregroundColor: AppPallete.black,backgroundColor: AppPallete.offWhite , child: Icon(Icons.home_repair_service_outlined,size: width*0.04,color: AppPallete.black,),),
         body: SingleChildScrollView(
           child: Center(
             child: Padding(
               padding:  EdgeInsets.all(width*0.03),
               child: Column(children: [
+
                 SizedBox(width: width,
                 child: Container(
                   decoration: BoxDecoration(

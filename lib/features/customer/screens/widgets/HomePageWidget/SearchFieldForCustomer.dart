@@ -47,6 +47,7 @@ class Searchfieldforcustomer extends StatelessWidget {
               SizedBox(width: width*0.03,) ,
 
               Inputfield(controller:searchController,
+                  wi: width*0.5,
                   iconData: Icons.search,
                   hintText: "Search Services")
 

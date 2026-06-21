@@ -4,13 +4,14 @@ class Inputfield extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
   final IconData iconData;
-  const Inputfield({super.key , required this.controller , required this.iconData, required this.hintText});
+  final double wi;
+  const Inputfield({super.key , required this.wi , required this.controller , required this.iconData, required this.hintText});
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return SizedBox(
-      width: width*0.5,
+      width: wi,
       child: TextField(
         controller: controller,
         onChanged: (value){
@@ -35,14 +36,17 @@ class Inputfield extends StatelessWidget {
           filled: true,
           enabledBorder: OutlineInputBorder(
             borderRadius:BorderRadius.circular(width*0.03),
-            borderSide: BorderSide.none
+            borderSide: BorderSide(
+              color : AppPallete.black.withOpacity(0.3) ,
+              width : width *0.005
+            )
           ),
           prefixIcon: Icon(iconData , size: width*0.06 ,color: AppPallete.textHint,),
           focusedBorder: OutlineInputBorder(
               borderRadius:BorderRadius.circular(width*0.03),
             borderSide: BorderSide(
-              color: AppPallete.borderGray ,
-              width: width*0.02,
+              color: AppPallete.black.withOpacity(0.5) ,
+              width: width*0.001,
               strokeAlign: 1
             )
           )

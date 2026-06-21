@@ -1,5 +1,4 @@
 import 'package:fixora/features/customer/model/CustProfileModel.dart';
-import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 class CustProfileApi{
   final SupabaseClient supabaseClient;
@@ -11,7 +10,7 @@ class CustProfileApi{
       return null;
     }
     final data = await supabaseClient.from('Customer').select().eq('id', user.id).single();
-    if(data== null){
+    if(data.isEmpty){
       return null;
     }
     return CustProfileModel.fromJson(data);

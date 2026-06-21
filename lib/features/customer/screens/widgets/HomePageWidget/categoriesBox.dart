@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 class Categoriesbox extends StatelessWidget {
   final IconData iconData;
   final String name;
+  final Color foregroundColor;
+  final Color backGroundColor;
   final VoidCallback onPressed;
-  const Categoriesbox({super.key, required this.iconData , required this.onPressed , required this.name});
+  const Categoriesbox({super.key , required this.foregroundColor , required this.backGroundColor, required this.iconData , required this.onPressed , required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,7 @@ class Categoriesbox extends StatelessWidget {
         children: [
           Card(
             elevation: width*0.02,
-            color: AppPallete.white,
+            color: backGroundColor,
             shadowColor: AppPallete.textHint.withOpacity(0.4),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(width*0.04) ,
@@ -28,7 +30,7 @@ class Categoriesbox extends StatelessWidget {
 
           ),
           SizedBox(height: width*0.03,) ,
-          Text(name , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w500 , fontSize:width*0.03 ),)
+          Text(name , style: TextStyle(color: foregroundColor , fontWeight: FontWeight.w500 , fontSize:width*0.03 ),)
         ],
       ),
     );
