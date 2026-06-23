@@ -83,6 +83,8 @@ class Verifyemailcustpage extends StatelessWidget {
                         ) ,
                         SizedBox(height: width*0.05,)  ,
                         Betterbutton(fs: width*0.05,
+
+                            extPad:width*0.02,
                             onPressed: ()async{
                           try {
                             final response = await Supabase.instance.client.auth
@@ -139,6 +141,8 @@ class Verifyemailcustpage extends StatelessWidget {
               ),
               SizedBox(height: width*0.2,) ,
               Betterbutton(fs: width*0.04,
+
+                  extPad:width*0.02,
                   onPressed: (){
                 Get.offAllNamed(RouteName.logincustPage);
                   },

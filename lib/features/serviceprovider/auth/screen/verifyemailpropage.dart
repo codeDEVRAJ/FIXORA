@@ -92,6 +92,7 @@ class Verifyemailpropage extends StatelessWidget {
                               Padding(
                                 padding:  EdgeInsets.all(mWidth*0.05),
                                 child: Betterbutton(fs: mWidth*0.03,
+                                    extPad:width*0.02,
                                     onPressed: ()async{try {
                                       final response =await Supabase.instance.client.auth.signInWithPassword(
                                           email: emailAdd,

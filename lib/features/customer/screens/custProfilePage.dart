@@ -256,6 +256,8 @@ class Custprofilepage extends StatelessWidget {
 
 
                   Betterbutton(fs: width*0.03,
+
+                      extPad:width*0.02,
                       onPressed: (){
                      custProfileController.GetCustLogOut();
                      Get.offAllNamed(RouteName.authcheckPage);

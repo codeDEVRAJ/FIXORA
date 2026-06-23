@@ -71,6 +71,8 @@ class Custprovlistcard extends StatelessWidget {
             Text(location,style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.03),) ,
             SizedBox(height: width*0.02,),
             Betterbutton(fs: width*0.03,
+
+                extPad:width*0.02,
                 onPressed: (){},
                 h: width*0.1,
                 pad: width*0.03,

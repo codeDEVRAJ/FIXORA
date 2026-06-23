@@ -1,10 +1,12 @@
 import 'dart:math';
 
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/inputfield.dart';
 import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,6 +19,7 @@ class Addservicepro extends StatelessWidget {
   final TextEditingController shortdescController =TextEditingController();
   final TextEditingController chargesController = TextEditingController();
   final TextEditingController durationController  = TextEditingController();
+  final TextEditingController operationalareaController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +85,7 @@ class Addservicepro extends StatelessWidget {
                         child: Dropdownmenupro(label: "Category",
                             items: const['cleaning','automobile','painting' ,'carpainter' ,'event manager','plumbing','electronics'],
                             onChanged: (newValue){
-                          proaddservicecontroller.selectedCategory = newValue as RxString;
+                          proaddservicecontroller.selectedCategory = newValue!;
                             }
                         ),
                       ),
@@ -221,8 +224,95 @@ class Addservicepro extends StatelessWidget {
                         SizedBox(height: maxWidth*0.03,),
                         Text("Operational Area",style: TextStyle(color: AppPallete.black,fontSize: maxWidth*0.03 , fontWeight: FontWeight.w600),) ,
                         SizedBox(height: width*0.03,) ,
+                        Inputfield(wi: width,
+                            controller: operationalareaController,
+                            iconData: Icons.map_outlined,
+                            hintText: "E.g. Mumbai ,Navi mumbai ,Pune") ,
+                        SizedBox(height: maxWidth*0.03,),
+                        Text("Available days",style: TextStyle(color: AppPallete.black,fontSize: maxWidth*0.03 , fontWeight: FontWeight.w600),) ,
+                        SizedBox(height: maxWidth*0.03,) ,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Obx(() => Betterbutton(
+                              fs: maxWidth*0.04,
+                              extPad:maxWidth*0.02,
+                              onPressed: () {
+                                proaddservicecontroller
+                                    .is7daysavailable
+                                    .value =1;
+                              },
+                              h: maxWidth*0.2,
+                              pad: maxWidth*0.03,
+                              ele: maxWidth*0.03,
+                              br: maxWidth*0.03,
+                              w:width*0.35,
+                              name: "Available 7 Days",
+                              iconData: Icons.event_available,
+                              iconColor: proaddservicecontroller.is7daysavailable.value == 1? AppPallete.royalBlue : AppPallete.textHint,
+                              backgroundColor:
+                              proaddservicecontroller
+                                  .is7daysavailable
+                                  .value== 1
+                                  ? AppPallete.lightBlue
+                                  : AppPallete.white,
 
+                              foregroundColor:
+                              proaddservicecontroller
+                                  .is7daysavailable
+                                  .value == 1
+                                  ? AppPallete.royalBlue
+                                  : AppPallete.textHint,
+                            )),
 
+                        Obx(() => Betterbutton(
+                          fs: maxWidth*0.04,
+                          extPad:maxWidth*0.02,
+                          onPressed: () {
+                            proaddservicecontroller
+                                .is7daysavailable
+                                .value =2;
+                          },
+
+                          h: maxWidth*0.2,
+                          pad: maxWidth*0.03,
+                          ele: maxWidth*0.03,
+                          br: maxWidth*0.03,
+                          iconColor: proaddservicecontroller.is7daysavailable.value == 2? AppPallete.textHint : AppPallete.royalBlue,
+                          iconData : CupertinoIcons.hourglass_tophalf_fill,
+                          w: maxWidth*0.35,
+                          name: "Available 6 Days",
+
+                          backgroundColor:
+                          proaddservicecontroller
+                              .is7daysavailable
+                              .value== 2
+                              ? AppPallete.lightBlue
+                              : AppPallete.white,
+
+                          foregroundColor:
+                          proaddservicecontroller
+                              .is7daysavailable
+                              .value== 2
+                              ? AppPallete.royalBlue
+                              : AppPallete.textHint,
+                        ))
+                          ],
+                        ),
+                        SizedBox(height: width*0.03,),
+                        Row(
+                          children: [
+                            Column(
+                              children: [
+                                Text("Start Time",softWrap:true,style: TextStyle(color: AppPallete.textHint ,fontWeight: FontWeight.w500,fontSize: maxWidth*0.03 ),),
+                                SizedBox(height: maxWidth*0.02,),
+                                Container(
+                                  child: TimePickerDialog(initialTime: TimeOfDay(hour: 12, minute: 00)),
+                                )
+                              ],
+                            )
+                          ],
+                        )
                       ],
                     ),
                   ),

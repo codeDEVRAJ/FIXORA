@@ -12,35 +12,43 @@ class Betterbutton extends StatelessWidget {
   final double fs;
   final VoidCallback onPressed;
   final IconData? iconData;
-  const Betterbutton ({super.key,required this.fs, this.iconColor = Colors.white , this.iconData,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor ,  this.w});
+  final double extPad;
+  const Betterbutton ({super.key,required this.extPad,required this.fs, this.iconColor = Colors.white , this.iconData,required this.onPressed, required this.h ,required this.pad  , required this.ele ,required this.br, required this.name , required this.backgroundColor , required this.foregroundColor ,  this.w});
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return SizedBox(
-      width:  w,
-      height: h,
-      child: ElevatedButton(onPressed: onPressed,
-          style: ElevatedButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(br),
-            ) ,
-            backgroundColor: backgroundColor,
-            foregroundColor: foregroundColor,
-            elevation: ele ,
-            padding: EdgeInsets.all(pad)
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(iconData , size: width*0.04,color: iconColor,),
-              SizedBox(width: width*0.02,) ,
-              Text(name , style: TextStyle(
-                fontSize: fs,
-                fontWeight: FontWeight.bold
-              ),),
-            ],
-          )),
+    return Padding(
+      padding:  EdgeInsets.all(
+        extPad
+      ),
+      child: SizedBox(
+        width:  w,
+        height: h,
+        child: ElevatedButton(onPressed: onPressed,
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(br),
+              ) ,
+              backgroundColor: backgroundColor,
+              foregroundColor: foregroundColor,
+              elevation: ele ,
+              padding: EdgeInsets.all(pad)
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(iconData , size: width*0.04,color: iconColor,),
+                SizedBox(width: width*0.02,) ,
+                Expanded(
+                  child: Text(name ,overflow:TextOverflow.ellipsis,maxLines:2,textAlign: TextAlign.center,softWrap: true, style: TextStyle(
+                    fontSize: fs,
+                    fontWeight: FontWeight.bold
+                  ),),
+                ),
+              ],
+            )),
+      ),
     );
   }
 }

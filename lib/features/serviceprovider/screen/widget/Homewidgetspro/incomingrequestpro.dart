@@ -78,6 +78,7 @@ class Incomingrequestpro extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Betterbutton(fs: width*0.03,
+                          extPad:width*0.02,
                           onPressed: (){},
                           h:width*0.1,
                           pad: width*0.03,
@@ -92,6 +93,7 @@ class Incomingrequestpro extends StatelessWidget {
                     SizedBox(width: width*0.03),
                     Expanded(
                       child: Betterbutton(fs: width*0.03,
+                        extPad:width*0.02,
                           onPressed: (){},
                           h:width*0.1,
                           pad: width*0.00,
