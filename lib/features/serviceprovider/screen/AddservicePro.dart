@@ -1,8 +1,7 @@
-import 'dart:math';
 
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
+import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
-import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/inputfield.dart';
 import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/theme/AppPallete.dart';
@@ -20,7 +19,8 @@ class Addservicepro extends StatelessWidget {
   final TextEditingController chargesController = TextEditingController();
   final TextEditingController durationController  = TextEditingController();
   final TextEditingController operationalareaController = TextEditingController();
-
+  final TextEditingController servicetagsController = TextEditingController();
+  final TextEditingController contactphoneController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -301,19 +301,171 @@ class Addservicepro extends StatelessWidget {
                         ),
                         SizedBox(height: width*0.03,),
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Column(
                               children: [
-                                Text("Start Time",softWrap:true,style: TextStyle(color: AppPallete.textHint ,fontWeight: FontWeight.w500,fontSize: maxWidth*0.03 ),),
+                                Text("Start Time",softWrap:true,style: TextStyle(color: AppPallete.black ,fontWeight: FontWeight.w500,fontSize: maxWidth*0.03 ),),
                                 SizedBox(height: maxWidth*0.02,),
-                                Container(
-                                  child: TimePickerDialog(initialTime: TimeOfDay(hour: 12, minute: 00)),
-                                )
+                               Obx(()=> GestureDetector(
+                                 onTap: ()async{
+                                   final TimeOfDay? StartTime  = await showTimePicker(context: context,
+                                       initialTime: TimeOfDay.now() , builder: (context , child){
+                                     return Theme(data: Theme.of(context).copyWith(
+                                       colorScheme: ColorScheme.light(
+                                         onSurface: AppPallete.black ,
+                                         surface: AppPallete.white ,
+                                         primary: AppPallete.royalBlue ,
+                                         onPrimary: AppPallete.white
+                                       )
+                                     ), child: child!);
+                                       });
+                                   if(StartTime != null){
+                                     proaddservicecontroller.selectedStartTime.value =StartTime.format(context);
+                                   }
+                                 },
+                                 child: Container(
+                                   width: maxWidth*0.4,
+                                   padding: EdgeInsets.all(maxWidth*0.03),
+                                   decoration: BoxDecoration(
+                                     color: AppPallete.white,
+                                     border: Border.all(
+                                       color: AppPallete.textHint
+                                     ),
+                                     borderRadius: BorderRadiusGeometry.circular(maxWidth*0.03)
+                                   ),
+                                   child: Text(proaddservicecontroller.selectedStartTime.value , textAlign: TextAlign.center ,softWrap: true,),
+                                 ),
+                               ))
+
+                              ],
+                            ) ,
+                            SizedBox(width: maxWidth*0.02,),
+                            Column(
+                              children: [
+                                Text("End Time" ,softWrap: true  ,style: TextStyle(color: AppPallete.black , fontSize: maxWidth*0.03 , fontWeight: FontWeight.bold),) ,
+                                SizedBox(height: maxWidth*0.02 ,),
+                                Obx(()=> GestureDetector(
+                                  onTap: ()async{
+                                    final TimeOfDay? EndTime = await showTimePicker(context: context,
+                                        initialTime: TimeOfDay.now() , builder: (context , child){
+                                      return Theme(data: Theme.of(context).copyWith(colorScheme: ColorScheme.light(
+                                        primary: AppPallete.royalBlue ,
+                                        onPrimary: AppPallete.white ,
+                                        surface: AppPallete.white ,
+                                        onSurface: AppPallete.black
+                                      )), child: child!) ;
+                                        });
+                                    if(EndTime != null){
+                                      proaddservicecontroller.selectedEndTime.value = EndTime.format(context);
+                                    }
+                                  },
+                                  child: Container(
+                                    width: maxWidth*0.4,
+                                    padding: EdgeInsets.all(maxWidth*0.03),
+                                    decoration: BoxDecoration(
+                                      color: AppPallete.white ,
+                                      borderRadius: BorderRadiusGeometry.circular(maxWidth*0.03),
+                                      border: Border.all(
+                                        color: AppPallete.textHint
+                                      )
+                                    ),
+                                    child: Text(proaddservicecontroller.selectedEndTime.value , softWrap: true ,textAlign: TextAlign.center,),
+                                  ),
+                                ))
+
                               ],
                             )
                           ],
-                        )
+                        ) ,
                       ],
+                    ),
+                  ),
+                );
+              }) ,
+              SizedBox(height: width*0.02,) ,
+              LayoutBuilder(builder: (BuildContext context , BoxConstraints constraint){
+                double maxWidth = constraint.maxWidth;
+                return SizedBox(
+                  width: maxWidth,
+                  child: Card(
+                    elevation: maxWidth*0.03,
+                    color: AppPallete.white,
+                    shadowColor: AppPallete.textHint.withOpacity(0.4),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(maxWidth*0.03),
+                    ),
+                    child: Padding(
+                      padding:  EdgeInsets.all(maxWidth*0.03),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Final Touches" ,softWrap: true,style: GoogleFonts.sora(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: maxWidth*0.05 ), overflow: TextOverflow.ellipsis) ,
+                          SizedBox(height: maxWidth*0.02,)  ,
+                          Text("Tags  , notes and policy" ,style: TextStyle(color: AppPallete.textHint ,fontWeight: FontWeight.w500 ,fontSize: maxWidth*0.03),) ,
+                          SizedBox(height: maxWidth*0.02,) ,
+                          Text("Service Tags" ,style: TextStyle(color: AppPallete.black , fontSize: maxWidth*0.03 , fontWeight: FontWeight.w600),) ,
+                          SizedBox(height: maxWidth*0.01,) ,
+                          Padding(
+                            padding:  EdgeInsets.all(maxWidth*0.01),
+                            child: Inputfield(wi: maxWidth,
+                                controller: servicetagsController,
+
+                                iconData: Icons.tag,
+                                hintText: "Deep Cleaning , Sanitization , Eco-friendly"  , ),
+                          ) ,
+                          SizedBox(height: maxWidth*0.01,) ,
+                          Text("Cancellation Policy" ,style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold  , fontSize: maxWidth*0.03),) ,
+                          Padding(
+                            padding:  EdgeInsets.all(maxWidth*0.02),
+                            child: Container(
+                              width: maxWidth,
+                              decoration: BoxDecoration(
+                                color: AppPallete.offWhite.withOpacity(0.8) ,
+                                borderRadius: BorderRadiusGeometry.circular(maxWidth*0.03) ,
+                                border: Border.all(
+                                  width: maxWidth*0.001
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppPallete.black.withOpacity(0.2) ,
+                                    blurRadius: maxWidth*0.001
+                                  )
+                                ]
+                              ),
+                              child: Padding(
+                                padding:  EdgeInsets.all(maxWidth*0.03),
+                                child: Text("Standard(24h Full Refund)" ,style: TextStyle(color: AppPallete.textHint ,fontSize: maxWidth*0.04 ,fontWeight: FontWeight.bold),),
+                              ),
+                            ),
+                          ) ,
+                          SizedBox(height: maxWidth*0.03,) ,
+                          Text("Contact Phone" ,style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold ,fontSize: maxWidth*0.03),) ,
+                          SizedBox(height: maxWidth*0.02,) ,
+                          Padding(
+                            padding:EdgeInsets.all(maxWidth*0.03),
+                            child: Inputfield(wi: maxWidth,
+                                controller: contactphoneController,
+                                iconData: Icons.phone_iphone_outlined,
+                                hintText: "9823122345"),
+                          ),
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Obx(()=>
+                                Checkbox(value: proaddservicecontroller.isChecked.value,
+                                    onChanged: (value){
+                                  proaddservicecontroller.isChecked.value = value!;
+                                }
+                                ),
+                              ),
+                              Richtextcust(firstLine: "I agree to the ", nav: " Service Provider Terms ",
+                                  onPressed: (){} ,lastLine : " and verify that all information provided is accurate"),],
+                          )
+
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -322,6 +474,47 @@ class Addservicepro extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: SafeArea(
+          child: Container(
+            padding: EdgeInsets.all(width*0.03),
+        decoration: BoxDecoration(color: AppPallete.white.withOpacity(0.9),
+        borderRadius: BorderRadius.only(
+          topLeft:Radius.circular(width*0.03 ),
+          topRight:Radius.circular(width*0.03 )
+        )
+        ),
+            child: Row(
+              children: [
+                Expanded(
+                    flex: 1,
+                    child: Betterbutton(
+                        extPad: width*0.01,
+                        fs: width*0.04,
+                        onPressed: (){},
+                        h: width*0.2,
+                        w: width*0.2,
+                        pad: width*0.03,
+                        ele: width*0.02,
+                        br: width*0.03,
+                        name: "Cancel",
+                        backgroundColor: AppPallete.white,
+                        foregroundColor: AppPallete.coralRed)) ,
+                Expanded(
+                  flex: 1,
+                  child:  Betterbutton(
+                    extPad: width*0.01,
+                    fs: width*0.04,
+                    onPressed: (){},
+                    h: width*0.2,
+                    pad: width*0.03,
+                    ele: width*0.02,
+                    br: width*0.03,
+                    name: "Publish Service",
+                    backgroundColor: AppPallete.cyanAccent,
+                    foregroundColor: AppPallete.white),)
+              ],
+            ),
+      ) ,),
     );
   }
 }

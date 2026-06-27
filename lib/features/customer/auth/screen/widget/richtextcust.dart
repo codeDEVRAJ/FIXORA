@@ -8,27 +8,37 @@ class Richtextcust extends StatelessWidget {
   final String firstLine;
   final String nav;
   final VoidCallback onPressed;
-  const Richtextcust({super.key , required this.firstLine , required this.nav,required this.onPressed });
+  final String? lastLine;
+  const Richtextcust({super.key  ,  this.lastLine, required this.firstLine , required this.nav,required this.onPressed });
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return RichText(
-      maxLines: 3,
-      overflow: TextOverflow.ellipsis,
-      text: TextSpan(
-      text: firstLine , style: GoogleFonts.poppins(color: AppPallete.textHint , fontWeight: FontWeight.w400 , fontSize: width*0.03) ,
-      children: [
+    return Expanded(
+      child: RichText(
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        text: TextSpan(
+        text: firstLine , style: GoogleFonts.poppins(color: AppPallete.textHint , fontWeight: FontWeight.w400 , fontSize: width*0.03) ,
+        children: [
 
-        TextSpan(
-        text: nav , style : GoogleFonts.poppins(
-            color: AppPallete.primaryDark ,
-            fontSize: width*0.03,
-            fontWeight: FontWeight.w400),
-          recognizer: TapGestureRecognizer()..
-          onTap = onPressed
-        )
-        ]
-    ) , softWrap: true,);
+          TextSpan(
+          text: nav , style : GoogleFonts.poppins(
+              color: AppPallete.primaryDark ,
+              fontSize: width*0.03,
+              fontWeight: FontWeight.w400),
+            recognizer: TapGestureRecognizer()..
+            onTap = onPressed
+          ) ,
+          TextSpan(
+            text: lastLine , style: GoogleFonts.poppins(
+            color: AppPallete.textHint ,
+            fontWeight: FontWeight.w400 ,
+            fontSize: width*0.03
+          )
+          )
+          ]
+      ) , softWrap: true,),
+    );
   }
 }
