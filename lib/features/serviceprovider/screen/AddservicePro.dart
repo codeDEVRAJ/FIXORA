@@ -12,9 +12,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/Addserviceprowidget/dropdownmenupro.dart';
 class Addservicepro extends StatelessWidget {
   final proAddserviceController proaddservicecontroller = Get.put(proAddserviceController());
+
    Addservicepro({super.key});
   
-  final TextEditingController serviceController = TextEditingController();
+  final TextEditingController titleController = TextEditingController();
   final TextEditingController shortdescController =TextEditingController();
   final TextEditingController chargesController = TextEditingController();
   final TextEditingController durationController  = TextEditingController();
@@ -72,7 +73,7 @@ class Addservicepro extends StatelessWidget {
                                 return 'this field is important';
                               }
                               return null;
-                            },iconData: Icons.home_repair_service, hintText: "e.g. Professional Deep Cleaning Service,", nameInputField: "Service Title", controller: serviceController),
+                            },iconData: Icons.home_repair_service, hintText: "e.g. Professional Deep Cleaning Service,", nameInputField: "Service Title", controller: titleController),
                             Text("Max 60 characters",textAlign : TextAlign.end,style: GoogleFonts.romanesco(fontWeight: FontWeight.w600 ,fontSize: width*0.03 , color: AppPallete.textHint),), SizedBox(height: width*0.03,) ,
 
                           ],
@@ -504,7 +505,16 @@ class Addservicepro extends StatelessWidget {
                   child:  Betterbutton(
                     extPad: width*0.01,
                     fs: width*0.04,
-                    onPressed: (){},
+                    onPressed: ()async{
+                      await proaddservicecontroller.Addservice(titleController.text.trim(),
+                          proaddservicecontroller.selectedCategory,
+                          shortdescController.text.trim(),
+                          chargesController.text.trim(),
+                          durationController.text.trim(),
+                          operationalareaController.text.trim(),
+                          proaddservicecontroller.is7daysavailable?.value as bool,
+                          controller, end_time, tags, phone_no)
+                    },
                     h: width*0.2,
                     pad: width*0.03,
                     ele: width*0.02,
