@@ -4,6 +4,7 @@ import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/inputfield.dart';
 import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -491,7 +492,9 @@ class Addservicepro extends StatelessWidget {
                     child: Betterbutton(
                         extPad: width*0.01,
                         fs: width*0.04,
-                        onPressed: (){},
+                        onPressed: (){
+                          Get.back();
+                        },
                         h: width*0.2,
                         w: width*0.2,
                         pad: width*0.03,
@@ -506,14 +509,29 @@ class Addservicepro extends StatelessWidget {
                     extPad: width*0.01,
                     fs: width*0.04,
                     onPressed: ()async{
-                      await proaddservicecontroller.Addservice(titleController.text.trim(),
-                          proaddservicecontroller.selectedCategory,
-                          shortdescController.text.trim(),
-                          chargesController.text.trim(),
-                          durationController.text.trim(),
-                          operationalareaController.text.trim(),
-                          proaddservicecontroller.is7daysavailable?.value as bool,
-                          controller, end_time, tags, phone_no)
+                      try {
+                        await proaddservicecontroller.Addservice(
+                            titleController.text.trim(),
+                            proaddservicecontroller.selectedCategory,
+                            shortdescController.text.trim(),
+                            chargesController.text.trim(),
+                            durationController.text.trim(),
+                            operationalareaController.text.trim(),
+                            proaddservicecontroller.is7daysavailable.value ,
+                            proaddservicecontroller.selectedStartTime.value,
+                            proaddservicecontroller.selectedEndTime.value,
+                            servicetagsController.text,
+                            contactphoneController.text.trim());
+                        if (proaddservicecontroller.isServiceAdded.value ==
+                            true) {
+                          Get.offAllNamed(RouteName.homeproPage);
+                        } else {
+                          return null;
+                        }
+                      }catch(e){
+                         Get.snackbar("Something went wrong", e.toString() , duration: Duration(seconds: 5));
+                         print(e);
+                      }
                     },
                     h: width*0.2,
                     pad: width*0.03,

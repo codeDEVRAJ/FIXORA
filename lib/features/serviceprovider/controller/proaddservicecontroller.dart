@@ -17,7 +17,7 @@ class proAddserviceController extends GetxController{
     super.onInit();
   }
 
-  Future<void> Addservice(String title , String category , String desc , String price , String duration , String operating_area , bool available_days , String start_time , String end_time , String tags, String phone_no )async{
+  Future<void> Addservice(String title , String category , String desc , String price , String duration , String operating_area , int available_days , String start_time , String end_time , String tags, String phone_no )async{
     isServiceAdded.value = true;
   final data =  await proAddServiceApi.Addservice(title,
         category,

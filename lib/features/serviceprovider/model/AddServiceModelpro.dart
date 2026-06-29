@@ -9,7 +9,7 @@ class Addservicemodelpro{
   final String price;
   final String duration;
   final String operational_area;
-  final bool available_days;
+  final int available_days;
   final String start_time;
   final String end_time;
   final String tags;

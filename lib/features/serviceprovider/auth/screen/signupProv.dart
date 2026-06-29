@@ -1,7 +1,6 @@
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:get/get.dart';
-import '';
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/inputfieldCust.dart';
 import 'package:fixora/features/customer/auth/screen/widget/richtextcust.dart';

@@ -9,7 +9,7 @@ class ProAddServiceApi {
   ProAddServiceApi(this.supabaseClient);
 
   Future<Addservicemodelpro?> Addservice(String title , String category , String desc  , String price  , String duration  ,
-      String operating_area , bool available_days ,String start_time , String end_time , String tags , String phone_no )async{
+      String operating_area , int available_days ,String start_time , String end_time , String tags , String phone_no )async{
     final session = supabaseClient.auth.currentSession;
     if(session == null){
       await supabaseClient.auth.signOut();
