@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:fixora/features/serviceprovider/model/AddServiceModelpro.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:get/get.dart';
@@ -44,7 +45,19 @@ class ProAddServiceApi {
     }
 
   }
-
+Future<List<Addservicemodelpro>?> getServicesData() async{
+    final session = supabaseClient.auth.currentSession;
+    if(session != null){
+      final user = supabaseClient.auth.currentUser;
+      if(user != null){
+        final response = await supabaseClient.from('services').select().eq("provider_id", user.id);
+        if(response.isEmpty){
+          return [];
+        }
+        return response.map((e) => Addservicemodelpro.fromJson(e)).toList();
+      }
+    }
+}
 
 
 }

@@ -2,6 +2,7 @@ import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
 import 'package:fixora/features/serviceprovider/controller/proProfileController.dart';
+import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/incomingrequestpro.dart';
@@ -19,7 +20,9 @@ import 'package:get/get.dart';
 class Homepro extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
   final ProProfileController proProfileController = Get.put(ProProfileController());
-   Homepro({super.key});
+  final proAddserviceController proaddservicecontroller = Get.put(proAddserviceController());
+
+  Homepro({super.key});
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;

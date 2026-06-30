@@ -21,7 +21,6 @@ class _AuthcheckState extends State<Authcheck> {
 
   void checkUser(){
     final session = Supabase.instance.client.auth.currentSession;
-    print(session);
 
     if(session == null){
       Get.offAllNamed(RouteName.logincustPage);

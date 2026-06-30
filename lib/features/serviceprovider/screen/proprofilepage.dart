@@ -1,4 +1,5 @@
 import 'package:fixora/features/serviceprovider/controller/proProfileController.dart';
+import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/ProProfilePageWidget/ServiceOfferProProfile.dart';
@@ -9,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
 class Proprofilepage extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
+  final proAddserviceController proaddserviceController = Get.find<proAddserviceController>();
   final ProProfileController proProfileController = Get.find<ProProfileController>();
    Proprofilepage({super.key});
 
@@ -109,7 +111,8 @@ class Proprofilepage extends StatelessWidget {
                                 children: [
                                   Text("Available Now" ,style: TextStyle(color: AppPallete.black , fontWeight:FontWeight.bold , fontSize: width*0.05 ),) ,
                                   Spacer(),
-                                  Switch(value: proHomeController.isOnline.value,
+                                  Switch(
+                                      value: proHomeController.isOnline.value,
                                       onChanged: (value){
                                       })
 
@@ -172,9 +175,17 @@ class Proprofilepage extends StatelessWidget {
                         ],
                       ) ,
                       SizedBox(height: width*0.03,) ,
-                      Serviceofferproprofile(name: "Painting", rs: "500"),
-                      Serviceofferproprofile(name: "Furniture Assembly", rs: "800"),
-                      Serviceofferproprofile(name: "Wall Repair", rs: "1200"),
+                      ListView.builder(
+                          shrinkWrap: true,
+                          scrollDirection: Axis.vertical,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: proaddserviceController.services.length,
+                          itemBuilder: (context , index){
+                            final data = proaddserviceController.services[index];
+                            return Serviceofferproprofile(name: data.title, rs: data.price);
+
+                      })
+
                     ],
                   ),
                   SizedBox(height: width*0.03,) ,

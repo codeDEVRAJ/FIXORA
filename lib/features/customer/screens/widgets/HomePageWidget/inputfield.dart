@@ -1,3 +1,4 @@
+import 'package:fixora/config/type_def.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 class Inputfield extends StatelessWidget {
@@ -5,21 +6,17 @@ class Inputfield extends StatelessWidget {
   final String hintText;
   final IconData iconData;
   final double wi;
-  const Inputfield({super.key , required this.wi , required this.controller , required this.iconData, required this.hintText});
+  final ValidatorCallBack? validatorCallBack;
+  const Inputfield({super.key, this.validatorCallBack , required this.wi , required this.controller , required this.iconData, required this.hintText});
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return SizedBox(
       width: wi,
-      child: TextField(
+      child: TextFormField(
+        validator: validatorCallBack,
         controller: controller,
-        onChanged: (value){
-
-        },
-        onSubmitted: (value){
-
-        },
         style: TextStyle(
           fontWeight: FontWeight.w700 ,
           fontSize: width*0.04,
