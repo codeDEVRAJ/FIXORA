@@ -1,4 +1,5 @@
 import 'package:fixora/features/customer/model/CustProfileModel.dart';
+import 'package:fixora/features/customer/model/custservicemodel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 class CustProfileApi{
   final SupabaseClient supabaseClient;

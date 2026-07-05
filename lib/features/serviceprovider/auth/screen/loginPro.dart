@@ -101,6 +101,8 @@ class Loginprov extends StatelessWidget {
                                      catch(e){
                                        print(e);
                                        Get.snackbar("Invalid Credential", "Please enter a valid credential");
+                                       authControllerPro.isLoginLoading.value = false;
+
                                      }
 
                                   },

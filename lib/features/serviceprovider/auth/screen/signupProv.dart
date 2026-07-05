@@ -192,6 +192,8 @@ class Signupprov extends StatelessWidget {
                            }catch(e){
                              print(e);
                              Get.snackbar("Invalid Information", "Please enter a valid information for sign up",duration: Duration(seconds :(3)), snackStyle: SnackStyle.FLOATING , snackPosition: SnackPosition.TOP , );
+                             authControllerPro.isSignUpLoading.value = false;
+
                            }
                           return;
                         },

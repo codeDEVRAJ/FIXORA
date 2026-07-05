@@ -114,6 +114,7 @@ final AuthController authController = Get.put(AuthController());
                                          }
                                        }catch(e){
                                          Get.snackbar("Invalid Credentials", "Please enter a valid email or password");
+                                         authController.isLoginLoading.value = false;
                                        }
                                     },
                                         name:authController.isLoginLoading.value ? "...Loading" : "Sign In",

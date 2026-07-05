@@ -1,11 +1,14 @@
+import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/CustprovListCard.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/filterscontainer.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/SearchField.dart';
+import 'package:get/get.dart';
 class Custproviderlist extends StatelessWidget {
   final TextEditingController SearchControllerProviderList  = TextEditingController();
+  final Custservicecontroller custservicecontroller = Get.put(Custservicecontroller());
    Custproviderlist({super.key});
 
   @override
@@ -38,7 +41,7 @@ class Custproviderlist extends StatelessWidget {
           ],
         ),
       ),
-      body: SingleChildScrollView(
+      body:Obx(()=> custservicecontroller.isServicesLoaded.value ? Center(child: CircularProgressIndicator(),): SingleChildScrollView(
         child: Padding(
           padding:  EdgeInsets.all(width*0.03),
           child: Column(
@@ -69,35 +72,12 @@ class Custproviderlist extends StatelessWidget {
                 ),
               ),
               SizedBox(height: width*0.02,) ,
-             Column(
-               children: [
-Custprovlistcard(name: "Devraj",
-    location: "Mumbai",
-    photolink: "",
-    description: "abc desrdfjkkasjkdsj",
-    work:"Carpenter",
-    ratings: "3.5",
-    totalReviews: "129 reviews"),
-                 Custprovlistcard(name: "Kalyan",
-                     location: "Mumbai",
-                     photolink: "",
-                     description: "abc desrdfjkkasjkdsj",
-                     work:"Mechanic",
-                     ratings: "3.5",
-                     totalReviews: "129 reviews") ,
-                 Custprovlistcard(name: "Prathamesh",
-                     location: "Pune",
-                     photolink: "",
-                     description: "abc desrdfjkkasjkdsj",
-                     work:"painter",
-                     ratings: "3.5",
-                     totalReviews: "129 reviews")
-               ],
-             )
+
             ],
+             )
           ),
         ),
       ),
-    );
+      );
   }
 }

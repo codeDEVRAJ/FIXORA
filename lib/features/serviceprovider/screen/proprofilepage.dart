@@ -1,8 +1,10 @@
+import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/features/serviceprovider/controller/proProfileController.dart';
 import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/ProProfilePageWidget/ServiceOfferProProfile.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -244,7 +246,24 @@ class Proprofilepage extends StatelessWidget {
                       )
                     ],
                   ),
+                  SizedBox(height: width*0.03,),
+                  Betterbutton(extPad: width*0.03,
+                      fs: width*0.04,
+                      onPressed: ()async{
+                    await proProfileController.getProLogOut();
+                    Get.offAllNamed(RouteName.getloginproPage());
+                      }, h: width*0.15,
+                      pad: width*0.03,
+                      ele: width*0.03,
+                      br: width*0.03,
+                      name: "LOG OUT",
+                      backgroundColor: AppPallete.black,
+                      foregroundColor: AppPallete.white ,
+                    w: width,
+                    iconData: Icons.logout_rounded,
+                    iconColor: AppPallete.white,
 
+                  )
 
                 ],
               ),
