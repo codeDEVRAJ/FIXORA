@@ -1,7 +1,7 @@
 class CustServiceModel{
 
   final String? id;
-  final Map<String ,dynamic>? provider;
+  final Map<String ,dynamic>? Provider;
   final String title;
   final String category;
   final String desc;
@@ -18,7 +18,7 @@ class CustServiceModel{
 
   CustServiceModel({
     this.id,
-    this.provider,
+    this.Provider,
     required this.title ,
     required this.category ,
     required this.desc ,
@@ -37,7 +37,7 @@ class CustServiceModel{
   factory CustServiceModel.fromJson(Map<String , dynamic>json){
     return CustServiceModel(
         id: json['id'],
-        provider: json['Provider'] != null ? json['provider'] : null ,
+        Provider: json['Provider'] != null ? json['Provider'] : null ,
         title: json['serv_title'],
         category: json['serv_category'],
         desc: json['serv_description'],
@@ -56,7 +56,7 @@ class CustServiceModel{
          Map<String , dynamic> toJson(){
     return {
       'id': id,
-      'provider': provider,
+      'Provider': Provider,
       'serv_title': title,
       'serv_category': category,
       'serv_description': desc,

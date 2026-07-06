@@ -7,48 +7,20 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
 class Custprovlistcard extends StatelessWidget {
   final Custservicecontroller custservicecontroller = Get.find<Custservicecontroller>();
-  final String name ;
-  final String photolink;
-  final String ratings;
-  final String totalReviews;
-  final String description;
-  final String location;
-  final String work;
-   Custprovlistcard({super.key ,required this.name , required this.location , required this.photolink , required this.description , required this.work , required this.ratings , required this.totalReviews});
+
+   Custprovlistcard({super.key});
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     CustServiceModel serviceModel;
     return Obx((){
-      RxList currentList = custservicecontroller.currentList.value as RxList;
-      if(custservicecontroller.searchBy.value == 2){
-        currentList = custservicecontroller.categorysearchList.value as RxList;
-      }
-      else if(custservicecontroller.searchBy.value ==3 ){
-      currentList = custservicecontroller.searchresultList.value as RxList;
-      }
-      else{
-        currentList = custservicecontroller.servicesList.value as RxList;
-      }
-      if (custservicecontroller.isServicesLoaded.value) {
-        return CircularProgressIndicator(
-            color: AppPallete.black, backgroundColor: Colors.white);
-      }
       return ListView.builder(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        itemCount: currentList.length,
+        itemCount: custservicecontroller.servicesList.length,
          itemBuilder: (context  , index) {
-          if(custservicecontroller.searchBy.value == 2){
-serviceModel = currentList[index];
-          }
-          else if(custservicecontroller.searchBy.value == 3){
-            serviceModel = currentList[index];
-          }
-          else{
-            serviceModel = currentList[index];
-          }
+         serviceModel = custservicecontroller.servicesList[index];
            return
              Card(
                elevation: width * 0.04,
@@ -70,7 +42,7 @@ serviceModel = currentList[index];
                              children: [ CircleAvatar(
                                radius: width * 0.05,
                    backgroundImage: NetworkImage(
-                       serviceModel.provider?['photolink'] ?? "https://tse1.mm.bing.net/th/id/OIP.O-YsRFeIGoGOFl7t4cXTHQHaJ0?rs=1&pid=ImgDetMain&o=7&rm=3"), //ignore this we will add this later
+                       serviceModel.Provider?['photolink'] ?? "https://tse1.mm.bing.net/th/id/OIP.O-YsRFeIGoGOFl7t4cXTHQHaJ0?rs=1&pid=ImgDetMain&o=7&rm=3"), //ignore this we will add this later
                              ),
                                Positioned(
                                    right: 0,
@@ -86,13 +58,13 @@ serviceModel = currentList[index];
                          Column(
                            crossAxisAlignment: CrossAxisAlignment.start,
                            children: [
-                             Text(serviceModel.provider?['name']  ?? "name", style: GoogleFonts.sora(
+                             Text(serviceModel.Provider?['name']  ?? "name", style: GoogleFonts.sora(
                                  fontWeight: FontWeight.bold,
                                  fontSize: width * 0.04,
                                  color: AppPallete.black),),
 
                              SizedBox(height: width * 0.02,),
-                             Text("50000 , ", style: TextStyle(
+                             Text("4.5 , (129 reviews) ", style: TextStyle(
                                  color: AppPallete.black,
                                  fontSize: width * 0.03,
                                  fontWeight: FontWeight.w500),)
@@ -110,30 +82,31 @@ serviceModel = currentList[index];
                        ],
                      ),
                      SizedBox(height: width * 0.02,),
-                     Text(work,
+                     Text(serviceModel.title ?? "Work",
                        style: GoogleFonts.sora(fontWeight: FontWeight.bold,
                            fontSize: width * 0.08,
                            color: AppPallete.black),),
                      SizedBox(height: width * 0.01,),
-                     Text(description, style: TextStyle(fontSize: width * 0.03,
+                     Text(serviceModel.desc ?? "Description", style: TextStyle(fontSize: width * 0.03,
                          fontWeight: FontWeight.w600,
                          color: AppPallete.textHint),),
                      SizedBox(height: width * 0.01,),
-                     Text(location, style: TextStyle(color: AppPallete.black,
+                     Text(serviceModel.operational_area, style: TextStyle(color: AppPallete.black,
                          fontWeight: FontWeight.w600,
                          fontSize: width * 0.03),),
                      SizedBox(height: width * 0.02,),
                      Betterbutton(fs: width * 0.03,
 
                          extPad: width * 0.02,
-                         onPressed: () {},
+                         onPressed: () {
+
+                         },
                          h: width * 0.1,
                          pad: width * 0.03,
                          ele: width * 0.03,
                          br: width * 0.03,
                          name: "Book Now",
-                         backgroundColor: AppPallete.black
-                         ,
+                         backgroundColor: AppPallete.black,
                          foregroundColor: AppPallete.white,
                          w: width)
 

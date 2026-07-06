@@ -1,3 +1,4 @@
+import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/screens/CustProviderList.dart';
 import 'package:fixora/features/customer/screens/custHome.dart';
 import 'package:fixora/features/customer/screens/custNotificationPage.dart';
@@ -25,7 +26,10 @@ class Custbottomnavigationbar extends StatelessWidget {
       body: pages[custHomeController.myIndex.value],
       bottomNavigationBar: BottomNavigationBar(
           currentIndex: custHomeController.myIndex.value,
-          onTap: (index){
+          onTap: (index)async{
+            if(index ==1){
+              await Get.find<Custservicecontroller>().loadAllServiceData();
+            }
             custHomeController.myIndex.value = index;
           },
           selectedIconTheme: IconThemeData(color: AppPallete.accent ),
@@ -33,7 +37,7 @@ class Custbottomnavigationbar extends StatelessWidget {
         unselectedIconTheme: IconThemeData(color: AppPallete.black),
         unselectedLabelStyle: TextStyle(color: AppPallete.black),
           items:[ BottomNavigationBarItem(icon: Icon(Icons.home), label:  "Home",) ,
-            BottomNavigationBarItem(icon: Icon(Icons.home_repair_service_outlined ,), label: "Providers"),
+            BottomNavigationBarItem(icon: Icon(Icons.home_repair_service_outlined ,), label: "Services"),
           BottomNavigationBarItem(icon: Icon(Icons.notification_add_outlined) , label: "Notify"),
             BottomNavigationBarItem(icon: Icon(Icons.account_circle_outlined) , label: "Profile")
           ] ,

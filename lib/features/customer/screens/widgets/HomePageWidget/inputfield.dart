@@ -7,22 +7,26 @@ class Inputfield extends StatelessWidget {
   final IconData iconData;
   final double wi;
   final ValidatorCallBack? validatorCallBack;
-  const Inputfield({super.key, this.validatorCallBack , required this.wi , required this.controller , required this.iconData, required this.hintText});
+  final Function(String)? onfieldSubmitted;
+  const Inputfield({super.key,this.onfieldSubmitted, this.validatorCallBack ,  required this.wi , required this.controller , required this.iconData, required this.hintText});
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return SizedBox(
+
       width: wi,
       child: TextFormField(
         validator: validatorCallBack,
         controller: controller,
+        onFieldSubmitted: onfieldSubmitted,
         style: TextStyle(
           fontWeight: FontWeight.w700 ,
           fontSize: width*0.04,
           color: Colors.black
         ),
         decoration: InputDecoration(
+
           hintText: hintText,
           hintStyle: TextStyle(
             color: AppPallete.textHint ,

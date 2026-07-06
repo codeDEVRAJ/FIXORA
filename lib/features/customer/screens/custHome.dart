@@ -1,9 +1,12 @@
 import 'package:fixora/features/customer/controller/CustProfileController.dart';
+import 'package:fixora/features/customer/controller/CustServiceController.dart';
+import 'package:fixora/features/customer/controller/SearchControllerCust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/RecommendedForYouHome.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/SearchFieldForCustomer.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/centerCardFindPro.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/topratedpro_cust_home.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +15,8 @@ import 'package:google_fonts/google_fonts.dart';
 class Custhome extends StatelessWidget {
    Custhome({super.key});
   final CustProfileController custProfileController = Get.put(CustProfileController());
+  final Custservicecontroller custservicecontroller = Get.put(Custservicecontroller());
+  final SearchControllerCust searchControllerCust = Get.put(SearchControllerCust());
   final TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
@@ -79,8 +84,14 @@ class Custhome extends StatelessWidget {
 
                        Searchfieldforcustomer(
                         location: custProfileController.CustData.value!.city ?? "",
-                         searchController: searchController,
-
+                        onSubmitted: (value)async{
+                          await custservicecontroller.loadServiceDataBySearch(searchControllerCust.SearchFieldController.text.trim());
+                          if(searchControllerCust.SearchFieldController.text.isNotEmpty) {
+                            Get.toNamed(RouteName.custproviderlistPage);
+                          }else{
+                            return;
+                          }
+                        },
                     ),
                     SizedBox(height: width*0.03,) ,
                     Container(
@@ -103,37 +114,42 @@ class Custhome extends StatelessWidget {
                                   Categoriesbox(iconData: Icons.format_paint_outlined,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
+                                      category: "painting",
                                       name: "Painting"),
                                   Categoriesbox(iconData: Icons.cleaning_services_sharp,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
+                                      category: "cleaning",
                                       name: "Cleaning") ,
+                                  Categoriesbox(iconData: Icons.engineering_outlined,
+                                      foregroundColor: AppPallete.black,
+                                      backGroundColor: AppPallete.lightBlue,
+                                      category: "mechanic",
+                                      name: "Mechanic") ,
                                   Categoriesbox(iconData: Icons.water_drop_outlined,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
+                                      category: "plumbing",
                                       name: "Plumbing"),
                                   Categoriesbox(iconData: Icons.music_video_sharp,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
+                                      category: "events",
                                       name: "Events") ,
                                   Categoriesbox(iconData: Icons.spa_outlined,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
+                                      category: "spa",
                                       name: "Spa"),
                                   Categoriesbox(iconData: Icons.cut_outlined,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
-                                      name: "Haircut") ,
+                                      category: "salon",
+                                      name: "Salon") ,
                                   Categoriesbox(iconData: CupertinoIcons.tree,
                                       foregroundColor: AppPallete.black,
                                       backGroundColor: AppPallete.lightBlue,
-                                      onPressed: (){},
+                                      category: "gardening",
                                       name: "Gardening"),
 
 

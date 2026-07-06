@@ -1,11 +1,14 @@
+import 'package:fixora/features/customer/controller/CustServiceController.dart';
+import 'package:fixora/features/customer/controller/SearchControllerCust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/inputfield.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 class Searchfieldforcustomer extends StatelessWidget {
   final String location;
-  final TextEditingController searchController ;
-   Searchfieldforcustomer({super.key , required this.location , required this.searchController});
+  final Function(String)? onSubmitted;
+  final SearchControllerCust searchControllerCust = Get.find<SearchControllerCust>();
+   Searchfieldforcustomer({super.key , required this.location  , required this.onSubmitted});
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +49,9 @@ class Searchfieldforcustomer extends StatelessWidget {
               ),
               SizedBox(width: width*0.03,) ,
 
-              Inputfield(controller:searchController,
+              Inputfield(controller:searchControllerCust.SearchFieldController,
                   wi: width*0.5,
+                  onfieldSubmitted: onSubmitted,
                   iconData: Icons.search,
                   hintText: "Search Services")
 
