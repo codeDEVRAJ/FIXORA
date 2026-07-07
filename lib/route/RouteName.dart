@@ -1,6 +1,7 @@
 import 'package:fixora/config/AuthCheck/AuthCheck.dart';
 import 'package:fixora/features/customer/auth/screen/verifyemailcustpage.dart';
 import 'package:fixora/features/customer/screens/CustProviderList.dart';
+import 'package:fixora/features/customer/screens/custBookingPage.dart';
 import 'package:fixora/features/customer/screens/custBottomNavigationBar.dart';
 import 'package:fixora/features/customer/screens/custHome.dart';
 import 'package:fixora/features/serviceprovider/auth/screen/loginPro.dart';
@@ -26,6 +27,7 @@ class RouteName{
   static const String custproviderlistPage = "/custproviderlistPage";
   static const String verifyemailproPage ="/verifyemailproPage";
   static const String addserviceproPage = "/addserviceproPage";
+  static const String custBookingPage = "/custBookingPage";
 
 
   static String getsignupcustomerPage () => signupcustomerPage;
@@ -41,6 +43,7 @@ class RouteName{
   static String getcustproviderlistPage ()=> custproviderlistPage;
   static String getverifyemailproPage ()=> verifyemailproPage;
   static String getaddserviceproPage() => addserviceproPage;
+  static String getcustbookingpage() => custBookingPage;
 
 
   static List<GetPage> routes = [
@@ -56,7 +59,8 @@ class RouteName{
     GetPage(name: verifyemailcustPage, page: ()=> Verifyemailcustpage(),transition: Transition.leftToRight),
     GetPage(name: custproviderlistPage, page: ()=> Custproviderlist(), transition: Transition.leftToRight),
     GetPage(name: verifyemailproPage, page: ()=> Verifyemailpropage(), transition: Transition.rightToLeft),
-    GetPage(name: addserviceproPage, page: ()=> Addservicepro() , transition: Transition.downToUp)
+    GetPage(name: addserviceproPage, page: ()=> Addservicepro() , transition: Transition.downToUp),
+    GetPage(name: custBookingPage, page: ()=> Custbookingpage() , transition:  Transition.rightToLeft)
 
   ];
 }

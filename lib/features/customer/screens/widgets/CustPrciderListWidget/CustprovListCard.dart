@@ -1,6 +1,7 @@
 import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/model/custservicemodel.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -99,7 +100,7 @@ class Custprovlistcard extends StatelessWidget {
 
                          extPad: width * 0.02,
                          onPressed: () {
-
+                       Get.toNamed(RouteName.custBookingPage);
                          },
                          h: width * 0.1,
                          pad: width * 0.03,

@@ -198,7 +198,7 @@ class Custhome extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(width*0.03)
                                   ),
                                   child : Padding(
-                                    padding:  EdgeInsets.all(width*0.01),
+                                    padding:  EdgeInsets.all(width*0.015),
                                     child: Text("New Services" ,style : TextStyle(color : AppPallete.black , fontSize: width
                                     *0.02 , fontWeight: FontWeight.w600)),
                                   )
@@ -206,18 +206,6 @@ class Custhome extends StatelessWidget {
 
                               ],),
                               SizedBox(height: width*0.02,),
-                              Recommendedforyouhome(hours: "4hr",
-                                  photoUrl: "assets/custhomecard.png" ,
-                                  description: "We Clean your house perfectly",
-                                  rating: "4.5",
-                                  name: "Full Home Cleaning",
-                                  rupees: "1200"),
-                              Recommendedforyouhome(hours: "4hr",
-                                  photoUrl: "assets/custhomecard.png" ,
-                                  description: "We Clean your house perfectly",
-                                  rating: "4.5",
-                                  name: "Full Home Cleaning",
-                                  rupees: "1200"),
                               Recommendedforyouhome(hours: "4hr",
                                   photoUrl: "assets/custhomecard.png" ,
                                   description: "We Clean your house perfectly",
