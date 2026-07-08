@@ -1,5 +1,6 @@
 import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/model/custservicemodel.dart';
+import 'package:fixora/features/customer/screens/custBookingPage.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
@@ -14,14 +15,14 @@ class Custprovlistcard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    CustServiceModel serviceModel;
     return Obx((){
       return ListView.builder(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
         itemCount: custservicecontroller.servicesList.length,
          itemBuilder: (context  , index) {
-         serviceModel = custservicecontroller.servicesList[index];
+
+        final serviceModel = custservicecontroller.servicesList[index];
            return
              Card(
                elevation: width * 0.04,
@@ -100,7 +101,8 @@ class Custprovlistcard extends StatelessWidget {
 
                          extPad: width * 0.02,
                          onPressed: () {
-                       Get.toNamed(RouteName.custBookingPage);
+
+                           Get.to(()=> Custbookingpage() , arguments: serviceModel);
                          },
                          h: width * 0.1,
                          pad: width * 0.03,

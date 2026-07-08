@@ -1,3 +1,5 @@
+import 'package:fixora/features/customer/controller/CustProfileController.dart';
+import 'package:fixora/features/customer/model/custservicemodel.dart';
 import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/paymentButtons.dart';
 import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/pricedistribution.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
@@ -11,7 +13,9 @@ import 'package:fixora/features/customer/controller/CustBookingController.dart';
 import 'package:intl/intl.dart';
 class Custbookingpage extends StatelessWidget {
   Custbookingpage({super.key});
+  final CustServiceModel service = Get.arguments;
   final Custbookingcontroller custbookingcontroller = Get.put(Custbookingcontroller());
+  final CustProfileController custProfileController = Get.find<CustProfileController>();
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +56,7 @@ class Custbookingpage extends StatelessWidget {
         child: Padding(
           padding:  EdgeInsets.all(width*0.03),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,13 +70,13 @@ class Custbookingpage extends StatelessWidget {
                       ),
                       child: Padding(
                         padding:  EdgeInsets.fromLTRB( width*0.02 ,width*0.008 ,width*0.02,width*0.008),
-                        child: Text("Painting" ,style: TextStyle(color: AppPallete.cyanAccent , fontWeight: FontWeight.bold ,fontSize: width*0.02),),
+                        child: Text(service.category ?? "Category",style: TextStyle(color: AppPallete.cyanAccent , fontWeight: FontWeight.bold ,fontSize: width*0.02),),
                       ),
                     ),
                   ),
 
               SizedBox(height: width*0.04,) ,
-                  Text("Full House Painting" , overflow: TextOverflow.ellipsis , maxLines: 2 ,style: GoogleFonts.sora(color: AppPallete.black ,fontSize: width*0.1, fontWeight: FontWeight.w900),)
+                  Text(service.title ?? "Title", overflow: TextOverflow.ellipsis , maxLines: 2 ,style: GoogleFonts.sora(color: AppPallete.black ,fontSize: width*0.1, fontWeight: FontWeight.w900),)
                 ],
               ) ,
               SizedBox(height: width*0.03,) ,
@@ -93,7 +98,7 @@ class Custbookingpage extends StatelessWidget {
                     children: [
 
                       CircleAvatar(
-                        backgroundImage: NetworkImage("https://tse3.mm.bing.net/th/id/OIP.ctLCSX9vGeOzsUAtg36-lQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3l"),
+                        backgroundImage: NetworkImage(service.Provider?['photolink']??"https://tse3.mm.bing.net/th/id/OIP.ctLCSX9vGeOzsUAtg36-lQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3l"),
                         radius: width*0.08,
                       ),
                       Positioned(
@@ -110,7 +115,7 @@ class Custbookingpage extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Devraj" ,style: GoogleFonts.poppins(fontWeight: FontWeight.bold , fontSize: width*0.05 , color: AppPallete.black),) ,
+                            Text(service.Provider?['name']??"Provider" ,style: GoogleFonts.poppins(fontWeight: FontWeight.bold , fontSize: width*0.05 , color: AppPallete.black),) ,
                             SizedBox(height: width*0.02,) ,
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -254,7 +259,7 @@ class Custbookingpage extends StatelessWidget {
                             SizedBox(height: maxWidth*0.04,) ,
                             Infocontainer(wd: maxWidth,
                                 iconData: Icons.location_on_outlined,
-                                name: "LOCATION" , content: "Mumbai 400021 ABC building",) ,
+                                name: "LOCATION" , content: custProfileController.CustData.value!.address,) ,
                             SizedBox(height: maxWidth*0.04,) ,
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -265,7 +270,7 @@ class Custbookingpage extends StatelessWidget {
                                 SizedBox(width: maxWidth*0.02,) ,
                                 Infocontainer(wd: maxWidth*0.4,
                                     iconData: Icons.timelapse,
-                                    name: "Duration" ,content: "6 hours",) ,
+                                    name: "Duration" ,content: service.duration??"0 Hours",) ,
                               ],
                             ) ,
 
@@ -277,7 +282,7 @@ class Custbookingpage extends StatelessWidget {
                               child: Column(
                                 children: [
                                   Pricedistribution(name: "Base Price",
-                                      price: "8500") ,
+                                      price: service.price??"Price") ,
                                   Pricedistribution(name: "Materials", price: "0"),
                                   Pricedistribution(name: "GST", price: "0")
                                 ],
@@ -292,7 +297,7 @@ class Custbookingpage extends StatelessWidget {
                                 children: [
                                   Text("Total Amount" ,style: GoogleFonts.sora(color: AppPallete.black, fontWeight: FontWeight.bold ,fontSize: maxWidth*0.05),) ,
                                   Spacer() ,
-                                  Text("₹ 8500" ,style: GoogleFonts.sora(color: AppPallete.cyanAccent , fontSize: maxWidth*0.07, fontWeight: FontWeight.bold),)
+                                  Text("₹ ${service.price}" ,style: GoogleFonts.sora(color: AppPallete.cyanAccent , fontSize: maxWidth*0.07, fontWeight: FontWeight.bold),)
                                 ],
                               ),
                             )
@@ -325,7 +330,7 @@ class Custbookingpage extends StatelessWidget {
                       ),
                       child: Padding(
                         padding:  EdgeInsets.all(width*0.03),
-                        child: Text("We will bring high-quality emuision paints and protective plastic sheets for all furniture. Please ensure the rooms are cleared of small valuables before we arrive."  , softWrap: true ,maxLines: 4,overflow: TextOverflow.ellipsis  , style: TextStyle(color: AppPallete.gray , fontSize: width*0.03 , fontWeight: FontWeight.w600),),
+                        child: Text(service.desc??"Description", softWrap: true ,maxLines: 4,overflow: TextOverflow.ellipsis  , style: TextStyle(color: AppPallete.gray , fontSize: width*0.03 , fontWeight: FontWeight.w600),),
                       ),
                     )
                   ],
