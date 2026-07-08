@@ -8,8 +8,7 @@ class Custservicecontroller extends GetxController{
   RxString appBarTitle = "All Services".obs;
   RxString appBarSubTitle = "Full Directory".obs;
   RxList<CustServiceModel> servicesList = <CustServiceModel>[].obs;
-  RxList<CustServiceModel> searchresultList = <CustServiceModel>[].obs;
-  RxList<CustServiceModel> categorysearchList =<CustServiceModel>[].obs;
+
   RxBool isServicesLoaded = false.obs;
 
   @override
@@ -44,7 +43,7 @@ class Custservicecontroller extends GetxController{
       servicesList.value = data;
       isServicesLoaded.value = false;
     }
-    return categorysearchList;
+    return servicesList;
   }
 
 
@@ -58,6 +57,6 @@ class Custservicecontroller extends GetxController{
       servicesList.value =data;
       isServicesLoaded.value = false;
     }
-    return searchresultList;
+    return servicesList;
   }
 }

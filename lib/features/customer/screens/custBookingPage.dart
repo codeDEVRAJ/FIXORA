@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:fixora/features/customer/controller/CustProfileController.dart';
 import 'package:fixora/features/customer/model/custservicemodel.dart';
 import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/paymentButtons.dart';
@@ -34,23 +36,24 @@ class Custbookingpage extends StatelessWidget {
             ),
         ),
         title: Column(
-          children: [
+            children: [
 
-            Padding(
-              padding:  EdgeInsets.all(width*0.02),
-              child: Text("BOOKING" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize:width*0.03 , fontWeight: FontWeight.w600 ),),
-            ),
-            Container(
-              width: width*0.1,
-              height: width*0.01,
-              decoration: BoxDecoration(
-                color: AppPallete.cyanAccent
+              Padding(
+                padding:  EdgeInsets.all(width*0.02),
+                child: Text("BOOKING" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize:width*0.03 , fontWeight: FontWeight.w600 ),),
               ),
-            )
-          ],
-        ),
+              Container(
+                width: width*0.1,
+                height: width*0.01,
+                decoration: BoxDecoration(
+                  color: AppPallete.cyanAccent
+                ),
+              )
+            ],
+          ),
+
         centerTitle: true,
-        backgroundColor: AppPallete.white.withOpacity(0.0),
+        backgroundColor: AppPallete.transparent,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -382,7 +385,7 @@ class Custbookingpage extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(child: Container(
         decoration: BoxDecoration(
-          color: AppPallete.white.withOpacity(0),
+          color: AppPallete.white.withOpacity(0.02),
           borderRadius: BorderRadius.only(topRight: Radius.circular(width*0.03) , topLeft: Radius.circular(width*0.03)) ,
         ),
         child: Column(
