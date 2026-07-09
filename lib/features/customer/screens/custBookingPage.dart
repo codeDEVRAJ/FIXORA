@@ -1,10 +1,9 @@
-import 'dart:ui';
-
 import 'package:fixora/features/customer/controller/CustProfileController.dart';
 import 'package:fixora/features/customer/model/custservicemodel.dart';
 import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/paymentButtons.dart';
 import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/pricedistribution.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +12,7 @@ import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fixora/features/customer/controller/CustBookingController.dart';
 import 'package:intl/intl.dart';
+
 class Custbookingpage extends StatelessWidget {
   Custbookingpage({super.key});
   final CustServiceModel service = Get.arguments;
@@ -393,7 +393,37 @@ class Custbookingpage extends StatelessWidget {
           children: [
           Betterbutton(extPad: width*0.02,
               fs: width*0.06,
-              onPressed: (){},
+              onPressed: ()async{
+            try{
+              if(custbookingcontroller.atTime.value.isEmpty && custbookingcontroller.currentDate.value == null){
+                Get.snackbar("Time And Date", "Please select date and time" );
+                return;
+              }
+              await custbookingcontroller.sendBookingRequest(service.id!,
+                  service.Provider?['id'],
+                  service.title,
+                  service.desc,
+                  service.price,
+                  custProfileController.CustData.value!.address,
+                  custbookingcontroller.atTime.value,
+                  custbookingcontroller.currentDate.value!,
+                  custProfileController.CustData.value!.name,
+                  custProfileController.CustData.value!.photolink,
+                  custbookingcontroller.paymentMethodChoose.value ==1 ? "UPI Method" : "Cash After Work"
+              );
+              if(custbookingcontroller.isRequestSend.value){
+                Get.snackbar("Success", "Booking request has been send successfully");
+                Get.offAllNamed(RouteName.custbottomnavPage);
+              }else{
+                Get.snackbar("Failure", "Booking request cant be send due to error" );
+              }
+
+            }catch(e){
+              Get.snackbar("Error", e.toString() );
+              print(e);
+            }
+
+              },
               h: width*0.15,
               pad: width*0.01,
               ele: width*0.03,
