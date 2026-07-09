@@ -249,9 +249,10 @@ class Proprofilepage extends StatelessWidget {
                   SizedBox(height: width*0.03,),
                   Betterbutton(extPad: width*0.03,
                       fs: width*0.04,
-                      onPressed: ()async{
-                    await proProfileController.getProLogOut();
-                    Get.offAllNamed(RouteName.getloginproPage());
+                      onPressed: (){
+                        proProfileController.getProLogOut();
+                        Get.offAllNamed(RouteName.getauthcheckPage());
+
                       }, h: width*0.15,
                       pad: width*0.03,
                       ele: width*0.03,

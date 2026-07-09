@@ -14,8 +14,7 @@ class Richtextcust extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return Expanded(
-      child: RichText(
+    return RichText(
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
         text: TextSpan(
@@ -38,7 +37,6 @@ class Richtextcust extends StatelessWidget {
           )
           )
           ]
-      ) , softWrap: true,),
-    );
+      ) , softWrap: true,);
   }
 }

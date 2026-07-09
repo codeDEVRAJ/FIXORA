@@ -20,6 +20,7 @@ class Inputfieldcust extends StatelessWidget {
       padding:  EdgeInsets.only(top: width*0.02),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
 
           Text(nameInputField , style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.w600 ),) ,

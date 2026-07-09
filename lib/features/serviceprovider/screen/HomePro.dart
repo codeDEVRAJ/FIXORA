@@ -1,6 +1,7 @@
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
+import 'package:fixora/features/serviceprovider/controller/proBookingController.dart';
 import 'package:fixora/features/serviceprovider/controller/proProfileController.dart';
 import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
@@ -21,6 +22,7 @@ class Homepro extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
   final ProProfileController proProfileController = Get.put(ProProfileController());
   final proAddserviceController proaddservicecontroller = Get.put(proAddserviceController());
+  final ProBookingController proBookingController = Get.put(ProBookingController());
 
   Homepro({super.key});
   @override
@@ -133,7 +135,9 @@ class Homepro extends StatelessWidget {
                 ),
 
                 SizedBox(height : width *0.03) ,
-                Column(crossAxisAlignment: CrossAxisAlignment.center,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
                       children: [
@@ -147,29 +151,19 @@ class Homepro extends StatelessWidget {
                     ) ,
                     SizedBox(height: width*0.03,) ,
                     SizedBox(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            Incomingrequestpro(name: "Code",
-                                address: "Abc Chowk Def Building",
-                                photoUrl: "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
-                                reqServ: "Plumbing service",
-                                totalRs: "58493"),
-                            Incomingrequestpro(name: "Code",
-                                address: "Abc Chowk Def Building",
-                                photoUrl: "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
-                                reqServ: "Plumbing service",
-                                totalRs: "58493"),
-                            Incomingrequestpro(name: "Code",
-                                address: "Abc Chowk Def Building",
-                                photoUrl: "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
-                                reqServ: "Plumbing service",
-                                totalRs: "58493"),
-
-                          ],
-                        ),
-                      ),
+                      height: width*0.6,
+                      child: ListView.builder(
+                          itemCount: proBookingController.BookingReqList.length,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context , index){
+                            final req = proBookingController.BookingReqList[index];
+                            return Incomingrequestpro(photoUrl: req.cust_photolink ?? "https://tse2.mm.bing.net/th/id/OIP.GhYgUoqQoavziBASDjkEJgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                                name: req.cust_name ?? "Name",
+                                address: req.serv_cust_add ?? "Address",
+                                reqServ: req.serv_title ?? "Service",
+                                totalRs: req.serv_price ?? "Price");
+                      })
                     ) ,
 
 

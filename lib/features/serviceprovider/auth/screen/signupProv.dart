@@ -34,12 +34,10 @@ class Signupprov extends StatelessWidget {
           key: _form,
           child: LayoutBuilder(
             builder: (BuildContext context , BoxConstraints constraint) {
-              double width = MediaQuery
-                  .of(context)
-                  .size
-                  .width;
+              double width = constraint.maxWidth;
               return Center(
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
                       width: width,
