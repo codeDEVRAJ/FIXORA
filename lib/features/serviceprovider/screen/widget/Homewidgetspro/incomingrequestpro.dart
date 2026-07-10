@@ -7,8 +7,9 @@ class Incomingrequestpro extends StatelessWidget {
   final String reqServ;
   final String totalRs;
   final String photoUrl;
-  
-  const Incomingrequestpro({super.key,required this.photoUrl, required this.name , required this.address , required this.reqServ,required this.totalRs});
+  final String date;
+  final String time;
+  const Incomingrequestpro({super.key,required this.date , required this.time ,required this.photoUrl, required this.name , required this.address , required this.reqServ,required this.totalRs});
 
   @override
   Widget build(BuildContext context) {
@@ -30,18 +31,30 @@ class Incomingrequestpro extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    CircleAvatar(
-                      backgroundImage: NetworkImage(photoUrl),
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AppPallete.green.withOpacity(0.8) ,
+                          width: width*0.008
+                        ),
+                        borderRadius: BorderRadius.all(Radius.circular(width*0.06)) ,
+                      ),
+                      child: CircleAvatar(
+                        radius: width*0.05,
+                        backgroundImage: NetworkImage(photoUrl),
+                      ),
+                    ),
+                    Padding(
+                      padding:  EdgeInsets.only(left: width*0.02),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(name ,overflow : TextOverflow.ellipsis, style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.04),),
 
-                    ) ,
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(name ,overflow : TextOverflow.ellipsis, style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.04),),
-
-                    SizedBox(height: width*0.01,) ,
-                    Text(address ,overflow : TextOverflow.ellipsis, style: TextStyle(color: AppPallete.textHint, fontSize: width*0.03 , fontWeight: FontWeight.w500),)
-                      ],
+                      SizedBox(height: width*0.01,) ,
+                      Text(address ,overflow : TextOverflow.ellipsis, style: TextStyle(color: AppPallete.textHint, fontSize: width*0.03 , fontWeight: FontWeight.w500),)
+                        ],
+                      ),
                     ),
 
                   ],
@@ -73,6 +86,29 @@ class Incomingrequestpro extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: width*0.02,),
+                Padding(
+                  padding:  EdgeInsets.all(width*0.02),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Row(
+                        children: [
+                          Text("DATE" ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.03 , fontWeight: FontWeight.bold), ) ,
+                          Spacer() ,
+                          Text("TIME" ,style: TextStyle(color: AppPallete.gray , fontWeight: FontWeight.bold , fontSize: width*0.03),) ,
+                        ],
+                      ),
+                      SizedBox(height: width*0.02,) ,
+                      Row(
+                        children: [
+                          Text(date, style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),) ,
+                          Spacer(),
+                          Text(time , style: TextStyle(color: AppPallete.black , fontSize:width*0.04 , fontWeight: FontWeight.bold ),)
+                        ],
+                      )
+                    ],
+                  ),
+                ),SizedBox(height: width*0.03,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

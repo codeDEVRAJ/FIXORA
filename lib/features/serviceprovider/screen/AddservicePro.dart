@@ -480,8 +480,10 @@ class Addservicepro extends StatelessWidget {
                                   }
                                   ),
                                 ),
-                                Richtextcust(firstLine: "I agree to the ", nav: " Service Provider Terms ",
-                                    onPressed: (){} ,lastLine : " and verify that all information provided is accurate"),],
+                                Expanded(
+                                  child: Richtextcust(firstLine: "I agree to the ", nav: " Service Provider Terms ",
+                                      onPressed: (){} ,lastLine : " and verify that all information provided is accurate"),
+                                ),],
                             )
           
                           ],

@@ -38,8 +38,10 @@ class Betterbutton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(iconData , size: width*0.04,color: iconColor,),
+                if(iconData != null) ...[
+                Icon( iconData , size: width*0.04,color: iconColor,),
                 SizedBox(width: width*0.02,) ,
+                ],
                 Expanded(
                   child: Text(name ,overflow:TextOverflow.ellipsis,maxLines:2,textAlign: TextAlign.center,softWrap: true, style: TextStyle(
                     fontSize: fs,

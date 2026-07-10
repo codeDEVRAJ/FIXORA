@@ -1,8 +1,9 @@
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
 import 'package:fixora/features/serviceprovider/screen/HomePro.dart';
-import 'package:fixora/features/serviceprovider/screen/pronotificationpage.dart';
+import 'package:fixora/features/serviceprovider/screen/proAcceptedBookings.dart';
 import 'package:fixora/features/serviceprovider/screen/proprofilepage.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 class Probottomnavigation extends StatelessWidget {
@@ -13,7 +14,7 @@ class Probottomnavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final pages = [
       Homepro(),
-      Pronotificationpage(),
+      Proacceptedbookings(),
       Proprofilepage()
     ];
     return Obx(()=>
@@ -29,7 +30,7 @@ class Probottomnavigation extends StatelessWidget {
             unselectedItemColor: AppPallete.textHint,
             unselectedIconTheme: IconThemeData(color: AppPallete.textHint),
             items: [BottomNavigationBarItem(icon: Icon(Icons.home ) ,label: "Home"),
-              BottomNavigationBarItem(icon: Icon(Icons.notifications_none),label: "Notification") ,
+              BottomNavigationBarItem(icon: Icon(CupertinoIcons.calendar_circle),label: "Bookings") ,
               BottomNavigationBarItem(icon: Icon(Icons.person_outline),label: "Profile")
             ])
 

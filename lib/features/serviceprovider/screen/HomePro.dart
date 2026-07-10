@@ -14,10 +14,13 @@ import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:supabase/supabase.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+
 class Homepro extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
   final ProProfileController proProfileController = Get.put(ProProfileController());
@@ -135,6 +138,7 @@ class Homepro extends StatelessWidget {
                 ),
 
                 SizedBox(height : width *0.03) ,
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
@@ -150,20 +154,31 @@ class Homepro extends StatelessWidget {
                       ],
                     ) ,
                     SizedBox(height: width*0.03,) ,
-                    SizedBox(
-                      height: width*0.6,
-                      child: ListView.builder(
-                          itemCount: proBookingController.BookingReqList.length,
-                          shrinkWrap: true,
-                          scrollDirection: Axis.horizontal,
-                          itemBuilder: (context , index){
-                            final req = proBookingController.BookingReqList[index];
-                            return Incomingrequestpro(photoUrl: req.cust_photolink ?? "https://tse2.mm.bing.net/th/id/OIP.GhYgUoqQoavziBASDjkEJgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-                                name: req.cust_name ?? "Name",
-                                address: req.serv_cust_add ?? "Address",
-                                reqServ: req.serv_title ?? "Service",
-                                totalRs: req.serv_price ?? "Price");
-                      })
+
+                    Obx(()=>
+                    proBookingController.BookingReqList.isNotEmpty ?
+                      SizedBox(
+                        height: width*0.8,
+                        child: ListView.builder(
+                            itemCount: proBookingController.BookingReqList.length,
+                            shrinkWrap: true,
+                            scrollDirection: Axis.horizontal,
+                            itemBuilder: (context , index){
+                              final req = proBookingController.BookingReqList[index];
+                              return Incomingrequestpro(
+                                  date : DateFormat('dd/MM/yyy').format(req.serv_date),
+                                  time : req.serv_time,
+                                  photoUrl: req.cust_photolink ?? "https://tse2.mm.bing.net/th/id/OIP.GhYgUoqQoavziBASDjkEJgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                                  name: req.cust_name ?? "Name",
+                                  address: req.serv_cust_add ?? "Address",
+                                  reqServ: req.serv_title ?? "Service",
+                                  totalRs: req.serv_price ?? "Price");
+                        })
+                      ) : Container(
+                      child: Center(
+                        child: Text("No Requests " ,style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
+                      ),
+                    )
                     ) ,
 
 

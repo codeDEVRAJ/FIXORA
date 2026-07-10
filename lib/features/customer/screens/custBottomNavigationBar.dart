@@ -33,9 +33,9 @@ class Custbottomnavigationbar extends StatelessWidget {
             custHomeController.myIndex.value = index;
           },
           selectedIconTheme: IconThemeData(color: AppPallete.accent ),
-          selectedLabelStyle: TextStyle(color: AppPallete.accentSoft),
-        unselectedIconTheme: IconThemeData(color: AppPallete.black),
-        unselectedLabelStyle: TextStyle(color: AppPallete.black),
+          selectedLabelStyle: TextStyle(color: AppPallete.accent),
+        unselectedIconTheme: IconThemeData(color: AppPallete.gray),
+        unselectedLabelStyle: TextStyle(color: AppPallete.gray),
           items:[ BottomNavigationBarItem(icon: Icon(Icons.home), label:  "Home",) ,
             BottomNavigationBarItem(icon: Icon(Icons.home_repair_service_outlined ,), label: "Services"),
           BottomNavigationBarItem(icon: Icon(Icons.notification_add_outlined) , label: "Notify"),
