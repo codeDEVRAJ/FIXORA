@@ -7,7 +7,7 @@ class CustBookingApi{
   CustBookingApi(this.supabaseClient);
 
   Future<CustBookingModel?> sendBookingReq(String service_id , String provider_id  , String serv_title ,
-      String serv_desc , String serv_price , String serv_cust_add , String serv_time , DateTime serv_date , String cust_name  , String cust_photolink , String serv_paymenthod
+      String serv_desc , String serv_price , String serv_cust_add , String serv_time , DateTime serv_date , String cust_name  , String cust_photolink , String serv_paymenthod , bool is_accepted
       )async{
 
     final session = supabaseClient.auth.currentSession;
@@ -24,7 +24,8 @@ class CustBookingApi{
           'serv_time' : serv_time ,
           'serv_date' : serv_date.toIso8601String() , 'cust_name' : cust_name ,
           'cust_photolink' : cust_photolink ,
-          'serv_paymethod': serv_paymenthod
+          'serv_paymethod': serv_paymenthod ,
+          'is_accepted' :is_accepted
         }).select().single();
 
         if(data.isEmpty){

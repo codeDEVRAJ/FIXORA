@@ -1,5 +1,6 @@
 import 'package:fixora/features/customer/model/custBookingModel.dart';
 import 'package:fixora/features/serviceprovider/controller/weekdatamodel.dart';
+import 'package:fixora/features/serviceprovider/model/ProBookingAcceptModel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProBookingApi{
@@ -30,6 +31,43 @@ Future<List<WeekDate>> generateWeekDay() async{
     return List.generate(7, (index){
       return WeekDate(date: monday.add(Duration(days: index)));
     });
+}
+
+
+Future<ProBookingaccModel?> acceptBooking(ProBookingaccModel accBooking ) async{
+    final session = supabaseClient.auth.currentSession;
+    if(session != null){
+      final user= supabaseClient.auth.currentUser;
+      if(user != null){
+
+        final data = await supabaseClient.from('booking_accepted').insert(
+            {
+              'service_id' : accBooking.service_id ,
+              'provider_id' : user.id ,
+              'customer_id' : accBooking.customer_id ,
+              'serv_title' : accBooking.serv_title,
+              'serv_desc' : accBooking.serv_desc,
+              'serv_price' : accBooking.serv_price ,
+              'serv_cust_add' : accBooking.serv_cust_add ,
+              'serv_date' : accBooking.serv_date.toIso8601String() ,
+              'serv_time' : accBooking.serv_time ,
+              'cust_name' : accBooking.cust_name ,
+              'cust_photolink' : accBooking.cust_photolink ,
+              'serv_paymethod' :accBooking.serv_paymethod ,
+              'is_booking_acc'  :accBooking.is_booking_acc
+
+            }).select().single();
+        if(data.isEmpty){
+          return null;
+        }
+        return ProBookingaccModel.fromJson(data);
+
+      }
+    }
+}
+
+Future<List<ProBookingaccModel>?> getAllAcceptedBookings() async{
+
 }
 
 

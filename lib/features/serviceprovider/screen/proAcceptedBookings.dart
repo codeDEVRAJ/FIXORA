@@ -64,7 +64,7 @@ class Proacceptedbookings extends StatelessWidget {
               SizedBox(
                 width: width,
                 child: ListView.builder(
-                    itemCount: 5,
+                    itemCount:1,
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemBuilder: (context , index){
@@ -73,10 +73,28 @@ class Proacceptedbookings extends StatelessWidget {
                           price: "500",
                           Title: "Full Home cleaning",
                           cust_add: "482 bel air dr , west austin",
-                          cust_phone: "1255621345", Time: "02:00 PM");
+                          cust_phone: "1255621345", Time: "02:00 PM" , date : "12-09-2025");
 
                 }),
-              )
+              )  ,
+              SizedBox(height: width*0.03,) ,
+               Padding(
+                     padding:  EdgeInsets.all(width*0.02),
+                     child: Text("All Bookings" ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
+                   )  ,
+             ListView.builder(
+                 physics: NeverScrollableScrollPhysics(),
+                 shrinkWrap: true,
+                 itemCount: 2,
+                 itemBuilder: (context , index){
+               return Jobscards(date: "12-2-2022", cust_name: "Pratham",
+                   cust_photourl: "https://th.bing.com/th/id/OIG3.Xu3GxNfC1gMKLh7G5KuC?r=0&o=5&dpr=1.3&pid=ImgGn",
+                   price: "450",
+                   Title: "Full House repairing",
+                   cust_add: "ABD chowk sdd building",
+                   cust_phone: "2124123412",
+                   Time: "04:00 PM");
+             })
 
 
             ],

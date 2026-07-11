@@ -5,6 +5,7 @@ import 'package:fixora/features/serviceprovider/controller/proBookingController.
 import 'package:fixora/features/serviceprovider/controller/proProfileController.dart';
 import 'package:fixora/features/serviceprovider/controller/proaddservicecontroller.dart';
 import 'package:fixora/features/serviceprovider/controller/prohomeController.dart';
+import 'package:fixora/features/serviceprovider/model/ProBookingAcceptModel.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/earningContainers.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/HomeWidgetspro/incomingrequestpro.dart';
 import 'package:fixora/features/serviceprovider/screen/widget/Homewidgetspro/QuickActionPro.dart';
@@ -172,7 +173,39 @@ class Homepro extends StatelessWidget {
                                   name: req.cust_name ?? "Name",
                                   address: req.serv_cust_add ?? "Address",
                                   reqServ: req.serv_title ?? "Service",
-                                  totalRs: req.serv_price ?? "Price");
+                                  totalRs: req.serv_price ?? "Price" ,
+                                  onPressed1 : ()async{
+                                    await proBookingController.acceptBookingreq(
+                                      ProBookingaccModel(service_id: req.service_id,
+                                          provider_id: req.provider_id,
+                                          customer_id: req.customer_id,
+                                          serv_title: req.serv_title,
+                                          serv_desc: req.serv_desc,
+                                          serv_price: req.serv_price,
+                                          serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
+                                          serv_time: req.serv_time, cust_name: req.cust_name,
+                                          cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
+                                          is_booking_acc: false
+                                      ) ,
+                                    );
+
+                                },
+                                  onPressed2 : ()async{
+                                    await proBookingController.acceptBookingreq(
+                                      ProBookingaccModel(service_id: req.service_id,
+                                          provider_id: req.provider_id,
+                                          customer_id: req.customer_id,
+                                          serv_title: req.serv_title,
+                                          serv_desc: req.serv_desc,
+                                          serv_price: req.serv_price,
+                                          serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
+                                          serv_time: req.serv_time, cust_name: req.cust_name,
+                                          cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
+                                          is_booking_acc: true
+                                      ) ,
+                                    );
+                                }
+                              );
                         })
                       ) : Container(
                       child: Center(

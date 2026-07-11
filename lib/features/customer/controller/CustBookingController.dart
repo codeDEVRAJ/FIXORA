@@ -14,8 +14,8 @@ class Custbookingcontroller extends GetxController{
     super.onInit();
   }
 
-  Future<void> sendBookingRequest(String service_id , String provider_id ,String serv_title , String serv_desc,String serv_price , String serv_cust_add ,
-      String serv_time , DateTime serv_date , String cust_name , String cust_photolink , String serv_paymethod
+  Future<void> sendBookingRequest(String service_id , String provider_id ,String serv_title, String serv_desc,String serv_price , String serv_cust_add ,
+      String serv_time , DateTime serv_date , String cust_name , String cust_photolink , String serv_paymethod , bool is_accepted
       )async{
     isRequestSend.value = false;
     try {
@@ -30,7 +30,9 @@ class Custbookingcontroller extends GetxController{
           serv_date,
           cust_name,
           cust_photolink,
-          serv_paymethod);
+          serv_paymethod ,
+          is_accepted
+      );
       if(data != null){
         isRequestSend.value = true;
       }

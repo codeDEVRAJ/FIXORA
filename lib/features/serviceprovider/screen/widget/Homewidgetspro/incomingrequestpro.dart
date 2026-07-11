@@ -9,7 +9,9 @@ class Incomingrequestpro extends StatelessWidget {
   final String photoUrl;
   final String date;
   final String time;
-  const Incomingrequestpro({super.key,required this.date , required this.time ,required this.photoUrl, required this.name , required this.address , required this.reqServ,required this.totalRs});
+  final VoidCallback onPressed1;
+  final VoidCallback onPressed2;
+  const Incomingrequestpro({super.key , required this.onPressed1 , required this.onPressed2,required this.date , required this.time ,required this.photoUrl, required this.name , required this.address , required this.reqServ,required this.totalRs});
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +117,7 @@ class Incomingrequestpro extends StatelessWidget {
                     Expanded(
                       child: Betterbutton(fs: width*0.03,
                           extPad:width*0.02,
-                          onPressed: (){},
+                          onPressed: onPressed1,
                           h:width*0.1,
                           pad: width*0.03,
                           ele: width*0.02,
@@ -130,7 +132,7 @@ class Incomingrequestpro extends StatelessWidget {
                     Expanded(
                       child: Betterbutton(fs: width*0.03,
                         extPad:width*0.02,
-                          onPressed: (){},
+                          onPressed: onPressed2,
                           h:width*0.1,
                           pad: width*0.00,
                           ele: width*0.02,

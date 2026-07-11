@@ -12,6 +12,7 @@ class CustBookingModel{
   final String cust_name;
   final String cust_photolink;
   final String serv_paymethod;
+  final bool is_accepted;
 
   CustBookingModel({
     this.id ,
@@ -27,6 +28,7 @@ class CustBookingModel{
     required this.cust_name ,
     required this.cust_photolink ,
     required this.serv_paymethod ,
+    required this.is_accepted
 
   });
 
@@ -43,7 +45,9 @@ class CustBookingModel{
         serv_time: json['serv_time'],
         serv_date: DateTime.parse(json['serv_date']),
         cust_name: json['cust_name'],
-        cust_photolink: json['cust_photolink'], serv_paymethod: json['serv_paymethod']);
+        cust_photolink: json['cust_photolink'], serv_paymethod: json['serv_paymethod'],
+      is_accepted: json['is_accepted'] ?? 1
+    );
   }
 
   Map<String , dynamic> toJson() {
@@ -60,7 +64,8 @@ class CustBookingModel{
       'serv_date' : serv_date.toIso8601String() ,
       'cust_name' : cust_name ,
       'cust_photolink': cust_photolink ,
-      'serv_paymethod' : serv_paymethod
+      'serv_paymethod' : serv_paymethod ,
+      'is_accepted' : is_accepted
     };
   }
 
