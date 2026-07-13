@@ -54,7 +54,7 @@ class Proacceptedbookings extends StatelessWidget {
                           date: weeklist.day , onPressed : (){
                         proBookingController.isSelectedIndex.value =index;
                         proBookingController.selectedDate.value = weeklist.date;
-
+                        proBookingController.getAccBokingByDate(true, weeklist.date);
 
                       }),
                     ),
@@ -64,19 +64,22 @@ class Proacceptedbookings extends StatelessWidget {
               SizedBox(height: width*0.03,) ,
               SizedBox(
                 width: width,
-                child: ListView.builder(
-                    itemCount:1,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemBuilder: (context , index){
-                      return   Jobscards(cust_name: "devraj",
-                          cust_photourl: "https://tse1.explicit.bing.net/th/id/OIP.PayGGiKNf4wAmxKYA99OFgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-                          price: "500",
-                          Title: "Full Home cleaning",
-                          cust_add: "482 bel air dr , west austin",
-                          cust_phone: "1255621345", Time: "02:00 PM" , date : "12-09-2025");
+                child: Obx(()=>
+                   ListView.builder(
+                      itemCount:proBookingController.searchedByDateList.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemBuilder: (context , index){
+                        final searchList = proBookingController.searchedByDateList[index];
+                        return   Jobscards(cust_name: searchList.cust_name ??"devraj",
+                            cust_photourl:searchList.cust_photolink ?? "https://tse1.explicit.bing.net/th/id/OIP.PayGGiKNf4wAmxKYA99OFgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                            price: searchList.serv_price?? "00",
+                            Title: searchList.serv_title ??"Service",
+                            cust_add: searchList.serv_cust_add ??"Address",
+                            cust_phone: searchList.cust_name ??"phone number", Time:searchList.serv_time?? "00:00 PM" , date :DateFormat('dd-MM-yyy').format(searchList.serv_date) ?? "date");
 
-                }),
+                  }),
+                ),
               )  ,
               SizedBox(height: width*0.03,) ,
                Padding(

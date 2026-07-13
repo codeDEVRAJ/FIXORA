@@ -18,13 +18,20 @@ class ProBookingController extends GetxController{
   RxBool isaccBokingLoaded = false.obs;
   RxList<ProBookingaccModel> AccBookingList =<ProBookingaccModel>[].obs;
 
+
+  RxBool isSearchedByDataLoad = false.obs;
+  RxList<ProBookingaccModel> searchedByDateList =<ProBookingaccModel>[].obs;
+  @override
+
   void onInit(){
     proBookingApi = ProBookingApi(SupabaseService.supabaseClient);
     super.onInit();
     LoadAllBookingReq();
     generateWeekDay();
-    getAllaccBookingreq();
+    getAccBokingByDate(true, selectedDate.value);
+    getAllaccBookingreq(true);
   }
+
 
   Future<void> LoadAllBookingReq() async{
     isBookigReqLoaded.value = true;
@@ -76,8 +83,8 @@ class ProBookingController extends GetxController{
   Future<void> deleteBookingReq(CustBookingModel deleteBookingreq)async{
     isServiceDeletedFromreqtble.value = true;
     try{
-      await Future.delayed(Duration(seconds: 2));
       await proBookingApi.removeBookingReq(deleteBookingreq);
+      BookingReqList.removeWhere((e) =>e.id == deleteBookingreq.id);
       isServiceDeletedFromreqtble.value = false;
     }catch(e){
       print(e.toString());
@@ -87,10 +94,10 @@ class ProBookingController extends GetxController{
   }
 
 
-  Future<void> getAllaccBookingreq() async{
+  Future<void> getAllaccBookingreq(bool isBookingAccepted) async{
     isaccBokingLoaded.value = true;
     try{
-      final response = await proBookingApi.getAllAcceptedBookings();
+      final response = await proBookingApi.getAllAcceptedBookings(isBookingAccepted);
       if(response != null){
         AccBookingList.value = response;
       }
@@ -100,4 +107,22 @@ class ProBookingController extends GetxController{
       Get.snackbar('Issue', e.toString());
     }
   }
+
+
+  Future<void> getAccBokingByDate(bool isBookingAccepted , DateTime searchedDate) async{
+    isSearchedByDataLoad.value = true;
+    try{
+      final response = await proBookingApi.getAccBookingByDate(isBookingAccepted, searchedDate);
+      if(response != null){
+        searchedByDateList.value = response;
+      }
+      isSearchedByDataLoad.value = false;
+    }catch(e){
+      print(e);
+      Get.snackbar('Issue', "Due to some technical issue we cant assist for your request");
+    }
+  }
+
+
+
 }

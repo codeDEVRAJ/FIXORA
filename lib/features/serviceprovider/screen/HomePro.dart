@@ -161,67 +161,72 @@ class Homepro extends StatelessWidget {
                     proBookingController.BookingReqList.isNotEmpty ?
                       SizedBox(
                         height: width*0.8,
-                        child: ListView.builder(
-                            itemCount: proBookingController.BookingReqList.length,
-                            shrinkWrap: true,
-                            scrollDirection: Axis.horizontal,
-                            itemBuilder: (context , index){
-                              final req = proBookingController.BookingReqList[index];
-                              return Incomingrequestpro(
-                                  date : DateFormat('dd/MM/yyy').format(req.serv_date),
-                                  time : req.serv_time,
-                                  photoUrl: req.cust_photolink ?? "https://tse2.mm.bing.net/th/id/OIP.GhYgUoqQoavziBASDjkEJgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-                                  name: req.cust_name ?? "Name",
-                                  address: req.serv_cust_add ?? "Address",
-                                  reqServ: req.serv_title ?? "Service",
-                                  totalRs: req.serv_price ?? "Price" ,
-                                  onPressed1 : ()async{
-                                    await proBookingController.acceptBookingreq(
-                                      ProBookingaccModel(service_id: req.service_id,
-                                          provider_id: req.provider_id,
-                                          customer_id: req.customer_id,
-                                          serv_title: req.serv_title,
-                                          serv_desc: req.serv_desc,
-                                          serv_price: req.serv_price,
-                                          serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
-                                          serv_time: req.serv_time, cust_name: req.cust_name,
-                                          cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
-                                          is_booking_acc: false
-                                      ) ,
-                                    );
-                                    await proBookingController.deleteBookingReq(
-                                      req
-                                    );
+                        child: RefreshIndicator(
+                          onRefresh: ()async{
+                        await  proBookingController.LoadAllBookingReq();
+                          },
+                          child: ListView.builder(
+                              itemCount: proBookingController.BookingReqList.length,
+                              shrinkWrap: true,
+                              scrollDirection: Axis.horizontal,
+                              itemBuilder: (context , index){
+                                final req = proBookingController.BookingReqList[index];
+                                return Incomingrequestpro(
+                                    date : DateFormat('dd/MM/yyy').format(req.serv_date),
+                                    time : req.serv_time,
+                                    photoUrl: req.cust_photolink ?? "https://tse2.mm.bing.net/th/id/OIP.GhYgUoqQoavziBASDjkEJgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                                    name: req.cust_name ?? "Name",
+                                    address: req.serv_cust_add ?? "Address",
+                                    reqServ: req.serv_title ?? "Service",
+                                    totalRs: req.serv_price ?? "Price" ,
+                                    onPressed1 : ()async{
+                                      await proBookingController.acceptBookingreq(
+                                        ProBookingaccModel(service_id: req.service_id,
+                                            provider_id: req.provider_id,
+                                            customer_id: req.customer_id,
+                                            serv_title: req.serv_title,
+                                            serv_desc: req.serv_desc,
+                                            serv_price: req.serv_price,
+                                            serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
+                                            serv_time: req.serv_time, cust_name: req.cust_name,
+                                            cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
+                                            is_booking_acc: false
+                                        ) ,
+                                      );
+                                      await proBookingController.deleteBookingReq(
+                                        req
+                                      );
 
+                                  },
+                                    onPressed2 : ()async{
+                                      try{
+                                     final accepted = await proBookingController.acceptBookingreq(
+                                        ProBookingaccModel(service_id: req.service_id,
+                                            provider_id: req.provider_id,
+                                            customer_id: req.customer_id,
+                                            serv_title: req.serv_title,
+                                            serv_desc: req.serv_desc,
+                                            serv_price: req.serv_price,
+                                            serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
+                                            serv_time: req.serv_time, cust_name: req.cust_name,
+                                            cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
+                                            is_booking_acc: true
+                                        ) ,
+                                      );
+                                     if(accepted!= null) {
+                                       await proBookingController
+                                           .deleteBookingReq(
+                                           req
+                                       );
 
-                                },
-                                  onPressed2 : ()async{
-                                    try{
-                                   final accepted = await proBookingController.acceptBookingreq(
-                                      ProBookingaccModel(service_id: req.service_id,
-                                          provider_id: req.provider_id,
-                                          customer_id: req.customer_id,
-                                          serv_title: req.serv_title,
-                                          serv_desc: req.serv_desc,
-                                          serv_price: req.serv_price,
-                                          serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
-                                          serv_time: req.serv_time, cust_name: req.cust_name,
-                                          cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
-                                          is_booking_acc: true
-                                      ) ,
-                                    );
-                                   if(accepted!= null) {
-                                     await proBookingController
-                                         .deleteBookingReq(
-                                         req
-                                     );
-                                   }}catch(e){
-                                      print(e.toString());
-                                      Get.snackbar("Error", e.toString());
-                                    }
-                                }
-                              );
-                        })
+                                     }}catch(e){
+                                        print(e.toString());
+                                        Get.snackbar("Error", e.toString());
+                                      }
+                                  }
+                                );
+                          }),
+                        )
                       ) : Container(
                       child: Center(
                         child: Text("No Requests " ,style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
@@ -240,15 +245,28 @@ class Homepro extends StatelessWidget {
                         Text("Today's Schedule",style: TextStyle(color: AppPallete.black , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
                         Spacer() ,
                         Text("View All" ,style: TextStyle(color: AppPallete.royalBlue, fontWeight: FontWeight.bold , fontSize: width*0.03),),
-                        IconButton(onPressed: (){},
+                        IconButton(onPressed: (){
+                        },
                             icon: Icon(CupertinoIcons.forward , size: width*0.03 , color: AppPallete.royalBlue,)) ,
                       ],
                     ),
                     SizedBox(height: width*0.03,) ,
-                    Todaysscedulepro(address: "Abd Chowk Srf Building",
-                        name: "Devraj",
-                        photoUrl:  "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
-                        rupees: "456", service: "Plumbing")
+                    Obx(()=>
+                       ListView.builder(
+                         physics: NeverScrollableScrollPhysics(),
+                         shrinkWrap: true,
+                         itemCount: proBookingController.searchedByDateList.length,
+                         itemBuilder: (context , index) {
+                           final TodaysBookList = proBookingController.searchedByDateList[index];
+                           return Todaysscedulepro(
+                               address: TodaysBookList.serv_cust_add ?? "Address",
+                               name: TodaysBookList.cust_name??"Name",
+                               photoUrl:TodaysBookList.cust_photolink ?? "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
+                               rupees: TodaysBookList.serv_price?? "00",
+                               service:TodaysBookList.serv_title ?? "Service");
+                         }
+                       ),
+                    )
 
 
                   ],
