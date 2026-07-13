@@ -15,6 +15,7 @@ class ProBookingaccModel{
   final bool is_booking_acc;
 
 
+
   ProBookingaccModel({
     this.id ,
     required this.service_id ,
@@ -29,8 +30,7 @@ class ProBookingaccModel{
     required this.cust_name ,
     required this.cust_photolink ,
     required this.serv_paymethod,
-    required this.is_booking_acc
-});
+    required this.is_booking_acc  });
 
   factory ProBookingaccModel.fromJson(Map<String , dynamic> json){
     return ProBookingaccModel(
@@ -39,11 +39,14 @@ class ProBookingaccModel{
         provider_id: json['provider_id'],
         customer_id: json['customer_id'],
         serv_title: json['serv_title'],
-        serv_desc: json['serv_desc'], serv_price: json['serv_price'],
+        serv_desc: json['serv_desc'],
+        serv_price: json['serv_price'],
         serv_cust_add: json['serv_cust_add'],
         serv_date: DateTime.parse(json['serv_date']),
-        serv_time: json['serv_time'], cust_name: json['cust_name'],
-        cust_photolink: json['cust_photolink'], serv_paymethod: json['serv_paymethod'] ,
+        serv_time: json['serv_time'],
+        cust_name: json['cust_name'],
+        cust_photolink: json['cust_photolink'],
+        serv_paymethod: json['serv_paymethod'] ,
       is_booking_acc: json['is_booking_acc']
     );
   }
@@ -55,15 +58,15 @@ class ProBookingaccModel{
       'provider_id' : provider_id ,
       'customer_id' : customer_id,
       'serv_title' : serv_title,
-      'serv_category' : serv_desc ,
+      'serv_desc' : serv_desc ,
       'serv_price' : serv_price ,
       'serv_cust_add' : serv_cust_add,
       'serv_date' : serv_date.toIso8601String() ,
       'serv_time' : serv_title ,
       'cust_name' : cust_name ,
       'cust_photolink' : cust_photolink ,
-      'serv_paymethod' : serv_paymethod , 'is_booking_acc' : is_booking_acc
-
+      'serv_paymethod' : serv_paymethod ,
+      'is_booking_acc' : is_booking_acc
     };
   }
 }

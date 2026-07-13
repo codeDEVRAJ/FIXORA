@@ -39,12 +39,12 @@ Future<ProBookingaccModel?> acceptBooking(ProBookingaccModel accBooking ) async{
     if(session != null){
       final user= supabaseClient.auth.currentUser;
       if(user != null){
-
+        print("Before inserted");
         final data = await supabaseClient.from('booking_accepted').insert(
             {
               'service_id' : accBooking.service_id ,
               'provider_id' : user.id ,
-              'customer_id' : accBooking.customer_id ,
+              'customer_id' : accBooking.customer_id,
               'serv_title' : accBooking.serv_title,
               'serv_desc' : accBooking.serv_desc,
               'serv_price' : accBooking.serv_price ,
@@ -55,19 +55,43 @@ Future<ProBookingaccModel?> acceptBooking(ProBookingaccModel accBooking ) async{
               'cust_photolink' : accBooking.cust_photolink ,
               'serv_paymethod' :accBooking.serv_paymethod ,
               'is_booking_acc'  :accBooking.is_booking_acc
-
             }).select().single();
         if(data.isEmpty){
           return null;
         }
+        print("after inserted");
+        print(data);
         return ProBookingaccModel.fromJson(data);
 
       }
     }
 }
 
+Future<void> removeBookingReq(CustBookingModel deleteBooking) async{
+    print(deleteBooking.id!);
+    if(deleteBooking.id != null) {
+
+   await supabaseClient.from('bookings_request').delete().eq(
+          'id', deleteBooking.id!);
+    }
+}
+
 Future<List<ProBookingaccModel>?> getAllAcceptedBookings() async{
 
+    final user = supabaseClient.auth.currentUser;
+    if(user != null) {
+      final response = await supabaseClient
+          .from('booking_accepted')
+          .select()
+          .eq('provider_id', user.id);
+
+      if(response.isEmpty){
+        return [];
+      }
+      print('customer data');
+      print(response);
+      return response.map((e) => ProBookingaccModel.fromJson(e)).toList();
+    }
 }
 
 

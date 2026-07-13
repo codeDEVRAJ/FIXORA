@@ -4,6 +4,7 @@ import 'package:fixora/features/serviceprovider/screen/widget/Proacceptedbooking
 import 'package:fixora/features/serviceprovider/screen/widget/Proacceptedbookingwidgets/weekContainer.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 class Proacceptedbookings extends StatelessWidget {
@@ -29,7 +30,7 @@ class Proacceptedbookings extends StatelessWidget {
           ],
         ),
       ),
-      body: SingleChildScrollView(
+      body:proBookingController.isaccBokingLoaded.value ? Center(child: CircularProgressIndicator(),) : SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(width*0.02),
           child: Column(
@@ -82,19 +83,24 @@ class Proacceptedbookings extends StatelessWidget {
                      padding:  EdgeInsets.all(width*0.02),
                      child: Text("All Bookings" ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
                    )  ,
-             ListView.builder(
-                 physics: NeverScrollableScrollPhysics(),
-                 shrinkWrap: true,
-                 itemCount: 2,
-                 itemBuilder: (context , index){
-               return Jobscards(date: "12-2-2022", cust_name: "Pratham",
-                   cust_photourl: "https://th.bing.com/th/id/OIG3.Xu3GxNfC1gMKLh7G5KuC?r=0&o=5&dpr=1.3&pid=ImgGn",
-                   price: "450",
-                   Title: "Full House repairing",
-                   cust_add: "ABD chowk sdd building",
-                   cust_phone: "2124123412",
-                   Time: "04:00 PM");
-             })
+             Obx(()=>
+                ListView.builder(
+                   physics: NeverScrollableScrollPhysics(),
+                   shrinkWrap: true,
+                   itemCount: proBookingController.AccBookingList.length,
+                   itemBuilder: (context , index){
+                     final accBook = proBookingController.AccBookingList[index];
+                 return
+                         Jobscards(date: DateFormat('dd-MM-yyy').format(accBook.serv_date),
+                             cust_name: accBook.cust_name ?? "",
+                       cust_photourl: accBook.cust_photolink ?? "https://th.bing.com/th/id/OIG3.Xu3GxNfC1gMKLh7G5KuC?r=0&o=5&dpr=1.3&pid=ImgGn",
+                       price: accBook.serv_price ?? "00",
+                       Title: accBook.serv_title ??"Service",
+                       cust_add:accBook.serv_cust_add ?? "Address",
+                       cust_phone: accBook.cust_name,
+                       Time: accBook.serv_time ?? "00:00 AM");
+               }),
+             )
 
 
             ],

@@ -1,4 +1,5 @@
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
+import 'package:fixora/features/customer/model/custBookingModel.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
 import 'package:fixora/features/serviceprovider/controller/proBookingController.dart';
@@ -188,10 +189,15 @@ class Homepro extends StatelessWidget {
                                           is_booking_acc: false
                                       ) ,
                                     );
+                                    await proBookingController.deleteBookingReq(
+                                      req
+                                    );
+
 
                                 },
                                   onPressed2 : ()async{
-                                    await proBookingController.acceptBookingreq(
+                                    try{
+                                   final accepted = await proBookingController.acceptBookingreq(
                                       ProBookingaccModel(service_id: req.service_id,
                                           provider_id: req.provider_id,
                                           customer_id: req.customer_id,
@@ -204,6 +210,15 @@ class Homepro extends StatelessWidget {
                                           is_booking_acc: true
                                       ) ,
                                     );
+                                   if(accepted!= null) {
+                                     await proBookingController
+                                         .deleteBookingReq(
+                                         req
+                                     );
+                                   }}catch(e){
+                                      print(e.toString());
+                                      Get.snackbar("Error", e.toString());
+                                    }
                                 }
                               );
                         })

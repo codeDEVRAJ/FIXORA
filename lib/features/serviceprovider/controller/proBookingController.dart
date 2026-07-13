@@ -13,12 +13,17 @@ class ProBookingController extends GetxController{
   RxInt isSelectedIndex =0.obs;
 
   RxBool isServiceAccepted = false.obs;
+  RxBool isServiceDeletedFromreqtble = false.obs;
+
+  RxBool isaccBokingLoaded = false.obs;
+  RxList<ProBookingaccModel> AccBookingList =<ProBookingaccModel>[].obs;
 
   void onInit(){
     proBookingApi = ProBookingApi(SupabaseService.supabaseClient);
     super.onInit();
     LoadAllBookingReq();
     generateWeekDay();
+    getAllaccBookingreq();
   }
 
   Future<void> LoadAllBookingReq() async{
@@ -52,18 +57,47 @@ class ProBookingController extends GetxController{
     isServiceAccepted.value = true;
     try{
       final data = await proBookingApi.acceptBooking(bookingreq);
-      if(data != null){
-        isServiceAccepted.value = true;
-      }
       isServiceAccepted.value = false;
+      return data;
     }catch(e){
-      print(e.toString());
-      Get.snackbar("Not accepted", "Due to some technical issue the bookings has not been accepted");
+      isServiceAccepted.value = false;
+      print(e);
+
+      Get.snackbar(
+        "Not accepted",
+        "Due to some technical issue the booking has not been accepted",
+      );
+
+      return null;
     }
   }
 
 
-  Future<void> deleteBookingReq(ProBookingaccModel deleteBookingreq)async{
+  Future<void> deleteBookingReq(CustBookingModel deleteBookingreq)async{
+    isServiceDeletedFromreqtble.value = true;
+    try{
+      await Future.delayed(Duration(seconds: 2));
+      await proBookingApi.removeBookingReq(deleteBookingreq);
+      isServiceDeletedFromreqtble.value = false;
+    }catch(e){
+      print(e.toString());
+      Get.snackbar("Error", "Due to some technical issue we cant perform that action at this time");
+    }
 
+  }
+
+
+  Future<void> getAllaccBookingreq() async{
+    isaccBokingLoaded.value = true;
+    try{
+      final response = await proBookingApi.getAllAcceptedBookings();
+      if(response != null){
+        AccBookingList.value = response;
+      }
+      isaccBokingLoaded.value = false;
+    }catch(e){
+      print(e);
+      Get.snackbar('Issue', e.toString());
+    }
   }
 }
