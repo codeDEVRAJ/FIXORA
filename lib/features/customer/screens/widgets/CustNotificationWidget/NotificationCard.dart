@@ -1,9 +1,20 @@
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Notificationcard extends StatelessWidget {
-  const Notificationcard({super.key});
+  final String cust_photolink;
+  final String bookConf;
+  final String pro_name;
+  final DateTime date;
+  final String time;
+  final String createdat;
+  final bool ConfON;
+  final String serv_title;
+
+
+  const Notificationcard({super.key ,required this.serv_title , required this.createdat , required this.bookConf , required this.cust_photolink , required this.date , required this.time , required this.ConfON , required  this.pro_name});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +49,7 @@ class Notificationcard extends StatelessWidget {
                   children : [
                     CircleAvatar(
                     radius: width*0.06,
-                    backgroundImage: NetworkImage("https://this-person-does-not-exist.com/img/avatar-gen847101c60d91995dc78220b8c72739b6.jpg"),
+                    backgroundImage: NetworkImage(cust_photolink ??  "https://this-person-does-not-exist.com/img/avatar-gen847101c60d91995dc78220b8c72739b6.jpg"),
                   ),
                     Positioned(
                         right: 0,
@@ -57,14 +68,16 @@ class Notificationcard extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("Booking Confirmed" , style: GoogleFonts.poppins(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.04),),
+                          Text(bookConf ?? "No Result yet" , style: GoogleFonts.poppins(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.035),),
                           Spacer() ,
-                          Text('2m ago' ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.03 , fontWeight: FontWeight.w600),) ,
+                          Text(createdat ?? "00m Ago"  ,overflow: TextOverflow.ellipsis , maxLines: 1  , softWrap: true ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.025 , fontWeight: FontWeight.w600),) ,
                         ],
                       ) ,
                       SizedBox(height: width*0.02,) ,
-                      Text("sahil accepted your house cleaning request for march 30th at 10:00AM", softWrap: true , overflow: TextOverflow.ellipsis , maxLines: 3,style: TextStyle(color: AppPallete.gray , fontWeight: FontWeight.w600 , fontSize: width*0.03),) ,
-
+                      ConfON == true ?
+                      Text(
+                        "${pro_name} accepted your ${serv_title} request for ${DateFormat('dd-MM-yy').format(date)} at ${time}", softWrap: true , overflow: TextOverflow.ellipsis , maxLines: 3,style: TextStyle(color: AppPallete.gray , fontWeight: FontWeight.w600 , fontSize: width*0.03),) :
+                          Text('${pro_name} rejected your ${serv_title} request for ${date} at ${time}', softWrap: true , overflow: TextOverflow.ellipsis , maxLines: 3,style: TextStyle(color: AppPallete.gray , fontWeight: FontWeight.w600 , fontSize: width*0.03) ),
                           Spacer(),
 
                           Padding(

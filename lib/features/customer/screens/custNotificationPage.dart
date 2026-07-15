@@ -1,9 +1,14 @@
+import 'package:fixora/features/customer/controller/CustNotificationController.dart';
 import 'package:fixora/features/customer/screens/widgets/CustNotificationWidget/NotificationCard.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:timeago/timeago.dart' as timeago;
 class Custnotificationpage extends StatelessWidget {
-  const Custnotificationpage({super.key});
+  final CustNotificationController custNotificationController = Get.put(CustNotificationController());
+  Custnotificationpage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,30 +26,49 @@ class Custnotificationpage extends StatelessWidget {
               ),
               child: Padding(
                 padding:  EdgeInsets.all(width*0.02),
-                child: Text('2 NEW' ,textAlign: TextAlign.center ,style: TextStyle(color: AppPallete.royalBlue , fontSize: width*0.02 , fontWeight: FontWeight.bold),),
+                child: Obx(()=> Text('${custNotificationController.notificationList.length} NEW' ,textAlign: TextAlign.center ,style: TextStyle(color: AppPallete.royalBlue , fontSize: width*0.02 , fontWeight: FontWeight.bold),)),
               ),
             ),
 
           ],
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding:  EdgeInsets.all(width*0.02),
-          child: Column(
-            children: [
-              ListView.builder(
-                  itemCount: 10,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: (context , index){
-                return Notificationcard();
-              })
-            ],
-          ),
-        ),
-      ),
+      body:Obx((){
+          if (custNotificationController.isNotfLoaded.value) {
+    return const Center(
+    child: CircularProgressIndicator(),
+    );
+    }
+          return SingleChildScrollView(
+          child: Padding(
+            padding:  EdgeInsets.all(width*0.02),
+            child: Column(
+              children: [
 
+                   Obx(()=>
+                      ListView.builder(
+                        itemCount: custNotificationController.notificationList.length,
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (context , index){
+                          final notificationList = custNotificationController.notificationList[index];
+                      return Notificationcard(serv_title: notificationList.services?['serv_title'],
+                            createdat: timeago.format(notificationList.created_at),
+                            bookConf: notificationList.is_accepted ? "Booking Confirmed" : "Booking Rejected",
+                            cust_photolink: notificationList.Customer?['photolink'],
+                            date: notificationList.serv_date,
+                            time: notificationList.serv_time,
+                            ConfON: notificationList.is_accepted,
+                            pro_name: notificationList.Provider?['name']);
+                                       }
+                                     ),
+                   )
+              ],
+            ),
+          ),
+        );
+      }
+      )
     );
   }
 }

@@ -45,15 +45,9 @@ Future<ProBookingaccModel?> acceptBooking(ProBookingaccModel accBooking ) async{
               'service_id' : accBooking.service_id ,
               'provider_id' : user.id ,
               'customer_id' : accBooking.customer_id,
-              'serv_title' : accBooking.serv_title,
-              'serv_desc' : accBooking.serv_desc,
-              'serv_price' : accBooking.serv_price ,
-              'serv_cust_add' : accBooking.serv_cust_add ,
-              'serv_date' : accBooking.serv_date.toIso8601String() ,
-              'serv_time' : accBooking.serv_time ,
-              'cust_name' : accBooking.cust_name ,
-              'cust_photolink' : accBooking.cust_photolink ,
-              'serv_paymethod' :accBooking.serv_paymethod ,
+              'serv_date' : accBooking.serv_date,
+              'serv_time' : accBooking.serv_time,
+              'serv_paymethod': accBooking.serv_paymethod,
               'is_booking_acc'  :accBooking.is_booking_acc
             }).select().single();
         if(data.isEmpty){
@@ -82,7 +76,12 @@ Future<List<ProBookingaccModel>?> getAllAcceptedBookings(bool isBookingAccepted)
     if(user != null) {
       final response = await supabaseClient
           .from('booking_accepted')
-          .select()
+          .select('''
+                  *,
+        services(*) , 
+        Provider(*),
+        Customer(*) 
+          ''')
           .eq('provider_id', user.id).eq('is_booking_acc',  isBookingAccepted);
 
       if(response.isEmpty){
@@ -97,7 +96,12 @@ Future<List<ProBookingaccModel>?> getAllAcceptedBookings(bool isBookingAccepted)
 Future<List<ProBookingaccModel>?> getAccBookingByDate(bool isBookingAccepted , DateTime searcheDate)async{
     final user = supabaseClient.auth.currentUser;
     if(user != null){
-      final response = await supabaseClient.from('booking_accepted').select().eq('provider_id', user.id).eq('is_booking_acc', isBookingAccepted).eq('serv_date', searcheDate.toIso8601String().split(('T')[0]));
+      final response = await supabaseClient.from('booking_accepted').select('''
+           *,
+        services(*) , 
+        Provider(*),
+        Customer(*)
+      ''').eq('provider_id', user.id).eq('is_booking_acc', isBookingAccepted).eq('serv_date', searcheDate.toIso8601String().split(('T')[0]));
       if(response.isEmpty){
         return [];
       }
@@ -109,7 +113,14 @@ Future<List<ProBookingaccModel>?> getAccBookingByDate(bool isBookingAccepted , D
 Future<List<ProBookingaccModel>?> getAccBookingToday(bool isBookinAcc  , DateTime today) async{
     final user = supabaseClient.auth.currentUser;
     if(user!= null){
-      final response = await supabaseClient.from('accepted_booking').select().eq('provider_id', user.id ).eq('serv_date', today);
+      final response = await supabaseClient.from('accepted_booking').select(
+        '''
+        *,
+        services(*) , 
+        Provider(*),
+        Customer(*) 
+        '''
+      ).eq('provider_id', user.id ).eq('serv_date', today);
       if(response.isEmpty){
         return [];
       }

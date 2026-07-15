@@ -184,12 +184,9 @@ class Homepro extends StatelessWidget {
                                         ProBookingaccModel(service_id: req.service_id,
                                             provider_id: req.provider_id,
                                             customer_id: req.customer_id,
-                                            serv_title: req.serv_title,
-                                            serv_desc: req.serv_desc,
-                                            serv_price: req.serv_price,
-                                            serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
-                                            serv_time: req.serv_time, cust_name: req.cust_name,
-                                            cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
+                                            serv_date: req.serv_date,
+                                            serv_time: req.serv_time,
+                                            serv_paymethod: req.serv_paymethod,
                                             is_booking_acc: false
                                         ) ,
                                       );
@@ -204,12 +201,9 @@ class Homepro extends StatelessWidget {
                                         ProBookingaccModel(service_id: req.service_id,
                                             provider_id: req.provider_id,
                                             customer_id: req.customer_id,
-                                            serv_title: req.serv_title,
-                                            serv_desc: req.serv_desc,
-                                            serv_price: req.serv_price,
-                                            serv_cust_add: req.serv_cust_add, serv_date: req.serv_date,
-                                            serv_time: req.serv_time, cust_name: req.cust_name,
-                                            cust_photolink: req.cust_photolink, serv_paymethod: req.serv_paymethod,
+                                       serv_date: req.serv_date,
+                                            serv_time: req.serv_time,
+                                          serv_paymethod: req.serv_paymethod,
                                             is_booking_acc: true
                                         ) ,
                                       );
@@ -259,11 +253,11 @@ class Homepro extends StatelessWidget {
                          itemBuilder: (context , index) {
                            final TodaysBookList = proBookingController.searchedByDateList[index];
                            return Todaysscedulepro(
-                               address: TodaysBookList.serv_cust_add ?? "Address",
-                               name: TodaysBookList.cust_name??"Name",
-                               photoUrl:TodaysBookList.cust_photolink ?? "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
-                               rupees: TodaysBookList.serv_price?? "00",
-                               service:TodaysBookList.serv_title ?? "Service");
+                               address: TodaysBookList.Customer?['address'] ?? "Address",
+                               name: TodaysBookList.Customer?['name']??"Name",
+                               photoUrl:TodaysBookList.Customer?['photolink'] ?? "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
+                               rupees: TodaysBookList.services?['price'] ?? "00",
+                               service:TodaysBookList.services?['title'] ?? "Service");
                          }
                        ),
                     )

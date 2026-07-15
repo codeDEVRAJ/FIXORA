@@ -75,12 +75,13 @@ class Proacceptedbookings extends StatelessWidget {
                         physics: NeverScrollableScrollPhysics(),
                         itemBuilder: (context , index){
                           final searchList = proBookingController.searchedByDateList[index];
-                          return   Jobscards(cust_name: searchList.cust_name ??"devraj",
-                              cust_photourl:searchList.cust_photolink ?? "https://tse1.explicit.bing.net/th/id/OIP.PayGGiKNf4wAmxKYA99OFgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-                              price: searchList.serv_price?? "00",
-                              Title: searchList.serv_title ??"Service",
-                              cust_add: searchList.serv_cust_add ??"Address",
-                              cust_phone: searchList.cust_name ??"phone number", Time:searchList.serv_time?? "00:00 PM" , date :DateFormat('dd-MM-yyy').format(searchList.serv_date) ?? "date");
+                          return   Jobscards(cust_name: searchList.Customer?['name'] ??"Name",
+                              cust_photourl:searchList.Customer?['photolink'] ?? "https://tse1.explicit.bing.net/th/id/OIP.PayGGiKNf4wAmxKYA99OFgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                              price: searchList.services?['price'] ??"00",
+                              Title: searchList.services?['title'] ??"Service",
+                              cust_add: searchList.Customer?['address'] ??"Address",
+                              cust_phone: searchList.Customer?['phone'] ??"phone number",
+                              Time:searchList.serv_time?? "00:00 PM" , date :DateFormat('dd-MM-yyy').format(searchList.serv_date) ?? "date");
 
                                        }),
                    ),
@@ -104,12 +105,12 @@ class Proacceptedbookings extends StatelessWidget {
                        final accBook = proBookingController.AccBookingList[index];
                    return
                            Jobscards(date: DateFormat('dd-MM-yyy').format(accBook.serv_date),
-                               cust_name: accBook.cust_name ?? "",
-                         cust_photourl: accBook.cust_photolink ?? "https://th.bing.com/th/id/OIG3.Xu3GxNfC1gMKLh7G5KuC?r=0&o=5&dpr=1.3&pid=ImgGn",
-                         price: accBook.serv_price ?? "00",
-                         Title: accBook.serv_title ??"Service",
-                         cust_add:accBook.serv_cust_add ?? "Address",
-                         cust_phone: accBook.cust_name,
+                               cust_name: accBook.Customer?['name'] ?? "",
+                         cust_photourl: accBook.Customer?['photolink'] ?? "https://th.bing.com/th/id/OIG3.Xu3GxNfC1gMKLh7G5KuC?r=0&o=5&dpr=1.3&pid=ImgGn",
+                         price: accBook.services?['price'] ?? "00",
+                         Title: accBook.services?['title'] ??"Service",
+                         cust_add:accBook.Customer?['address'] ?? "Address",
+                         cust_phone: accBook.Customer?['phone'],
                          Time: accBook.serv_time ?? "00:00 AM");
                                  }),
                 ),
