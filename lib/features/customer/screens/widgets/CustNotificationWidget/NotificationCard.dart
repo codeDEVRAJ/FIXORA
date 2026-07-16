@@ -1,6 +1,8 @@
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Notificationcard extends StatelessWidget {
@@ -84,7 +86,9 @@ class Notificationcard extends StatelessWidget {
                             padding:  EdgeInsets.all(width*0.02),
                             child: Betterbutton(extPad: 0,
                                 fs: width*0.03,
-                                onPressed: (){},
+                                onPressed: (){
+                              Get.toNamed(RouteName.custViewBookingPage);
+                                },
                                 h: width*0.08,
                                 pad: width*0.02,
                                 ele: width*0.01,

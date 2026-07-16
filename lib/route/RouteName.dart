@@ -4,6 +4,7 @@ import 'package:fixora/features/customer/screens/CustProviderList.dart';
 import 'package:fixora/features/customer/screens/custBookingPage.dart';
 import 'package:fixora/features/customer/screens/custBottomNavigationBar.dart';
 import 'package:fixora/features/customer/screens/custHome.dart';
+import 'package:fixora/features/customer/screens/custViewBookingPage.dart';
 import 'package:fixora/features/serviceprovider/auth/screen/loginPro.dart';
 import 'package:fixora/features/serviceprovider/auth/screen/signupProv.dart';
 import 'package:fixora/features/serviceprovider/auth/screen/verifyemailpropage.dart';
@@ -28,6 +29,7 @@ class RouteName{
   static const String verifyemailproPage ="/verifyemailproPage";
   static const String addserviceproPage = "/addserviceproPage";
   static const String custBookingPage = "/custBookingPage";
+  static const String custViewBookingPage= "/custViewBookingPage";
 
 
   static String getsignupcustomerPage () => signupcustomerPage;
@@ -44,7 +46,7 @@ class RouteName{
   static String getverifyemailproPage ()=> verifyemailproPage;
   static String getaddserviceproPage() => addserviceproPage;
   static String getcustbookingpage() => custBookingPage;
-
+  static String getcustviewbookingpage()=> custViewBookingPage;
 
   static List<GetPage> routes = [
     GetPage(name: signupcustomerPage, page: ()=>Signupcustomer() , transition: Transition.rightToLeft),
@@ -60,7 +62,8 @@ class RouteName{
     GetPage(name: custproviderlistPage, page: ()=> Custproviderlist(), transition: Transition.leftToRight),
     GetPage(name: verifyemailproPage, page: ()=> Verifyemailpropage(), transition: Transition.rightToLeft),
     GetPage(name: addserviceproPage, page: ()=> Addservicepro() , transition: Transition.downToUp),
-    GetPage(name: custBookingPage, page: ()=> Custbookingpage() , transition:  Transition.rightToLeft)
+    GetPage(name: custBookingPage, page: ()=> Custbookingpage() , transition:  Transition.rightToLeft) ,
+    GetPage(name: custViewBookingPage, page: ()=> Custviewbookingpage() , transition: Transition.rightToLeft)
 
   ];
 }

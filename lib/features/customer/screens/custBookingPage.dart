@@ -399,7 +399,8 @@ class Custbookingpage extends StatelessWidget {
                 Get.snackbar("Time And Date", "Please select date and time" );
                 return;
               }
-              await custbookingcontroller.sendBookingRequest(service.id!,
+              await custbookingcontroller.sendBookingRequest(
+                  service.id!,
                   service.Provider?['id'],
                   service.title,
                   service.desc,

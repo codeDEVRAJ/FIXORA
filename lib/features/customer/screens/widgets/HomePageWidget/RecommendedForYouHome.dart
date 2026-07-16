@@ -1,31 +1,26 @@
 import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/model/custservicemodel.dart';
+import 'package:fixora/features/customer/screens/custBookingPage.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'dart:math';
 class Recommendedforyouhome extends StatelessWidget {
-  final String name ;
-  final String rupees;
-  final String description;
-  final String hours;
-  final String rating;
-  final String photoUrl;
   final Custservicecontroller custservicecontroller = Get.find<Custservicecontroller>();
-   Recommendedforyouhome({super.key,required this.hours,required this.photoUrl, required this.description , required this.rating, required this.name, required  this.rupees});
+   Recommendedforyouhome({super.key });
 
   @override
   Widget build(BuildContext context) {
-    CustServiceModel serviceModel;
     double width= MediaQuery.of(context).size.width;
     return Obx(()=>
     ListView.builder(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        itemCount: custservicecontroller.servicesList.length,
+        itemCount: min(custservicecontroller.servicesList.length , 4),
         itemBuilder: (context , index){
-          serviceModel = custservicecontroller.servicesList[index];
+         final serviceModel = custservicecontroller.servicesList[index];
           return SizedBox(
         width : width,
         child: Card(
@@ -62,18 +57,19 @@ class Recommendedforyouhome extends StatelessWidget {
                               child: Text(serviceModel.desc?? "Description" ,overflow: TextOverflow.ellipsis , maxLines: 2, style: TextStyle(color: AppPallete.textHint , fontSize: width*0.03, fontWeight: FontWeight.w500),)),
                           Spacer(),
                           IconButton(
-                              onPressed: (){
-
-                          }, icon: Icon(CupertinoIcons.forward,size: width*0.04,color: AppPallete.black,))
+                              onPressed: () {
+                                print(serviceModel.id);
+                                Get.to(()=> Custbookingpage() , arguments: serviceModel);
+                              }, icon: Icon(CupertinoIcons.forward,size: width*0.04,color: AppPallete.black,))
                         ],
                       ) ,
                       Row(
                         children: [
                           Icon(Icons.timelapse_rounded , size: width*0.03 , color: AppPallete.textHint,),
-                          Text(hours , style: TextStyle(color: AppPallete.textHint,fontSize: width*0.02,fontWeight: FontWeight.w600),),
+                          Text(serviceModel.duration, style: TextStyle(color: AppPallete.textHint,fontSize: width*0.02,fontWeight: FontWeight.w600),),
                           SizedBox(width: width*0.02,),
                           Icon(Icons.star_purple500,size: width*0.02,color: AppPallete.textHint,),
-                          Text(rating,style: TextStyle(color: AppPallete.textHint, fontWeight: FontWeight.w500, fontSize: width*0.02),)
+                          Text("0.0",style: TextStyle(color: AppPallete.textHint, fontWeight: FontWeight.w500, fontSize: width*0.02),)
                         ],
                       ),
 

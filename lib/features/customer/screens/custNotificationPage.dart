@@ -4,7 +4,6 @@ import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 import 'package:timeago/timeago.dart' as timeago;
 class Custnotificationpage extends StatelessWidget {
   final CustNotificationController custNotificationController = Get.put(CustNotificationController());

@@ -1,5 +1,6 @@
 class CustBookingModel{
   final String? id;
+  final String created_at;
   final String service_id;
   final String provider_id;
   final String customer_id;
@@ -16,6 +17,7 @@ class CustBookingModel{
 
   CustBookingModel({
     this.id ,
+    required this.created_at,
     required this.service_id,
     required this.provider_id ,
     required this.customer_id ,
@@ -35,6 +37,7 @@ class CustBookingModel{
   factory CustBookingModel.fromJson(Map<String , dynamic> json) {
     return CustBookingModel(
         id: json['id'],
+        created_at: json['created_at'],
         service_id: json['service_id'],
         provider_id: json['provider_id'],
         customer_id: json['customer_id'],
@@ -53,6 +56,7 @@ class CustBookingModel{
   Map<String , dynamic> toJson() {
     return {
       'id' :id ,
+      'created_at' : created_at,
       'service_id' : service_id,
       'provider_id' : provider_id ,
       'customer' : customer_id ,

@@ -8,13 +8,16 @@ class Custbookingcontroller extends GetxController{
   RxString atTime = "".obs;
   RxInt paymentMethodChoose = 1.obs;
   RxBool isRequestSend = false.obs;
+
+
+
   @override
   void onInit() {
     custBookingApi = CustBookingApi(SupabaseService.supabaseClient);
     super.onInit();
   }
 
-  Future<void> sendBookingRequest(String service_id , String provider_id ,String serv_title, String serv_desc,String serv_price , String serv_cust_add ,
+  Future<void> sendBookingRequest( String service_id , String provider_id ,String serv_title, String serv_desc,String serv_price , String serv_cust_add ,
       String serv_time , DateTime serv_date , String cust_name , String cust_photolink , String serv_paymethod , bool is_accepted
       )async{
     isRequestSend.value = false;

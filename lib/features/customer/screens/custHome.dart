@@ -206,12 +206,7 @@ class Custhome extends StatelessWidget {
 
                               ],),
                               SizedBox(height: width*0.02,),
-                              Recommendedforyouhome(hours: "4hr",
-                                  photoUrl: "assets/custhomecard.png" ,
-                                  description: "We Clean your house perfectly",
-                                  rating: "4.5",
-                                  name: "Full Home Cleaning",
-                                  rupees: "1200")
+                              Recommendedforyouhome()
                             ],
                           )
                         ],

@@ -16,6 +16,7 @@ class CustServiceApi{
        if(response.isEmpty){
          return [];
        }
+       response.shuffle();
        return (response as List).map((e) => CustServiceModel.fromJson(e)).toList();
      }
    }

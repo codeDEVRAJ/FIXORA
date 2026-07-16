@@ -1,4 +1,5 @@
 import 'package:fixora/features/customer/auth/screen/widget/buttonCust.dart';
+import 'package:fixora/features/customer/controller/CustBookingController.dart';
 import 'package:fixora/features/customer/model/custBookingModel.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
 import 'package:fixora/features/serviceprovider/auth/controller/authControllerPro.dart';
@@ -23,11 +24,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+
 class Homepro extends StatelessWidget {
   final ProHomeController proHomeController = Get.find<ProHomeController>();
   final ProProfileController proProfileController = Get.put(ProProfileController());
   final proAddserviceController proaddservicecontroller = Get.put(proAddserviceController());
   final ProBookingController proBookingController = Get.put(ProBookingController());
+  final Custbookingcontroller custbookingcontroller = Get.put(Custbookingcontroller());
+
 
   Homepro({super.key});
   @override
@@ -187,7 +191,7 @@ class Homepro extends StatelessWidget {
                                             serv_date: req.serv_date,
                                             serv_time: req.serv_time,
                                             serv_paymethod: req.serv_paymethod,
-                                            is_booking_acc: false
+                                            is_booking_acc: false,
                                         ) ,
                                       );
                                       await proBookingController.deleteBookingReq(
@@ -204,10 +208,12 @@ class Homepro extends StatelessWidget {
                                        serv_date: req.serv_date,
                                             serv_time: req.serv_time,
                                           serv_paymethod: req.serv_paymethod,
-                                            is_booking_acc: true
+                                            is_booking_acc: true ,
+
                                         ) ,
                                       );
                                      if(accepted!= null) {
+
                                        await proBookingController
                                            .deleteBookingReq(
                                            req
