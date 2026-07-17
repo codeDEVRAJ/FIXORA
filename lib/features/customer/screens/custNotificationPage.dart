@@ -1,5 +1,6 @@
 import 'package:fixora/features/customer/controller/CustNotificationController.dart';
 import 'package:fixora/features/customer/screens/widgets/CustNotificationWidget/NotificationCard.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,7 +52,11 @@ class Custnotificationpage extends StatelessWidget {
                         physics: NeverScrollableScrollPhysics(),
                         itemBuilder: (context , index){
                           final notificationList = custNotificationController.notificationList[index];
-                      return Notificationcard(serv_title: notificationList.services?['serv_title'],
+                      return Notificationcard(
+                          onPressed : (){
+                            Get.toNamed(RouteName.custViewBookingPage , arguments: notificationList);
+                          },
+                          serv_title: notificationList.services?['serv_title'],
                             createdat: timeago.format(notificationList.created_at),
                             bookConf: notificationList.is_accepted ? "Booking Confirmed" : "Booking Rejected",
                             cust_photolink: notificationList.Customer?['photolink'],

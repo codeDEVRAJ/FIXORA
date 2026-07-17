@@ -45,10 +45,22 @@ Future<ProBookingaccModel?> acceptBooking(ProBookingaccModel accBooking ) async{
               'service_id' : accBooking.service_id ,
               'provider_id' : user.id ,
               'customer_id' : accBooking.customer_id,
-              'serv_date' : accBooking.serv_date,
+              'serv_date' : accBooking.serv_date.toIso8601String().split('T')[0],
               'serv_time' : accBooking.serv_time,
               'serv_paymethod': accBooking.serv_paymethod,
-              'is_booking_acc'  :accBooking.is_booking_acc
+              'is_booking_acc'  :accBooking.is_booking_acc,
+              'booking_requested_at':
+              accBooking.booking_requested_at?.toIso8601String(),
+
+              'booking_accepted_at':
+              accBooking.booking_accepted_at?.toIso8601String(),
+
+              'work_started_at':
+              accBooking.work_started_at?.toIso8601String(),
+
+              'work_completed_at':
+              accBooking.work_completed_at?.toIso8601String(),
+              'status' :accBooking.status
             }).select().single();
         if(data.isEmpty){
           return null;

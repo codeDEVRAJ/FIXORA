@@ -1,3 +1,5 @@
+import 'package:fixora/features/serviceprovider/model/ProBookingAcceptModel.dart';
+
 class Custnotificationmodel{
   final String booking_acc_id;
   final String customer_id;
@@ -7,6 +9,13 @@ class Custnotificationmodel{
   final String serv_time;
   final bool is_accepted;
   final DateTime created_at;
+
+
+  final DateTime? booking_requested_at;
+  final DateTime? booking_accepted_at;
+  final DateTime? work_started_at;
+  final DateTime? work_completed_at;
+  final String? status;
 
   final Map<String , dynamic>? Customer;
   final Map<String , dynamic>? Provider;
@@ -23,6 +32,12 @@ class Custnotificationmodel{
     required this.is_accepted,
     required this.created_at,
 
+     this.booking_requested_at ,
+     this.booking_accepted_at ,
+    this.work_started_at ,
+    this.work_completed_at ,
+    this.status,
+
     this.Customer ,
     this.Provider ,
     this.services ,
@@ -38,6 +53,23 @@ class Custnotificationmodel{
       serv_time: json['serv_time'],
       is_accepted : json['is_booking_acc'],
       created_at: DateTime.parse(json['created_at']),
+      booking_requested_at: json['booking_requested_at'] != null
+          ? DateTime.parse(json['booking_requested_at'])
+          : null,
+
+      booking_accepted_at: json['booking_accepted_at'] != null
+          ? DateTime.parse(json['booking_accepted_at'])
+          : null,
+
+      work_started_at: json['work_started_at'] != null
+          ? DateTime.parse(json['work_started_at'])
+          : null,
+
+      work_completed_at: json['work_completed_at'] != null
+          ? DateTime.parse(json['work_completed_at'])
+          : null,
+
+      status:  json['status'],
       Customer:  json['Customer'],
       Provider: json['Provider']  ,
       services: json['services'] ,
@@ -54,6 +86,11 @@ class Custnotificationmodel{
       'serv_time' : serv_time,
       'is_booking_acc' : is_accepted,
       'created_at' : created_at.toIso8601String(),
+      'booking_requested_at' : booking_requested_at?.toIso8601String(),
+      'booking_accepted_at' : booking_accepted_at?.toIso8601String(),
+      'work_started_at' : work_started_at?.toIso8601String() ,
+      'work_completed_at' : work_completed_at?.toIso8601String() ,
+      'status' : status,
       'Customer'  :Customer ,
       'Provider' : Provider ,
       'services' :services ,

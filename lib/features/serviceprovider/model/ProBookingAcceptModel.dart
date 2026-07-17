@@ -7,10 +7,11 @@ class ProBookingaccModel{
   final String serv_time;
   final String serv_paymethod;
   final bool is_booking_acc;
-  final String booking_requested_at;
-  final String booking_accepted_at;
-  final String work_completed_at;
-  final String status;
+  final DateTime? booking_requested_at;
+  final DateTime? booking_accepted_at;
+  final DateTime? work_completed_at;
+  final DateTime? work_started_at;
+  final String? status;
 
   final Map<String , dynamic>? services;
   final Map<String , dynamic>? Provider;
@@ -27,10 +28,11 @@ class ProBookingaccModel{
     required this.serv_time,
     required this.serv_paymethod,
     required this.is_booking_acc  ,
-    required this.booking_requested_at,
-    required this.booking_accepted_at ,
-    required this.work_completed_at,
-    required this.status,
+    this.booking_requested_at,
+    this.booking_accepted_at ,
+    this.work_started_at,
+    this.work_completed_at,
+    this.status,
 
 
     this.services,
@@ -51,13 +53,29 @@ class ProBookingaccModel{
       serv_time: json['serv_time'],
       serv_paymethod: json['serv_paymethod'],
       is_booking_acc: json['is_booking_acc'] ,
-      booking_requested_at: json['booking_requested_at'],
-      booking_accepted_at: json['booking_accepted_at'],
-      work_completed_at: json['work_completed_at'],
+        booking_requested_at:
+        json['booking_requested_at'] != null
+            ? DateTime.parse(json['booking_requested_at'])
+            : null,
+
+        booking_accepted_at:
+        json['booking_accepted_at'] != null
+            ? DateTime.parse(json['booking_accepted_at'])
+            : null,
+
+        work_started_at:
+        json['work_started_at'] != null
+            ? DateTime.parse(json['work_started_at'])
+            : null,
+
+        work_completed_at:
+        json['work_completed_at'] != null
+            ? DateTime.parse(json['work_completed_at'])
+            : null,
       status:  json['status'],
-      services: json['services'] != null ? json['services'] : null,
-      Provider: json['Provider'] != null ? json['Provider'] : null ,
-      Customer: json['Customer'] != null ? json['Customer'] : null
+      services: json['services'],
+      Provider: json['Provider'] ,
+      Customer: json['Customer']
      );
   }
 
@@ -71,8 +89,10 @@ class ProBookingaccModel{
       'serv_time' : serv_time,
       'serv_paymethod' : serv_paymethod,
       'is_booking_acc' : is_booking_acc ,
-      'booking_requested_at' : booking_requested_at ,
-      'booking_accepted_at' : booking_accepted_at ,
+      'booking_requested_at' : booking_requested_at?.toIso8601String() ,
+      'booking_accepted_at' : booking_accepted_at?.toIso8601String() ,
+      'work_started_at' : work_started_at?.toIso8601String() ,
+      'work_completed_at' : work_completed_at?.toIso8601String(),
       'status' : status ,
       'services' : services ,
       'Provider' : Provider ,

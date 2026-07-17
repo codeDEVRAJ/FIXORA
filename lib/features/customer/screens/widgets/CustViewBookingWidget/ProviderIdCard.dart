@@ -3,7 +3,9 @@ import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Provideridcard extends StatelessWidget {
-  const Provideridcard({super.key});
+  final String name;
+  final String photolink;
+  const Provideridcard({super.key, required this.name , required this.photolink});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class Provideridcard extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: width*0.08,
-                    backgroundImage: NetworkImage("https://th.bing.com/th/id/OIG2.ZbmWdRnKQ7R9DBw0WRmX?r=0&o=5&dpr=1.3&pid=ImgGn"),
+                    backgroundImage: NetworkImage(photolink ??"https://th.bing.com/th/id/OIG2.ZbmWdRnKQ7R9DBw0WRmX?r=0&o=5&dpr=1.3&pid=ImgGn"),
                   ) ,
                   Positioned(
                       right: 0,
@@ -40,7 +42,7 @@ class Provideridcard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Devraj" , style: GoogleFonts.poppins(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.05),) ,
+                  Text(name , style: GoogleFonts.poppins(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.05),) ,
                   SizedBox(height: width*0.01,) ,
                   Text("124 jobs completed" ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.035, fontWeight: FontWeight.w400),) ,
                 ],

@@ -14,9 +14,10 @@ class Notificationcard extends StatelessWidget {
   final String createdat;
   final bool ConfON;
   final String serv_title;
+  final VoidCallback onPressed;
 
 
-  const Notificationcard({super.key ,required this.serv_title , required this.createdat , required this.bookConf , required this.cust_photolink , required this.date , required this.time , required this.ConfON , required  this.pro_name});
+  const Notificationcard({super.key  , required this.onPressed,required this.serv_title , required this.createdat , required this.bookConf , required this.cust_photolink , required this.date , required this.time , required this.ConfON , required  this.pro_name});
 
   @override
   Widget build(BuildContext context) {
@@ -86,9 +87,7 @@ class Notificationcard extends StatelessWidget {
                             padding:  EdgeInsets.all(width*0.02),
                             child: Betterbutton(extPad: 0,
                                 fs: width*0.03,
-                                onPressed: (){
-                              Get.toNamed(RouteName.custViewBookingPage);
-                                },
+                                onPressed: onPressed,
                                 h: width*0.08,
                                 pad: width*0.02,
                                 ele: width*0.01,

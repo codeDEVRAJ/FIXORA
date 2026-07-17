@@ -1,16 +1,21 @@
+import 'package:fixora/features/customer/model/CustNotificationModel.dart';
 import 'package:fixora/features/customer/screens/widgets/CustBookingPagewidgets/pricedistribution.dart';
 import 'package:fixora/features/customer/screens/widgets/CustViewBookingWidget/AcceptedorNotCard.dart';
 import 'package:fixora/features/customer/screens/widgets/CustViewBookingWidget/ProviderIdCard.dart';
 import 'package:fixora/features/customer/screens/widgets/CustViewBookingWidget/bookingTimeLine.dart';
 import 'package:fixora/features/customer/screens/widgets/CustViewBookingWidget/infoCardsViewBookingCust.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
+import 'package:fixora/features/serviceprovider/controller/proBookingController.dart';
+import 'package:fixora/features/serviceprovider/model/ProBookingAcceptModel.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 class Custviewbookingpage extends StatelessWidget {
-  const Custviewbookingpage({super.key});
+  final Custnotificationmodel bookingInfo = Get.arguments;
+   Custviewbookingpage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +29,9 @@ class Custviewbookingpage extends StatelessWidget {
             child: Icon(CupertinoIcons.back , size: width*0.05,color: AppPallete.black)),
         title: Column(
           children: [
-            Text("Booking #hs-21" , style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.03 , fontWeight: FontWeight.bold ),) ,
+            Text("Booking #${bookingInfo.booking_acc_id}" , overflow: TextOverflow.ellipsis,maxLines: 1,softWrap: true, style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.03 , fontWeight: FontWeight.bold ),) ,
             SizedBox(height: width*0.02,) ,
-            Text("ACCEPTED * FULL HOUSE PAINTING" ,style: TextStyle(color: AppPallete.gray, fontWeight: FontWeight.w500 , fontSize: width*0.02),) ,
+            Text("ACCEPTED * ${bookingInfo.services?['serv_title']}" ,style: TextStyle(color: AppPallete.gray, fontWeight: FontWeight.w500 , fontSize: width*0.02),) ,
 
           ],
         ),
@@ -40,11 +45,11 @@ class Custviewbookingpage extends StatelessWidget {
             children: [
           
           SizedBox(height: width*0.03,),
-              Acceptedornotcard(id: "abdcf",
-                  time: "12:00 PM",
-                  date: "12/04/12002",
-                  serv_title: "Full House Cleaning",
-                  accepted_or_not: "Accepted") ,
+              Acceptedornotcard(id: bookingInfo.booking_acc_id,
+                  time:  bookingInfo.serv_time,
+                  date: bookingInfo.serv_date.toIso8601String().split('T')[0],
+                  serv_title: bookingInfo.services?['serv_title'],
+                  accepted_or_not: bookingInfo.is_accepted ? "Accepted"  : "Rejected") ,
               
               SizedBox(height: width*0.02,) , 
               Column(
@@ -52,7 +57,10 @@ class Custviewbookingpage extends StatelessWidget {
                 children: [
                   Text("SERVICE PROVIDER" , style: GoogleFonts.poppins(color: AppPallete.gray , fontSize: width*0.04 , fontWeight: FontWeight.bold),)  ,
                   SizedBox(height: width*0.03,) ,
-                  Provideridcard()
+                  Provideridcard(
+                    name : bookingInfo.Provider?['name'] ,
+                    photolink : bookingInfo.Provider?['photolink']
+                  )
 
                 ],
               ),
@@ -87,7 +95,7 @@ class Custviewbookingpage extends StatelessWidget {
                                 SizedBox(width: width*0.03,) ,
                                 Column(crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text("ABC Building DEF CHowk" ,softWrap: true , overflow: TextOverflow.ellipsis ,maxLines: 2,style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.04),) ,
+                                    Text(bookingInfo.Customer?['address'],softWrap: true , overflow: TextOverflow.ellipsis ,maxLines: 2,style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.04),) ,
                                     SizedBox(height: width*0.03,) ,
                                     Betterbutton(extPad: 0,
                                         fs: width*0.04,
@@ -119,7 +127,7 @@ class Custviewbookingpage extends StatelessWidget {
                           answer: "1 Professional"),
                       Infocardsviewbookingcust(iconData: Icons.access_time_outlined,
                           name: "EST DURATION",
-                          answer: "5 - 6 Hours"),
+                          answer: "${bookingInfo.services?['est_duration']} Hours"),
                     ],
                   )
 
@@ -141,7 +149,7 @@ class Custviewbookingpage extends StatelessWidget {
                       padding:  EdgeInsets.all(width*0.02),
                       child: Column(
                         children: [
-                          Pricedistribution(name: "Base Service Price", price: "1200") ,
+                          Pricedistribution(name: "Base Service Price", price: bookingInfo.services?['price']) ,
                           SizedBox(height: width*0.01,) ,
                           Pricedistribution(name: "Material", price: "00"),
                           SizedBox(height: width*0.01,) ,
@@ -154,7 +162,7 @@ class Custviewbookingpage extends StatelessWidget {
                                 Text("Total Amount" ,style: TextStyle(color: AppPallete.cyanAccent , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
                                 Spacer() ,
                                 Icon(Icons.currency_rupee , size: width*0.05 ,color: AppPallete.cyan ,) ,
-                                Text("1200" ,style: GoogleFonts.sora(color: AppPallete.cyan , fontWeight: FontWeight.bold , fontSize: width*0.05),)
+                                Text(bookingInfo.services?['price'] ,style: GoogleFonts.sora(color: AppPallete.cyan , fontWeight: FontWeight.bold , fontSize: width*0.05),)
                               ],
                             ),
                           )
@@ -192,7 +200,7 @@ class Custviewbookingpage extends StatelessWidget {
                                 Text("Provider Notes" ,style: TextStyle(color: AppPallete.gray , fontSize: width*0.04 , fontWeight: FontWeight.w600),) ,
                               ],) ,
                               SizedBox(height: width*0.03,) ,
-                              Text("surface preparation started. using weather-proof asian paints royal series as requested will need access to balcony by 11 AM" ,softWrap: true,overflow: TextOverflow.ellipsis ,maxLines: 4,style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w500 , fontSize: width*0.03),)
+                              Text(bookingInfo.services?['serv_description'] ,softWrap: true,overflow: TextOverflow.ellipsis ,maxLines: 4,style: TextStyle(color: AppPallete.textHint , fontWeight: FontWeight.w500 , fontSize: width*0.03),)
                             ],
                           ),
                         ),
@@ -203,30 +211,7 @@ class Custviewbookingpage extends StatelessWidget {
                 ],
               )  ,
               SizedBox(height  : width*0.03),
-             Column(
-               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("BOOKING TIMELINE" , style: GoogleFonts.poppins(color: AppPallete.gray , fontSize: width*0.04 , fontWeight: FontWeight.bold),)  ,
-                SizedBox(height: width*0.03,) ,
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppPallete.white ,
-                    borderRadius: BorderRadiusGeometry.circular(width*0.03) ,
-                    boxShadow: [BoxShadow(
-                      color: AppPallete.offWhite,
-                      blurRadius: width*0.03,
-                      blurStyle: BlurStyle.outer
-                    )]
-                  ),
 
-                  child: Column(
-                    children: [
-
-                    ],
-                  ),
-                )
-              ],
-             )
             ],
           ),
         ),
@@ -245,7 +230,7 @@ class Custviewbookingpage extends StatelessWidget {
                 onPressed: (){},
                 h: width*0.15,
                 w: width*0.45,
-                pad: width*0.04,
+                pad: width*0.03,
                 ele: width*0.04,
                 br: width*0.02,
                 iconData: Icons.cancel_outlined,

@@ -1,4 +1,5 @@
 import 'package:fixora/features/customer/controller/CustBookingController.dart';
+import 'package:fixora/features/serviceprovider/controller/proBookingController.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,7 @@ class Bookingtimeline extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Obx(()=>
+
           Column(
             children: [
 
@@ -45,18 +46,17 @@ class Bookingtimeline extends StatelessWidget {
                 Expanded(child: Container(width: width*0.03 ,color: AppPallete.gray.withOpacity(0.3),))
             ],
           ) ,
-    ),
           SizedBox(height: width*0.05,) ,
           Expanded(child: Padding(padding: EdgeInsets.only(bottom: width*0.04),
-          child: Obx(
-    ()=>Column(
+          child:Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title , style: TextStyle(color: current|| completed? AppPallete.black : AppPallete.gray , fontSize: width*0.03, fontWeight: FontWeight.bold),)  ,
-                Text(subTitle , style: TextStyle(color: AppPallete.gray , fontWeight: FontWeight.w500 , fontSize: width*0.02),)
+                Text(subTitle , style: TextStyle(color: AppPallete.gray , fontWeight: FontWeight.w500 , fontSize: width*0.02)
+                )
               ],
             ),
-          ),
+
           ))
 
         ],

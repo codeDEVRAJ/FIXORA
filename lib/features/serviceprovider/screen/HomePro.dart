@@ -192,6 +192,11 @@ class Homepro extends StatelessWidget {
                                             serv_time: req.serv_time,
                                             serv_paymethod: req.serv_paymethod,
                                             is_booking_acc: false,
+                                          booking_requested_at: req.created_at,
+                                          booking_accepted_at: DateTime.now(),
+                                          work_started_at: null,
+                                          work_completed_at: null ,
+                                          status: "Booking Rejected"
                                         ) ,
                                       );
                                       await proBookingController.deleteBookingReq(
@@ -209,6 +214,11 @@ class Homepro extends StatelessWidget {
                                             serv_time: req.serv_time,
                                           serv_paymethod: req.serv_paymethod,
                                             is_booking_acc: true ,
+                                            booking_requested_at:req.created_at,
+                                            booking_accepted_at: DateTime.now(),
+                                            work_started_at: null,
+                                            work_completed_at: null ,
+                                            status: "Booking Accepted"
 
                                         ) ,
                                       );
