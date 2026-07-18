@@ -94,7 +94,7 @@ Future<List<ProBookingaccModel>?> getAllAcceptedBookings(bool isBookingAccepted)
         Provider(*),
         Customer(*) 
           ''')
-          .eq('provider_id', user.id).eq('is_booking_acc',  isBookingAccepted);
+          .eq('provider_id', user.id).eq('is_booking_acc',  isBookingAccepted).neq('status', "Work Completed");
 
       if(response.isEmpty){
         return [];
@@ -113,7 +113,7 @@ Future<List<ProBookingaccModel>?> getAccBookingByDate(bool isBookingAccepted , D
         services(*) , 
         Provider(*),
         Customer(*)
-      ''').eq('provider_id', user.id).eq('is_booking_acc', isBookingAccepted).eq('serv_date', searcheDate.toIso8601String().split(('T')[0]));
+      ''').eq('provider_id', user.id).eq('is_booking_acc', isBookingAccepted).eq('serv_date', searcheDate.toIso8601String().split(('T')[0])).neq('status', "Work Completed");
       if(response.isEmpty){
         return [];
       }
@@ -125,14 +125,14 @@ Future<List<ProBookingaccModel>?> getAccBookingByDate(bool isBookingAccepted , D
 Future<List<ProBookingaccModel>?> getAccBookingToday(bool isBookinAcc  , DateTime today) async{
     final user = supabaseClient.auth.currentUser;
     if(user!= null){
-      final response = await supabaseClient.from('accepted_booking').select(
+      final response = await supabaseClient.from('booking_accepted').select(
         '''
         *,
         services(*) , 
         Provider(*),
         Customer(*) 
         '''
-      ).eq('provider_id', user.id ).eq('serv_date', today);
+      ).eq('provider_id', user.id ).eq('serv_date', today.toIso8601String().split('T')[0]).eq('is_booking_acc', isBookinAcc).neq('status', "Work Completed");
       if(response.isEmpty){
         return [];
       }
@@ -141,4 +141,45 @@ Future<List<ProBookingaccModel>?> getAccBookingToday(bool isBookinAcc  , DateTim
     }
 }
 
+  Future<void> updateWorkStatus(String bookingId) async {
+
+    final user = supabaseClient.auth.currentUser;
+
+    if(user == null) return;
+
+    final response = await supabaseClient
+        .from('booking_accepted')
+        .update({
+      'status': 'Work Started',
+      'work_started_at': DateTime.now().toIso8601String(),
+    })
+        .eq('provider_id', user.id)
+        .eq('id', bookingId)
+        .select();
+
+    print(response);
+    
+  }
+  
+  Future<void> CompleteWork(String booking_id , String status) async{
+    try{
+    final user = supabaseClient.auth.currentUser;
+
+      if(user != null){
+        final data = await supabaseClient
+            .from("booking_accepted")
+            .update({
+          'status': "Work Completed",
+          'work_completed_at': DateTime.now().toIso8601String(),
+        })
+            .eq('provider_id', user.id)
+            .eq('id', booking_id)
+            .eq('status', "Work Started")
+            .select();
+        print(data);
+      }
+    }catch(e){
+      print(e);
+    }
+  }
 }

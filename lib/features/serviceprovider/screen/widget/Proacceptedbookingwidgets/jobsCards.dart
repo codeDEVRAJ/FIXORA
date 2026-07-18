@@ -1,6 +1,9 @@
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
+import 'package:fixora/features/serviceprovider/controller/BookingCompletedController.dart';
+import 'package:fixora/features/serviceprovider/model/BookingCompleteModel.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 class Jobscards extends StatelessWidget {
   final String Time;
@@ -11,7 +14,10 @@ class Jobscards extends StatelessWidget {
   final String cust_add;
   final String price;
   final String date;
-  const Jobscards({super.key , required this.date , required this.cust_name , required this.cust_photourl, required this.price , required this.Title , required this.cust_add , required this.cust_phone , required this.Time});
+
+  final VoidCallback onPressed1;
+  final VoidCallback onPressed2;
+   Jobscards({super.key , required this.onPressed1 , required this.onPressed2 , required this.date , required this.cust_name , required this.cust_photourl, required this.price , required this.Title , required this.cust_add , required this.cust_phone , required this.Time});
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +141,7 @@ class Jobscards extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Betterbutton(extPad: width*0.03, fs: width*0.03, onPressed: (){},
+                                child: Betterbutton(extPad: width*0.03, fs: width*0.03, onPressed: onPressed1,
                                     h: width*0.15,
                                     pad: width*0.03,
                                     ele: width*0.03,
@@ -152,7 +158,7 @@ class Jobscards extends StatelessWidget {
                               Expanded(
                                 child: Betterbutton(extPad: width*0.03,
                                     fs: width*0.03,
-                                    onPressed: (){},
+                                    onPressed: onPressed2,
                                     h: width*0.15,
                                     pad: width*0.03,
                                     ele: width*0.03,
