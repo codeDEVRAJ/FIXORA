@@ -24,6 +24,7 @@ class ProBookingController extends GetxController{
 
 
   RxBool isBookingStatusUpdated= false.obs;
+  RxBool isBookingCompletedStatus = false.obs;
   @override
 
   void onInit(){
@@ -145,18 +146,18 @@ Future<void> UpdateStatus(String booking_id) async{
 
 }
 
-Future<void> WorkCompleted(String booking_id , String status) async{
-    isBookingStatusUpdated.value = true;
+Future<void> WorkCompleted(String booking_id ) async{
+  isBookingCompletedStatus.value = true;
     try{
-      await proBookingApi.CompleteWork(booking_id , status);
+      await proBookingApi.CompleteWork(booking_id );
       print("success");
-      isBookingStatusUpdated.value = false;
+      isBookingCompletedStatus.value = false;
 
       await getAllaccBookingreq(true);
       await getAccBokingByDate(true, selectedDate.value);
     }catch(e){
       print(e);
-      isBookingStatusUpdated.value = false;
+      isBookingCompletedStatus.value = false;
 
     }
 }

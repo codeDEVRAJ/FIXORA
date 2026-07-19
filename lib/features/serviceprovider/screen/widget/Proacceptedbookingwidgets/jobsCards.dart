@@ -1,5 +1,6 @@
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/features/serviceprovider/controller/BookingCompletedController.dart';
+import 'package:fixora/features/serviceprovider/controller/proBookingController.dart';
 import 'package:fixora/features/serviceprovider/model/BookingCompleteModel.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,6 +18,9 @@ class Jobscards extends StatelessWidget {
 
   final VoidCallback onPressed1;
   final VoidCallback onPressed2;
+
+  final ProBookingController proBookingController = Get.find<ProBookingController>();
+
    Jobscards({super.key , required this.onPressed1 , required this.onPressed2 , required this.date , required this.cust_name , required this.cust_photourl, required this.price , required this.Title , required this.cust_add , required this.cust_phone , required this.Time});
 
   @override
@@ -141,34 +145,38 @@ class Jobscards extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Betterbutton(extPad: width*0.03, fs: width*0.03, onPressed: onPressed1,
-                                    h: width*0.15,
-                                    pad: width*0.03,
-                                    ele: width*0.03,
-                                    br: width*0.03,
-                                    name: "Navigate",
-                                  w: width*0.4,
-                                    backgroundColor: AppPallete.skyBlue,
-                                    foregroundColor: AppPallete.white ,
-                                  iconColor: AppPallete.white,
-                                  iconData: Icons.rocket_launch,
+                                child: Obx(
+                              ()=> Betterbutton(extPad: width*0.03, fs: width*0.03, onPressed: onPressed1,
+                                      h: width*0.15,
+                                      pad: width*0.03,
+                                      ele: width*0.03,
+                                      br: width*0.03,
+                                      name: proBookingController.isBookingStatusUpdated.value ? "Loading..." : "Start",
+                                    w: width*0.4,
+                                      backgroundColor: AppPallete.skyBlue,
+                                      foregroundColor: AppPallete.white ,
+                                    iconColor: AppPallete.white,
+                                    iconData: Icons.rocket_launch,
+                                  ),
                                 ),
                               ) ,
                               SizedBox(width: width*0.01,) ,
                               Expanded(
-                                child: Betterbutton(extPad: width*0.03,
-                                    fs: width*0.03,
-                                    onPressed: onPressed2,
-                                    h: width*0.15,
-                                    pad: width*0.03,
-                                    ele: width*0.03,
-                                    br: width*0.03,
-                                    name: "Done",
-                                    w: width*0.4,
-                                    backgroundColor: AppPallete.green,
-                                    foregroundColor: AppPallete.black ,
-                                  iconData: Icons.done_outline_sharp,
-                                  iconColor: AppPallete.black,
+                                child: Obx(
+                                  ()=> Betterbutton(extPad: width*0.03,
+                                      fs: width*0.03,
+                                      onPressed: onPressed2,
+                                      h: width*0.15,
+                                      pad: width*0.03,
+                                      ele: width*0.03,
+                                      br: width*0.03,
+                                      name:proBookingController.isBookingCompletedStatus.value ? "Loading...": "Done",
+                                      w: width*0.4,
+                                      backgroundColor: AppPallete.green,
+                                      foregroundColor: AppPallete.black ,
+                                    iconData: Icons.done_outline_sharp,
+                                    iconColor: AppPallete.black,
+                                  ),
                                 ),
                               )
                             ],

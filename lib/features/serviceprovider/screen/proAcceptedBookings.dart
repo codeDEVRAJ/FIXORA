@@ -89,9 +89,8 @@ class Proacceptedbookings extends StatelessWidget {
                                 Time:searchList.serv_time?? "00:00 PM" , date :DateFormat('dd-MM-yyyy').format(searchList.serv_date) ?? "date",
                               onPressed1: ()async{
                               try {
-                                print("Button Clicked");
-                                print(searchList.id);
-
+                                proBookingController.isBookingStatusUpdated.value
+                                    ? null:
                                 await proBookingController.UpdateStatus(
                                     searchList.id!);
                               }catch(e){
@@ -99,7 +98,8 @@ class Proacceptedbookings extends StatelessWidget {
                               }
                               },
                             onPressed2: ()async{
-                              try{
+                              try{ proBookingController.isBookingCompletedStatus.value
+                                  ? null:
                                 await bookingCompletedController.workCompleted(BookingCompleteModel(
                                     booking_acc_id: searchList.id!,
                                     customer_id: searchList.Customer?['id'],
@@ -109,7 +109,7 @@ class Proacceptedbookings extends StatelessWidget {
                                     price: int.parse(searchList.services!['price'].toString()),
                                     date:  DateTime.now(),
                                 ));
-                                await proBookingController.WorkCompleted(searchList.id!, "Work Started");
+                                await proBookingController.WorkCompleted(searchList.id!);
                               }catch(e){
                                 print(e);
                                 Get.snackbar("Issue", "Internal issue");
@@ -149,9 +149,8 @@ class Proacceptedbookings extends StatelessWidget {
                            Time: accBook.serv_time ?? "00:00 AM",
                              onPressed1: ()async{
                                try {
-                                 print("Button Clicked");
-                                 print(accBook.id);
-
+                                 proBookingController.isBookingStatusUpdated.value
+                                     ? null:
                                  await proBookingController.UpdateStatus(
                                      accBook.id!);
                                }catch(e){
@@ -159,7 +158,8 @@ class Proacceptedbookings extends StatelessWidget {
                                }
                              },
                                onPressed2: ()async{
-                                 try{
+                                 try{ proBookingController.isBookingCompletedStatus.value
+                                     ? null:
                                    await bookingCompletedController.workCompleted(BookingCompleteModel(
                                      booking_acc_id: accBook.id!,
                                      customer_id: accBook.Customer?['id'],
@@ -169,7 +169,7 @@ class Proacceptedbookings extends StatelessWidget {
                                      price: int.parse(accBook.services!['price'].toString()),
                                      date:  DateTime.now(),
                                    ));
-                                   await proBookingController.WorkCompleted(accBook.id!, "Work Started");
+                                   await proBookingController.WorkCompleted(accBook.id!);
                                  }catch(e){
                                    print(e);
                                    Get.snackbar("Issue", "Internal issue");

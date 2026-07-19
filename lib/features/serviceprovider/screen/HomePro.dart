@@ -104,7 +104,7 @@ class Homepro extends StatelessWidget {
                         Text("Revenue Overview" ,style: GoogleFonts.sora(fontWeight: FontWeight.bold , fontSize: width*0.05, color: AppPallete.royalBlue),),
                         SizedBox(height: width*0.05,),
                         Text("TODAYS EARNINGS", style: TextStyle(color: AppPallete.black.withOpacity(0.7) ,fontSize: width*0.03, fontWeight: FontWeight.w700),),
-                        Text("₹ ${proHomeController.total.value}",style: GoogleFonts.sora(color: AppPallete.royalBlue , fontWeight: FontWeight.bold , fontSize: width*0.1),),
+                        Obx(()=> Text("₹ ${proHomeController.total.value}",style: GoogleFonts.sora(color: AppPallete.royalBlue , fontWeight: FontWeight.bold , fontSize: width*0.1),)),
                         SizedBox(height: width*0.03,),
 
                             SizedBox(
@@ -113,16 +113,19 @@ class Homepro extends StatelessWidget {
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    Earningcontainers(
-                                        name: "Monthly Total",
-                                        iconData: Icons.wallet,
-                                        color: AppPallete.purple,
-                                        answer: "₹ 450"),
-                                    Earningcontainers(
-                                      name: "Jobs Done",
-                                      iconData: Icons.timeline,
-                                      color: AppPallete.lightGreen,
-                                      answer: "120",
+                                    Obx(
+                                    ()=> Earningcontainers(
+                                          name: "Monthly Total",
+                                          iconData: Icons.wallet,
+                                          color: AppPallete.purple,
+                                          answer: "₹ ${proHomeController.totalMonth.value}"),
+                                    ),
+                                    Obx(()=>Earningcontainers(
+                                        name: "Jobs Done",
+                                        iconData: Icons.timeline,
+                                        color: AppPallete.lightGreen,
+                                        answer: proHomeController.totalJobs.value.toString(),
+                                      ),
                                     ),
                                     Earningcontainers(
                                       name: "AVG Rating",

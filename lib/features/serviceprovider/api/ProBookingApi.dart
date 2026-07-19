@@ -161,7 +161,7 @@ Future<List<ProBookingaccModel>?> getAccBookingToday(bool isBookinAcc  , DateTim
     
   }
   
-  Future<void> CompleteWork(String booking_id , String status) async{
+  Future<void> CompleteWork(String booking_id ) async{
     try{
     final user = supabaseClient.auth.currentUser;
 
@@ -171,11 +171,16 @@ Future<List<ProBookingaccModel>?> getAccBookingToday(bool isBookinAcc  , DateTim
             .update({
           'status': "Work Completed",
           'work_completed_at': DateTime.now().toIso8601String(),
-        })
+        }).eq('id', booking_id)
             .eq('provider_id', user.id)
-            .eq('id', booking_id)
             .eq('status', "Work Started")
             .select();
+        if (data.isEmpty) {
+          print("Booking already completed or invalid state.");
+          return;
+        }
+
+        print("Booking marked as completed.");
         print(data);
       }
     }catch(e){
