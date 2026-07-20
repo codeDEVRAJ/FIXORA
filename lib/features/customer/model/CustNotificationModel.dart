@@ -16,6 +16,9 @@ class Custnotificationmodel{
   final DateTime? work_started_at;
   final DateTime? work_completed_at;
   final String? status;
+  final bool? cancelled;
+  final DateTime? cancel_at;
+
 
   final Map<String , dynamic>? Customer;
   final Map<String , dynamic>? Provider;
@@ -37,6 +40,9 @@ class Custnotificationmodel{
     this.work_started_at ,
     this.work_completed_at ,
     this.status,
+
+    required this.cancelled ,
+    required this.cancel_at,
 
     this.Customer ,
     this.Provider ,
@@ -70,6 +76,12 @@ class Custnotificationmodel{
           : null,
 
       status:  json['status'],
+      cancelled: json['cancelled'] ?? false,
+
+      cancel_at: json['cancel_at'] != null
+          ? DateTime.parse(json['cancel_at'])
+          : null,
+
       Customer:  json['Customer'],
       Provider: json['Provider']  ,
       services: json['services'] ,
@@ -91,6 +103,8 @@ class Custnotificationmodel{
       'work_started_at' : work_started_at?.toIso8601String() ,
       'work_completed_at' : work_completed_at?.toIso8601String() ,
       'status' : status,
+      'cancelled': cancelled ,
+      'cancel_at' : cancel_at!.toIso8601String(),
       'Customer'  :Customer ,
       'Provider' : Provider ,
       'services' :services ,

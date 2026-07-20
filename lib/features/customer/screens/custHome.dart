@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:fixora/features/customer/controller/CustProfileController.dart';
 import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/controller/SearchControllerCust.dart';
+import 'package:fixora/features/customer/controller/custHomeController.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/RecommendedForYouHome.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/SearchFieldForCustomer.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/categoriesBox.dart';
@@ -14,10 +17,12 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Custhome extends StatelessWidget {
    Custhome({super.key});
+   final CustHomeController custHomeController = Get.find<CustHomeController>();
   final CustProfileController custProfileController = Get.put(CustProfileController());
   final Custservicecontroller custservicecontroller = Get.put(Custservicecontroller());
   final SearchControllerCust searchControllerCust = Get.put(SearchControllerCust());
   final TextEditingController searchController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     double width= MediaQuery.of(context).size.width;
@@ -34,10 +39,15 @@ class Custhome extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
 
-                CircleAvatar(
-                  backgroundColor: AppPallete.orange,
-                  radius: width*0.05,
-                  backgroundImage: custProfileController.CustData.value!.photolink != null && custProfileController.CustData.value!.photolink.isNotEmpty ?NetworkImage(custProfileController.CustData.value!.photolink) : NetworkImage("https://tse1.explicit.bing.net/th/id/OIP.tcEjr6Iaj5yoh2by2XB2LQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"),
+                InkWell(
+                  onTap: (){
+                    custHomeController.myIndex.value =3;
+                  },
+                  child: CircleAvatar(
+                    backgroundColor: AppPallete.orange,
+                    radius: width*0.05,
+                    backgroundImage: custProfileController.CustData.value!.photolink != null && custProfileController.CustData.value!.photolink.isNotEmpty ?NetworkImage(custProfileController.CustData.value!.photolink) : NetworkImage("https://tse1.explicit.bing.net/th/id/OIP.tcEjr6Iaj5yoh2by2XB2LQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"),
+                  ),
                 ),
                 SizedBox(width: width*0.02,),
 
@@ -54,19 +64,27 @@ class Custhome extends StatelessWidget {
 
                     Padding(
                       padding:  EdgeInsets.only(right: width*0.04),
-                      child: CircleAvatar(
-                        backgroundColor: AppPallete.white,
-                        radius: width*0.05,
-                        child: Icon(Icons.notifications_outlined , size: width*0.04,color: AppPallete.black,),
+                      child: InkWell(
+                       onTap: (){ custHomeController.myIndex.value = 2;},
+                        child: CircleAvatar(
+                          backgroundColor: AppPallete.white,
+                          radius: width*0.05,
+                          child: Icon(Icons.notifications_outlined , size: width*0.04,color: AppPallete.black,),
+                        ),
                       ),
                     ),
                     SizedBox(width: width*0.02,),
                     Padding(
                       padding:  EdgeInsets.only(right: width*0.04),
-                      child: CircleAvatar(
-                        backgroundColor: AppPallete.white,
-                        radius: width*0.05,
-                        child: Icon(Icons.home_repair_service_outlined ,size: width*0.03,color: AppPallete.black,),
+                      child: InkWell(
+                        onTap: (){
+                          custHomeController.myIndex.value = 1;
+                        },
+                        child: CircleAvatar(
+                          backgroundColor: AppPallete.white,
+                          radius: width*0.05,
+                          child: Icon(Icons.home_repair_service_outlined ,size: width*0.03,color: AppPallete.black,),
+                        ),
                       ),
                     )
                 ]),
@@ -74,6 +92,7 @@ class Custhome extends StatelessWidget {
         )
       ),
       body:  SingleChildScrollView(
+
         child: LayoutBuilder(builder: (BuildContext context , BoxConstraints constraint){
           return Center(
             child: Padding(
@@ -164,24 +183,40 @@ class Custhome extends StatelessWidget {
                             children: [
                               Row(
                                 children: [
-                                  Text("Top Rated Providers" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.04, fontWeight: FontWeight.w900),) ,
+                                  Text("Top Rated Services" ,style: GoogleFonts.sora(color: AppPallete.black , fontSize: width*0.04, fontWeight: FontWeight.w900),) ,
                                   Spacer(),
-                                  TextButton(onPressed: (){}, child: Text("View All >" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.03),)) ,
+                                  TextButton(onPressed: (){
+                                    custHomeController.myIndex.value = 1;
+                                  }, child: Text("View All >" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 , fontSize: width*0.03),)) ,
                                   SizedBox(height: width*0.03,)
                                 ],
                               ),
-                              SizedBox(
-                                  child: SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
 
-                                      child: Row(
-                                        children: [
-                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
-                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
-                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",),
-                                          TopratedproCustHome(name: "devraj mane",description: "Hii we manage all electrical work",rating: "4.5",photoUrl: "assets/custhomecard.png",work: "Electrician",)
-                                        ],
-                                      )))
+                              SizedBox(
+                                height: width*0.38,
+
+                                      child: ListView.builder(
+                                          itemCount: min(custservicecontroller.servicesList.length , 4),
+                                          shrinkWrap: true,
+                                          scrollDirection: Axis.horizontal,
+                                          itemBuilder: (context , index){
+                                            final shuffledList = List.of(custservicecontroller.servicesList)..shuffle();
+                                            final ProviderListsec = shuffledList[index];
+                                            return
+                                              TopratedproCustHome(name: ProviderListsec.Provider?['name'] ?? "issue" ,
+                                                  description: ProviderListsec.desc?? "issue",
+                                                  photoUrl: ProviderListsec.Provider?['photolink'] ?? "issue",
+                                                  work: ProviderListsec.title?? "issue",
+                                                price : ProviderListsec.price ?? "00", onPressed: () {
+                                                print(ProviderListsec.id);
+                                                Get.toNamed(RouteName.custBookingPage , arguments: ProviderListsec);
+                                                } ,
+
+                                              );
+                                          }
+                                      ),
+
+                              )
                             ],
                           ) ,
                           SizedBox(height: width*0.03,) ,
@@ -199,8 +234,13 @@ class Custhome extends StatelessWidget {
                                   ),
                                   child : Padding(
                                     padding:  EdgeInsets.all(width*0.015),
-                                    child: Text("New Services" ,style : TextStyle(color : AppPallete.black , fontSize: width
-                                    *0.02 , fontWeight: FontWeight.w600)),
+                                    child:  InkWell(
+                                      onTap: (){
+                                        custHomeController.myIndex.value = 1;
+                                        },
+                                      child: Text( "New Services" ,style : TextStyle(color : AppPallete.black , fontSize: width
+                                      *0.02 , fontWeight: FontWeight.w600)),
+                                    ) ,
                                   )
                                 ) ,
 

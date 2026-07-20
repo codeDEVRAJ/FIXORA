@@ -82,7 +82,7 @@ Future<void> removeBookingReq(CustBookingModel deleteBooking) async{
     }
 }
 
-Future<List<ProBookingaccModel>?> getAllAcceptedBookings(bool isBookingAccepted) async{
+Future<List<ProBookingaccModel>?> getAllAcceptedBookings() async{
 
     final user = supabaseClient.auth.currentUser;
     if(user != null) {
@@ -94,7 +94,7 @@ Future<List<ProBookingaccModel>?> getAllAcceptedBookings(bool isBookingAccepted)
         Provider(*),
         Customer(*) 
           ''')
-          .eq('provider_id', user.id).eq('is_booking_acc',  isBookingAccepted).neq('status', "Work Completed");
+          .eq('provider_id', user.id).eq('is_booking_acc',  true).neq('status', "Work Completed").neq('status', 'Booking Cancelled By Customer');
 
       if(response.isEmpty){
         return [];
@@ -113,7 +113,7 @@ Future<List<ProBookingaccModel>?> getAccBookingByDate(bool isBookingAccepted , D
         services(*) , 
         Provider(*),
         Customer(*)
-      ''').eq('provider_id', user.id).eq('is_booking_acc', isBookingAccepted).eq('serv_date', searcheDate.toIso8601String().split(('T')[0])).neq('status', "Work Completed");
+      ''').eq('provider_id', user.id).eq('is_booking_acc', isBookingAccepted).eq('serv_date', searcheDate.toIso8601String().split(('T')[0])).neq('status', "Work Completed").neq('status', "Booking Cancelled By Customer");
       if(response.isEmpty){
         return [];
       }
@@ -132,7 +132,7 @@ Future<List<ProBookingaccModel>?> getAccBookingToday(bool isBookinAcc  , DateTim
         Provider(*),
         Customer(*) 
         '''
-      ).eq('provider_id', user.id ).eq('serv_date', today.toIso8601String().split('T')[0]).eq('is_booking_acc', isBookinAcc).neq('status', "Work Completed");
+      ).eq('provider_id', user.id ).eq('serv_date', today.toIso8601String().split('T')[0]).eq('is_booking_acc', isBookinAcc).neq('status', "Work Completed").neq('status', 'Booking Cancelled By Customer');
       if(response.isEmpty){
         return [];
       }

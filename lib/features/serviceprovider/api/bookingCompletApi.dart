@@ -42,20 +42,20 @@ class BookingCompleteApi{
     }
   }
   
-  
-  Future<List<BookingCompleteModel>?> getCompletedBookings(BookingCompleteModel bookingCompleteModel) async{
-    final user = supabaseClient.auth.currentUser;
-    if(user != null){
-      final response = await supabaseClient.from('booking_completed').select(
-        '''
-        * , 
-        booking_accepted(*) , 
-        Customer(*),
-        Provider(*),
-        services(*)
-        '''
-      ).eq("id", bookingCompleteModel.id!).eq('complete', true);
-    }
-  }
+  //
+  // Future<List<BookingCompleteModel>?> getCompletedBookings(BookingCompleteModel bookingCompleteModel) async{
+  //   final user = supabaseClient.auth.currentUser;
+  //   if(user != null){
+  //     final response = await supabaseClient.from('booking_completed').select(
+  //       '''
+  //       * ,
+  //       booking_accepted(*) ,
+  //       Customer(*),
+  //       Provider(*),
+  //       services(*)
+  //       '''
+  //     ).eq("id", bookingCompleteModel.id!).eq('complete', true);
+  //   }
+  // }
 
 }

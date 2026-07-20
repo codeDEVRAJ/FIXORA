@@ -1,16 +1,19 @@
+import 'package:fixora/features/customer/controller/SearchControllerCust.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 class Searchfield extends StatelessWidget {
-  final TextEditingController SearchControllerProviderList;
+  final SearchControllerCust searchControllerCust = Get.find<SearchControllerCust>();
   final String hintText;
+  final Function(String?) onSubmitted;
 
-  const Searchfield({super.key, required this.SearchControllerProviderList, required this.hintText});
+   Searchfield({super.key , required this.onSubmitted, required this.hintText});
 
   @override
   Widget build(BuildContext context) {
     double width= MediaQuery.of(context).size.width;
     return TextField(
-      controller: SearchControllerProviderList,
+      controller: searchControllerCust.searchFieldListController,
       textAlign: TextAlign.start,
       style: TextStyle(color: AppPallete.black, fontWeight: FontWeight.w600, fontSize: width*0.04),
       autocorrect:true,
@@ -37,6 +40,7 @@ class Searchfield extends StatelessWidget {
 
           )
       ),
+      onSubmitted: onSubmitted,
     );
   }
 }

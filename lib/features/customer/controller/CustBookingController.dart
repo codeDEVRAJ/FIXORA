@@ -1,6 +1,6 @@
 import 'package:fixora/config/supabase_service/supabaseService.dart';
 import 'package:fixora/features/customer/api/CustBookingApi.dart';
-import 'package:fixora/features/customer/model/custBookingModel.dart';
+
 import 'package:get/get.dart';
 class Custbookingcontroller extends GetxController{
   late final CustBookingApi custBookingApi;
@@ -9,6 +9,9 @@ class Custbookingcontroller extends GetxController{
   RxInt paymentMethodChoose = 1.obs;
   RxBool isRequestSend = false.obs;
 
+
+  RxBool isStatusofbookingChecked = false.obs;
+  RxString status = "".obs;
 
 
   @override
@@ -45,6 +48,5 @@ class Custbookingcontroller extends GetxController{
     }
 
   }
-
 
 }

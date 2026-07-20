@@ -1,4 +1,5 @@
 import 'package:fixora/features/customer/controller/CustProfileController.dart';
+import 'package:fixora/features/customer/controller/custHomeController.dart';
 import 'package:fixora/features/customer/model/custProfileModel.dart';
 import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterButton.dart';
 import 'package:fixora/features/customer/screens/widgets/custProfilewidget/AccountDetailsContainer.dart';
@@ -11,7 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 class Custprofilepage extends StatelessWidget {
    Custprofilepage({super.key});
    final CustProfileController custProfileController = Get.find<CustProfileController>();
-
+   final CustHomeController custHomeController = Get.find<CustHomeController>();
    @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -84,7 +85,7 @@ class Custprofilepage extends StatelessWidget {
                                 Padding(   padding:  EdgeInsets.all(mWidth*0.03),
                                   child: Column(
                                     children: [
-                                      Text("24", style: GoogleFonts.sora(color: AppPallete.black , fontSize: mWidth*0.05 , fontWeight: FontWeight.bold ),) ,
+                                      Obx(()=> Text(custProfileController.totalBooking.value.toString(), style: GoogleFonts.sora(color: AppPallete.black , fontSize: mWidth*0.05 , fontWeight: FontWeight.bold ),)) ,
                                       SizedBox(height: mWidth*0.02,) ,
                                       Text("BOOKINGS" , style: TextStyle(color: AppPallete.textHint, fontWeight:FontWeight.w600 , fontSize: mWidth*0.03),) ,
                                     ],
@@ -101,7 +102,7 @@ class Custprofilepage extends StatelessWidget {
                                   padding:  EdgeInsets.all(mWidth*0.03),
                                   child: Column(
                                     children: [
-                                      Text("2", style: GoogleFonts.sora(color: AppPallete.black , fontSize: mWidth*0.05 , fontWeight: FontWeight.bold ),) ,
+                                      Text("0", style: GoogleFonts.sora(color: AppPallete.black , fontSize: mWidth*0.05 , fontWeight: FontWeight.bold ),) ,
                                       SizedBox(height: mWidth*0.02,) ,
                                       Text("REVIEWS" , style: TextStyle(color: AppPallete.textHint, fontWeight:FontWeight.w600 , fontSize: mWidth*0.03),) ,
                                     ],
@@ -118,7 +119,7 @@ class Custprofilepage extends StatelessWidget {
                                   padding:  EdgeInsets.all(mWidth*0.03),
                                   child: Column(
                                     children: [
-                                      Text("8", style: GoogleFonts.sora(color: AppPallete.black , fontSize: mWidth*0.05 , fontWeight: FontWeight.bold ),) ,
+                                      Text("0", style: GoogleFonts.sora(color: AppPallete.black , fontSize: mWidth*0.05 , fontWeight: FontWeight.bold ),) ,
                                       SizedBox(height: mWidth*0.02,) ,
                                       Text("SAVED" , style: TextStyle(color: AppPallete.textHint, fontWeight:FontWeight.w600 , fontSize: mWidth*0.03),) ,
                                     ],
@@ -238,7 +239,9 @@ class Custprofilepage extends StatelessWidget {
                       return Column(
                         children: [
                           Preferncescontainer(iconData: Icons.notifications_none,
-                              onPressed: (){},
+                              onPressed: (){
+                            custHomeController.myIndex.value = 2;
+                              },
                               name: "Notifications") ,
                           Preferncescontainer(iconData: Icons.help_outline,
                               onPressed: (){},

@@ -96,7 +96,7 @@ class Proprofilepage extends StatelessWidget {
                               SizedBox(width: width*0.04,) ,
                               Text("*", style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.bold , fontSize: width*0.03),) ,
                               SizedBox(width: width*0.04,) ,
-                              Text("120 jobs" ,style: TextStyle(color: AppPallete.textHint , fontSize: width*0.03 , fontWeight: FontWeight.w500),)
+                              Text("${proHomeController.totalJobs.value}  jobs" ,style: TextStyle(color: AppPallete.textHint , fontSize: width*0.04 , fontWeight: FontWeight.w500),)
                             ],
                           ) ,
                           SizedBox(height: width*0.03,) ,
@@ -147,12 +147,12 @@ class Proprofilepage extends StatelessWidget {
                                 name: "Today",
                                 iconData: Icons.timeline_rounded,
                                 color: AppPallete.green,
-                                answer: "₹ 450"),
+                                answer: "₹ ${proHomeController.total.value}"),
                             Earningcontainers(
                               name: "Jobs",
                               iconData: Icons.timelapse_rounded,
                               color: AppPallete.royalBlue,
-                              answer: "48",
+                              answer: proHomeController.totalJobs.value.toString() ?? "",
                             ),
                             Earningcontainers(
                               name: "AVG Rating",

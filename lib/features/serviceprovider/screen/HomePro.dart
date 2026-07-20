@@ -276,7 +276,7 @@ class Homepro extends StatelessWidget {
                                name: TodaysBookList.Customer?['name']??"Name",
                                photoUrl:TodaysBookList.Customer?['photolink'] ?? "https://wallpapers.com/images/hd/random-person-with-smartphone-png-uco71-3dg32b9mfmiofi6d.png",
                                rupees: TodaysBookList.services?['price'] ?? "00",
-                               service:TodaysBookList.services?['title'] ?? "Service");
+                               service:TodaysBookList.services?['serv_title'] ?? "Service");
                          }
                        ),
                     )

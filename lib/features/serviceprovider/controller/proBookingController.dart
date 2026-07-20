@@ -33,7 +33,7 @@ class ProBookingController extends GetxController{
     LoadAllBookingReq();
     generateWeekDay();
     getAccBokingByDate(true, selectedDate.value);
-    getAllaccBookingreq(true);
+    getAllaccBookingreq();
   }
 
 
@@ -98,10 +98,10 @@ class ProBookingController extends GetxController{
   }
 
 
-  Future<void> getAllaccBookingreq(bool isBookingAccepted) async{
+  Future<void> getAllaccBookingreq() async{
     isaccBokingLoaded.value = true;
     try{
-      final response = await proBookingApi.getAllAcceptedBookings(isBookingAccepted);
+      final response = await proBookingApi.getAllAcceptedBookings();
       if(response != null){
         AccBookingList.value = response;
       }
@@ -136,7 +136,7 @@ Future<void> UpdateStatus(String booking_id) async{
 
       isBookingStatusUpdated.value = false;
 
-      await getAllaccBookingreq(true);
+      await getAllaccBookingreq();
       await getAccBokingByDate(true, selectedDate.value);
     }catch(e){
       print(e);
@@ -153,7 +153,7 @@ Future<void> WorkCompleted(String booking_id ) async{
       print("success");
       isBookingCompletedStatus.value = false;
 
-      await getAllaccBookingreq(true);
+      await getAllaccBookingreq();
       await getAccBokingByDate(true, selectedDate.value);
     }catch(e){
       print(e);

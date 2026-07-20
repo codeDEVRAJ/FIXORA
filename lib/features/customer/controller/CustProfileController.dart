@@ -6,11 +6,14 @@ class CustProfileController extends GetxController{
   RxBool isProfilLoaded = false.obs;
   late final CustProfileApi custProfileApi;
   Rxn<CustProfileModel> CustData = Rxn<CustProfileModel>();
+  RxBool isTotalBookingLoaded = false.obs;
+  RxInt totalBooking = 0.obs;
   @override
   void onInit()  {
     custProfileApi =  CustProfileApi(SupabaseService.supabaseClient);
     super.onInit();
     loadCustDate();
+    getTotalBooking();
   }
 
   void loadCustDate() async{
@@ -24,6 +27,22 @@ class CustProfileController extends GetxController{
 
   void GetCustLogOut() async{
     await custProfileApi.CustLogOut();
+  }
+
+  Future<int> getTotalBooking()async{
+    isTotalBookingLoaded.value = true;
+    try{
+      final res = await custProfileApi.getTotalBooking();
+      if(res != null){
+        totalBooking.value = res;
+        isTotalBookingLoaded.value = false;
+      }
+      return totalBooking.value;
+    }catch(e){
+      print(e);
+      isTotalBookingLoaded.value = false;
+      return 0;
+    }
   }
 
 }

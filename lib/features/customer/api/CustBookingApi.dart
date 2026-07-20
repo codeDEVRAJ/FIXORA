@@ -1,4 +1,8 @@
+import 'package:fixora/features/customer/model/CustNotificationModel.dart';
+import 'package:fixora/features/customer/model/CustRejectedBookingModel.dart';
 import 'package:fixora/features/customer/model/custBookingModel.dart';
+import 'package:fixora/features/serviceprovider/model/BookingCompleteModel.dart';
+import 'package:fixora/features/serviceprovider/model/ProBookingAcceptModel.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -38,5 +42,23 @@ class CustBookingApi{
     }
 
   }
+
+  // Future<String> getStatusOfBooking(Custnotificationmodel custNotificationModel) async{
+  //   final user =supabaseClient.auth.currentUser;
+  //   if(user == null){
+  //     return "";
+  //   }
+  //   final  statusofbooking = await supabaseClient.from('booking_accepted').select('status').eq('customer_id', user.id).eq('id', custNotificationModel.booking_acc_id).eq('is_booking_acc', true).single();
+  //
+  //   print(statusofbooking);
+  //   if(statusofbooking.isEmpty){
+  //     return "";
+  //   }
+  //   return statusofbooking['status'] as String;
+  // }
+
+
+
+
 
 }

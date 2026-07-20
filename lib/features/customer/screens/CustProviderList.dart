@@ -1,15 +1,16 @@
 import 'package:fixora/features/customer/controller/CustServiceController.dart';
+import 'package:fixora/features/customer/controller/SearchControllerCust.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/CustprovListCard.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/filterscontainer.dart';
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/SearchField.dart';
 import 'package:get/get.dart';
 class Custproviderlist extends StatelessWidget {
-  final TextEditingController SearchControllerProviderList  = TextEditingController();
   final Custservicecontroller custservicecontroller = Get.find<Custservicecontroller>();
-
+  final SearchControllerCust searchControllerCust = Get.put(SearchControllerCust());
   Custproviderlist({super.key});
 
   @override
@@ -50,7 +51,16 @@ class Custproviderlist extends StatelessWidget {
             padding:  EdgeInsets.all(width*0.03),
             child: Column(
               children: [
-                Searchfield(SearchControllerProviderList: SearchControllerProviderList,
+                Searchfield(
+                    onSubmitted: (value)async{
+                      await custservicecontroller.loadServiceDataBySearch(searchControllerCust.searchFieldListController.text.trim());
+                      if(searchControllerCust.searchFieldListController.text.isNotEmpty) {
+                        Get.toNamed(RouteName.custproviderlistPage);
+                      }else{
+                        return;
+                      }
+
+                    },
                     hintText: "Search By Name or Location") ,
                 SizedBox(height: width*0.04,) ,
                 Row(

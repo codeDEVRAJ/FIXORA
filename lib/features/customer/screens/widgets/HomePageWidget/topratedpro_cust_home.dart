@@ -5,10 +5,11 @@ import 'package:fixora/features/customer/screens/widgets/HomePageWidget/betterBu
 class TopratedproCustHome extends StatelessWidget {
   final String name ;
   final String work;
-  final String rating;
   final String description;
   final String photoUrl;
-  const TopratedproCustHome({super.key , required this.name , required this.description , required this.photoUrl , required this.rating , required this.work });
+  final String price ;
+  final VoidCallback onPressed;
+  const TopratedproCustHome({super.key , required this.onPressed , required this.price , required this.name , required this.description , required this.photoUrl  , required this.work });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class TopratedproCustHome extends StatelessWidget {
                   CircleAvatar(
                     radius: width*0.05,
                     backgroundColor: AppPallete.white,
-                    backgroundImage: AssetImage(photoUrl),
+                    backgroundImage: NetworkImage(photoUrl),
                   ),
                   SizedBox(width: width*0.02,) ,
                   Column(
@@ -48,23 +49,22 @@ class TopratedproCustHome extends StatelessWidget {
                         ),
                         child: Padding(
                           padding:  EdgeInsets.all(width*0.01),
-                          child: Text(work ,maxLines: 1, overflow:TextOverflow.ellipsis , style: TextStyle(color: AppPallete.black.withOpacity(0.8), fontWeight: FontWeight.w600 , fontSize: width*0.02),),
+                          child: Text(work ,maxLines: 2,softWrap: true, overflow:TextOverflow.ellipsis , style: TextStyle(color: AppPallete.black.withOpacity(0.8), fontWeight: FontWeight.w600 , fontSize: width*0.025),),
                         ),
                       )
                     ],
                   ),
-                  Spacer(),
-                  Padding(
-                    padding:  EdgeInsets.only(top: width*0.02),
-                    child: Row(
-                      children: [
-                        Icon(Icons.star_border_purple500, size: width*0.03,color: AppPallete.yellow,) ,
-                        SizedBox(width: width*0.01,),
-                        Text(rating, overflow:TextOverflow.ellipsis  ,style: TextStyle(color: AppPallete.black , fontSize: width*0.03 , fontWeight: FontWeight.w500),) ,
-                      ],
-                    ),
+
+                  Spacer() ,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.currency_rupee_outlined , size: width*0.05,color: AppPallete.black,),
+                      SizedBox(width: width*0.01,),
+                      Text(price , softWrap: true,overflow: TextOverflow.ellipsis ,maxLines: 1,style: TextStyle(color: AppPallete.cyan , fontSize: width*0.04 , fontWeight: FontWeight.bold),),
+                    ],
                   )
-                  
+
                 ],
               ) ,
               SizedBox(height: width*0.03,) ,
@@ -75,7 +75,7 @@ class TopratedproCustHome extends StatelessWidget {
                   SizedBox(width: width*0.02,) ,
                   Betterbutton(pad: width*0.02,
                       extPad:width*0.02,
-                      onPressed: (){},
+                      onPressed: onPressed,
                       ele: width*0.02,
                       br: width*0.05,
                       name: "Book",

@@ -1,3 +1,4 @@
+import 'package:fixora/features/customer/controller/CustBookingController.dart';
 import 'package:fixora/features/customer/controller/CustNotificationController.dart';
 import 'package:fixora/features/customer/screens/widgets/CustNotificationWidget/NotificationCard.dart';
 import 'package:fixora/route/RouteName.dart';
@@ -8,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:timeago/timeago.dart' as timeago;
 class Custnotificationpage extends StatelessWidget {
   final CustNotificationController custNotificationController = Get.put(CustNotificationController());
+  final Custbookingcontroller custbookingcontroller = Get.put(Custbookingcontroller());
   Custnotificationpage({super.key});
 
   @override
@@ -53,13 +55,14 @@ class Custnotificationpage extends StatelessWidget {
                         itemBuilder: (context , index){
                           final notificationList = custNotificationController.notificationList[index];
                       return Notificationcard(
-                          onPressed : (){
+                          onPressed : ()async{
+
                             Get.toNamed(RouteName.custViewBookingPage , arguments: notificationList);
                           },
                           serv_title: notificationList.services?['serv_title'],
                             createdat: timeago.format(notificationList.created_at),
                             bookConf: notificationList.is_accepted ? "Booking Confirmed" : "Booking Rejected",
-                            cust_photolink: notificationList.Customer?['photolink'],
+                            cust_photolink: notificationList.Provider?['photolink'],
                             date: notificationList.serv_date,
                             time: notificationList.serv_time,
                             ConfON: notificationList.is_accepted,

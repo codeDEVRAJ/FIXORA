@@ -20,22 +20,15 @@ class ProHomeApi{
           .eq('provider_id', user.id)
           .eq('complete', true)
           .gte('date', today.toIso8601String()).lt('date', endDay.toIso8601String());
-
-      print(response);
-
       int total = 0;
 
       for (final row in response) {
 
         total += (row['price'] as num).toInt();
-
-        print(total);
-        print(row['price']);
       }
 
       return total;
     } catch (e) {
-      print(e);
       return 0;
     }
   }
@@ -60,10 +53,9 @@ class ProHomeApi{
         total += (res['price'] as num).toInt();
       }
       jobsDOne = response.length;
-     print(total);
+
       return (total ,jobsDOne) ;
     }catch(e){
-      print(e);
       return (0 , 0);
     }
   }
