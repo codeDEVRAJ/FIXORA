@@ -1,9 +1,11 @@
 import 'package:fixora/features/customer/controller/CustServiceController.dart';
 import 'package:fixora/features/customer/controller/SearchControllerCust.dart';
+import 'package:fixora/features/customer/controller/custHomeController.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/CustprovListCard.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/filterscontainer.dart';
 import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fixora/features/customer/screens/widgets/CustPrciderListWidget/SearchField.dart';
@@ -11,6 +13,7 @@ import 'package:get/get.dart';
 class Custproviderlist extends StatelessWidget {
   final Custservicecontroller custservicecontroller = Get.find<Custservicecontroller>();
   final SearchControllerCust searchControllerCust = Get.put(SearchControllerCust());
+  final CustHomeController custHomeController = Get.find<CustHomeController>();
   Custproviderlist({super.key});
 
   @override
@@ -19,6 +22,14 @@ class Custproviderlist extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: Get.key.currentState?.canPop() == true ? IconButton(
+        color: AppPallete.white,
+            alignment: Alignment.center,
+            focusColor: AppPallete.accentSoft,
+            onPressed: ()async{
+          Get.offAllNamed(RouteName.custbottomnavPage);
+          await custservicecontroller.loadAllServiceData();
+        }, icon: Icon(CupertinoIcons.back , size: width*0.04,color: AppPallete.black,)) : null,
         title: Row(
           children: [
             Padding(

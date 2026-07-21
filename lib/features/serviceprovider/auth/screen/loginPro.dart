@@ -111,47 +111,47 @@ class Loginprov extends StatelessWidget {
                                       backgroundColor: AppPallete.black),
                                 ),
                               ),
-                              Row(
-                                children: [
-                                  Expanded(child: Divider( color: AppPallete.black,
-                                    thickness: width*0.005,
-                                    indent: width*0.002,)),
-
-                              Padding(
-                                padding:  EdgeInsets.all(width*0.03),
-                                child: Text("OR",style: TextStyle(color: AppPallete.black, fontSize: width*0.03,fontWeight: FontWeight.w500),),
-                              ),
-                              Expanded(child: Divider( color: AppPallete.black,
-                                thickness: width*0.005,
-                                endIndent: width*0.002,))
-                                ],
-                              ),
-
-                              SizedBox(height: width*0.03,),
-                              Padding(
-                                padding:  EdgeInsets.all(width*0.02),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadiusGeometry.circular(width*0.03),
-                                    border: Border.all(
-                                      color: AppPallete.borderColor,
-                                      strokeAlign: 1,
-                                      width: width*0.002,
-                                    )
-                                  ),
-                                  child: Padding(
-                                    padding:  EdgeInsets.all(width*0.035),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.g_mobiledata ,size: width*0.07,color: AppPallete.royalBlue,),
-                                        Text("Sign In With Google",style: TextStyle(color: AppPallete.black, fontWeight: FontWeight.w500, fontSize: width*0.04),),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              )
+                              // Row(
+                              //   children: [
+                              //     Expanded(child: Divider( color: AppPallete.black,
+                              //       thickness: width*0.005,
+                              //       indent: width*0.002,)),
+                              //
+                              // Padding(
+                              //   padding:  EdgeInsets.all(width*0.03),
+                              //   child: Text("OR",style: TextStyle(color: AppPallete.black, fontSize: width*0.03,fontWeight: FontWeight.w500),),
+                              // ),
+                              // Expanded(child: Divider( color: AppPallete.black,
+                              //   thickness: width*0.005,
+                              //   endIndent: width*0.002,))
+                              //   ],
+                              // ),
+                              //
+                              // SizedBox(height: width*0.03,),
+                              // Padding(
+                              //   padding:  EdgeInsets.all(width*0.02),
+                              //   child: Container(
+                              //     decoration: BoxDecoration(
+                              //       borderRadius: BorderRadiusGeometry.circular(width*0.03),
+                              //       border: Border.all(
+                              //         color: AppPallete.borderColor,
+                              //         strokeAlign: 1,
+                              //         width: width*0.002,
+                              //       )
+                              //     ),
+                              //     child: Padding(
+                              //       padding:  EdgeInsets.all(width*0.035),
+                              //       child: Row(
+                              //         mainAxisAlignment: MainAxisAlignment.center,
+                              //         crossAxisAlignment: CrossAxisAlignment.center,
+                              //         children: [
+                              //           Icon(Icons.g_mobiledata ,size: width*0.07,color: AppPallete.royalBlue,),
+                              //           Text("Sign In With Google",style: TextStyle(color: AppPallete.black, fontWeight: FontWeight.w500, fontSize: width*0.04),),
+                              //         ],
+                              //       ),
+                              //     ),
+                              //   ),
+                              // )
                             ],
                           ),
 

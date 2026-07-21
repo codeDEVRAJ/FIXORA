@@ -177,7 +177,9 @@ class Custhome extends StatelessWidget {
                             ),
                           ) ,
                           SizedBox(height : width*0.03) ,
-                          Centercardfindpro() ,
+                          Centercardfindpro(onPressed: (){
+                            custHomeController.myIndex.value = 1;
+                          },) ,
                           SizedBox(height: width*0.03,) ,
                           Column(
                             children: [

@@ -30,17 +30,10 @@ class Proacceptedbookings extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: AppPallete.white,
           elevation: width*0.03,
-          title: Row(
-            children: [
-              Text("Bookings" ,style: TextStyle(color: AppPallete.black  , fontWeight: FontWeight.bold , fontSize: width*0.04),),
-              Spacer(),
-              CircleAvatar(
-                radius: width*0.06,
-                backgroundColor: AppPallete.white,
-                child: Icon(Icons.search , size: width*0.04 ,color: AppPallete.black ,),
-              )
-            ],
-          ),
+          title:
+              Text("BOOKINGS" ,style: GoogleFonts.sora(color: AppPallete.black  , fontWeight: FontWeight.bold , fontSize: width*0.05),),
+
+
         ),
         body:Obx(()=>
            proBookingController.isaccBokingLoaded.value ? Center(child: CircularProgressIndicator(),) : SingleChildScrollView(
@@ -51,28 +44,34 @@ class Proacceptedbookings extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
 
-                  SizedBox(
-                    height: width*0.24,
-                    child: ListView.builder(
-                        itemCount: proBookingController.weekList.length,
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        itemBuilder: (context , index){
-                          final weeklist = proBookingController.weekList[index];
-                      return  Padding(
-                        padding:  EdgeInsets.only(left : width*0.01,right: width*0.01),
-                        child: Obx(()=>
-                           Weekcontainer(weekday: weeklist.dayName,
-                              isSelectedDate: proBookingController.isSelectedIndex.value == index,
-                              date: weeklist.day , onPressed : (){
-                            proBookingController.isSelectedIndex.value =index;
-                            proBookingController.selectedDate.value = weeklist.date;
-                            proBookingController.getAccBokingByDate(true, weeklist.date);
+                  Padding(
+                    padding:  EdgeInsets.only(top :width*0.04),
+                    child: SizedBox(
+                      height: width*0.24,
+                      child: ListView.builder(
+                          itemCount: proBookingController.weekList.length,
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemBuilder: (context , index){
+                            final weeklist = proBookingController.weekList[index];
+                        return  Padding(
+                          padding:  EdgeInsets.only(left : width*0.01,right: width*0.01),
+                          child: Obx(()=>
+                             Padding(
+                               padding:  EdgeInsets.symmetric(horizontal: width*0.004),
+                               child: Weekcontainer(weekday: weeklist.dayName,
+                                  isSelectedDate: proBookingController.isSelectedIndex.value == index,
+                                  date: weeklist.day , onPressed : (){
+                                proBookingController.isSelectedIndex.value =index;
+                                proBookingController.selectedDate.value = weeklist.date;
+                                proBookingController.getAccBokingByDate(true, weeklist.date);
 
-                          }),
-                        ),
-                      );
-                    }),
+                                                           }),
+                             ),
+                          ),
+                        );
+                      }),
+                    ),
                   ) ,
                   SizedBox(height: width*0.03,) ,
                   SizedBox(

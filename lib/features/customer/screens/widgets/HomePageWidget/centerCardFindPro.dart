@@ -1,8 +1,10 @@
+import 'package:fixora/route/RouteName.dart';
 import 'package:fixora/theme/AppPallete.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class Centercardfindpro extends StatelessWidget {
-  const Centercardfindpro({super.key});
+  final VoidCallback onPressed;
+  const Centercardfindpro({super.key , required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -60,12 +62,12 @@ class Centercardfindpro extends StatelessWidget {
                           ),
                         ) ,
                       SizedBox(height: width*0.02,) ,
-                      Text("Verified Professional | Perfect Work" ,style: TextStyle(color: AppPallete.white , fontWeight: FontWeight.w600 , fontSize: width*0.02),),
+                      Text("Verified Professional | Perfect Work" ,style: TextStyle(color: AppPallete.white , fontWeight: FontWeight.w600 , fontSize: width*0.03),),
 
                       SizedBox(height: width*0.03,),
                       SizedBox(
                         width: width*0.3,
-                        child: ElevatedButton(onPressed: (){},
+                        child: ElevatedButton(onPressed: onPressed,
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadiusGeometry.circular(width*0.04) ,

@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class Quickactionpro extends StatelessWidget {
   final IconData iconData;
   final String name;
-  const Quickactionpro({super.key,required this.iconData, required this.name});
+  final VoidCallback onPressed;
+  const Quickactionpro({super.key , required this.onPressed,required this.iconData, required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class Quickactionpro extends StatelessWidget {
               borderRadius: BorderRadiusGeometry.circular(width*0.02),
               border: Border.all(color: AppPallete.textHint,width: width*0.002,),
             ),
-            child: IconButton(onPressed: (){},
+            child: IconButton(onPressed: onPressed,
                 icon: Icon(iconData ,size: width*0.05,color: AppPallete.darkBlue,)),
           ),
           SizedBox(height: width*0.02,) ,

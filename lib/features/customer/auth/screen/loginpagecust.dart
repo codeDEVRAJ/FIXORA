@@ -122,50 +122,50 @@ final AuthController authController = Get.put(AuthController());
                                         backgroundColor: AppPallete.indigo),
                                   ),
                                 ) ,
-
-                                Row(
-                                  children: [
-                                    Expanded(
-                                        child: Divider(thickness: width*0.005 ,color: AppPallete.black , indent: width*0.02,)),
-                                    Padding(
-                                      padding: EdgeInsets.all(width*0.02) ,
-                                      child: Text("OR " ,style: TextStyle(color: AppPallete.black, fontSize: width*0.025 , fontWeight: FontWeight.w500),),
-                                    ) ,
-                                    Expanded(child: Divider(
-                                      color: AppPallete.black,
-                                      thickness: width*0.005,
-                                      endIndent: width*0.002,
-                                    ))
-
-                                  ],
-                                ) ,
-
-                                SizedBox(height:width*0.03,),
-
-                                Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(width*0.04) ,
-                                    border: Border.all(
-                                      style: BorderStyle.solid ,
-                                      strokeAlign: BorderSide.strokeAlignCenter ,
-                                      color: AppPallete.gray,
-                                      width: width*0.001
-                                    )
-
-                                  ),
-                                  child: Padding(
-                                    padding:  EdgeInsets.all(width*0.03),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.zoom_in_map_rounded , size: width*0.06, color: AppPallete.primary,) ,
-                                        SizedBox(width: width*0.02,) ,
-                                        Text("Sign In With Google" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 ,fontSize: width*0.04),)
-
-                                        ],
-                                    ),
-                                  )
-                                )
+                                //
+                                // Row(
+                                //   children: [
+                                //     Expanded(
+                                //         child: Divider(thickness: width*0.005 ,color: AppPallete.black , indent: width*0.02,)),
+                                //     Padding(
+                                //       padding: EdgeInsets.all(width*0.02) ,
+                                //       child: Text("OR " ,style: TextStyle(color: AppPallete.black, fontSize: width*0.025 , fontWeight: FontWeight.w500),),
+                                //     ) ,
+                                //     Expanded(child: Divider(
+                                //       color: AppPallete.black,
+                                //       thickness: width*0.005,
+                                //       endIndent: width*0.002,
+                                //     ))
+                                //
+                                //   ],
+                                // ) ,
+                                //
+                                // SizedBox(height:width*0.03,),
+                                //
+                                // Container(
+                                //   decoration: BoxDecoration(
+                                //     borderRadius: BorderRadius.circular(width*0.04) ,
+                                //     border: Border.all(
+                                //       style: BorderStyle.solid ,
+                                //       strokeAlign: BorderSide.strokeAlignCenter ,
+                                //       color: AppPallete.gray,
+                                //       width: width*0.001
+                                //     )
+                                //
+                                //   ),
+                                //   child: Padding(
+                                //     padding:  EdgeInsets.all(width*0.03),
+                                //     child: Row(
+                                //       mainAxisAlignment: MainAxisAlignment.center,
+                                //       children: [
+                                //         Icon(Icons.zoom_in_map_rounded , size: width*0.06, color: AppPallete.primary,) ,
+                                //         SizedBox(width: width*0.02,) ,
+                                //         Text("Sign In With Google" , style: TextStyle(color: AppPallete.black , fontWeight: FontWeight.w600 ,fontSize: width*0.04),)
+                                //
+                                //         ],
+                                //     ),
+                                //   )
+                                // )
                               ],
                             ),
                           ),
